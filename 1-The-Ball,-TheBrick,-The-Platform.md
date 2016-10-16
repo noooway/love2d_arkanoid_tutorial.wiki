@@ -1,5 +1,3 @@
-# The Brick, The Ball, and The Platform
-
 Let's start from getting something on a screen, so there is something to play with. 
 
 Things that are absolutely essential to any arkanoid-type games are a moving platform, 
