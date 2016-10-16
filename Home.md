@@ -1,0 +1,34 @@
+This tutorial describes how to write a more or less full-featured [Arkanoid (Breakout)](https://en.wikipedia.org/wiki/Arkanoid) clone.
+While simple, it contains many elements found in more elaborate games.
+
+My aim is to introduce some common constructs, used in game programming, 
+and to provide a starting point for further modifications.  
+
+Basic programming experience is assumed.
+Lua programming language and [LÖVE](https://love2d.org/) framework are used.
+Familiarity with Lua and Love2D is beneficial but not necessary.
+Some non-obvious Lua idioms and constructs are briefly explained.
+
+One last thing before we start: feedback is crucial.
+If you have any critique, suggestions, improvements or just any other ideas, let me know. 
+
+Contents:
+
+1. The Ball, The Brick, The Platform
+2. Modules
+3. Classes
+4. Container Classes
+5. Detecting Collisions
+6. Resolving Collisions
+7. Loading Level From External File
+8. Changing Levels
+9. Basic Gamestates: Game and Menu
+10. More Gamestates: Gamepaused and Gamefinished
+11. Tiles
+12. Bonuses
+13. Menu Buttons
+14. Scores and Lives and Fonts
+15. Sound
+16. Animation
+17. Finishing Touches
+18. Packaging and Distribution
