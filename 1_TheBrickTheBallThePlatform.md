@@ -1,0 +1,113 @@
+# The Brick, The Ball, and The Platform
+
+Let's start from getting something on a screen, so there is something to play with. 
+
+Things that are absolutely essential to any arkanoid-type games are a moving platform, 
+a number of bricks that a player has to break, and a ball bouncing back and forth between them.
+A reasonable first step is to make all of them appear on a screen.
+
+A good starting point is a hamster ball demo: https://love2d.org/wiki/Tutorial:Hamster_Ball
+It tells us, that to have a game, we basically need to define love.update and love.draw callbacks.
+
+For now, it is suffice to represent each object as a simple table with some fields holding different properties.
+This is, of course, not an optimal way, but there is no need worry about the mess right now. 
+It will be cleaned up in the next couple of chapter.
+
+A ball has a position and a speed.
+
+```lua
+local ball = {}
+ball.position_x = 300
+ball.position_y = 300
+ball.speed_x = 300
+ball.speed_y = 300
+```
+
+Same for platform, but it doesn't need to have speed_y ( since it moves only horizontaly ).
+
+```lua
+local platform = {}
+platform.position_x = 500
+platform.position_y = 500
+platform.speed_x = 300
+```
+
+The brick doesn't need speed at all.
+
+```lua
+local brick = {}
+brick.position_x = 100
+brick.position_y = 100
+```
+
+This information is enough to define `love.update()` callback.
+
+```lua
+function love.update( dt )
+   ball.position_x = ball.position_x + ball.speed_x * dt
+   ball.position_y = ball.position_y + ball.speed_y * dt
+   
+   if love.keyboard.isDown("right") then
+	  platform.position_x = platform.position_x + (platform.speed_x * dt)
+   end
+   if love.keyboard.isDown("left") then
+	  platform.position_x = platform.position_x - (platform.speed_x * dt)
+   end
+end
+```
+
+The ball's position is updated according to it's speed.
+The platform reacts on arrow keys, as suggested by Hamster demo.
+
+In order to define `love.draw()`, we need some additional properties for our objects: radius for the ball, and width and height for the brick and the platform.
+Actual values are not important right now, so they can be assigned somewhat arbitrary.
+```lua
+   ...
+   ball.radius = 10
+   ...
+   platform.width = 70
+   platform.height = 20
+   ...
+   brick.width = 50
+   brick.height = 30
+   ...
+```
+Of course, it is reasonable to place these properties near position and speed definitions. 
+
+Now it is possible to define `love.draw()` callback.
+There are a number of functions in [`love.graphics`](https://love2d.org/wiki/love.graphics), which are capable to draw graphical primitives.
+We need [`love.graphics.circle`](https://love2d.org/wiki/love.graphics.circle) for the ball and [`love.graphics.rectangle`](https://love2d.org/wiki/love.graphics.rectangle) for the brick and the platform.
+With them, `love.draw()` can be defined in the following way:
+
+```lua
+function love.draw()
+   local segments_in_circle = 16
+   love.graphics.circle( 'line',
+			 ball.position_x,
+			 ball.position_y,
+			 ball.radius,
+			 segments_in_circle )
+   love.graphics.rectangle( 'line',
+				platform.position_x,
+				platform.position_y,
+				platform.width,
+				platform.height )
+   love.graphics.rectangle( 'line',
+				brick.position_x,
+				brick.position_y,
+				brick.width,
+				brick.height )
+end
+```
+
+The last two remaining functions are `love.quit()` and `love.load()`.
+We do not need them right now, but it is nice to put a remainder about them.
+
+```lua
+function love.load()
+end
+...
+function love.quit()
+  print("Thanks for playing! Come back soon!")
+end
+```
