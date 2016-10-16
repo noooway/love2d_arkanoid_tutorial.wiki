@@ -1,0 +1,173 @@
+Now the core game mechanics is in place and we can think about some additional features.
+Most games start from the main menu.
+This chapter describes how to implement it.
+
+At the menu screen we typically show buttons.
+While I have not yet described how to implement them, at this point you should be able to guess
+that buttons are just another game objects.
+It fact, buttons class is quite similar to the brick class.
+
+That means, that we would need call contstructor in love.load 
+and place appropriate callbacks in love.update and love.draw.
+However, if we simply put them here, menu elements and game elements
+will be updated and displayed simultaneously, overlapping, which we certanly do not want.
+We need some kind of if-else system to select which objects to display right now.
+It can be put at the top level, directly to love.draw and love.update, or we can
+add some flags inside objects.
+
+There is a neater way to hande this — gamestates.
+Gamestate holds an information on what objects we should update and dispaly at the current game moment.
+It is possible to switch between them to select different set of objects. 
+The whole game therefore is viewed as a sequence of gamestates.
+
+We start from 2 gamestates - the menu, and the game.
+And in the next part another two will be added - gamepaused and gamefinished.
+First is the main menu state, displaying a wellcome screen.
+Second is actual game state, with bricks, ball, and platform.
+Also we need a pause game state, when the player hit an 'Esc' button.
+And finally we need the end-game state, displaying a congratulation on finishing the game.
+
+To implement the gamestates, I'm going to use hump gamestates library.http://hump.readthedocs.io/en/latest/gamestate.html
+It's principle of operation is following: for each gamestate we define
+a number callback similar to love.load, love.update and love.draw,
+which are called when the gamestate is active.
+We use Gamestate.switch function to switch between gamestates. 
+The first gamestate is activated from the love.load() callback.
+Here is an example from the documentation:
+
+```lua
+local menu = {} --(*1)
+local game = {}
+
+function menu:draw()  --(*2)
+	love.graphics.print("Press Enter to continue", 10, 10)
+end
+
+...
+
+function game:enter() --(*3)
+	Entities.clear()
+	-- setup entities here
+end
+
+function game:update(dt) --(*4)
+	Entities.update(dt)
+end
+
+function game:draw() --(*4)
+	Entities.draw()
+end
+
+function love.load() --(*5)
+	Gamestate.registerEvents()
+	Gamestate.switch(menu)
+end
+```
+
+(*1) - declare two gamestates: menu and game
+(*2) - draw call back for the menu gamestate
+(*3) - enter callback is called after switch to the gamestate is made
+(*4) - draw and update callbacks for the game gamestate
+(*5) - from the love.load, we switch to the first gamestate (menu).
+
+Ok, let's create a menu gamestate according to the example suggestion.
+In menu.lua:
+
+```lua
+local Gamestate = require "gamestate" --(*1)
+local game = game or require "game"
+local love = love
+
+local menu = menu or {}
+
+if setfenv then
+   setfenv(1, menu)
+else
+   _ENV = menu
+end
+
+state_name = "menu"
+
+function menu:enter()  --(*2)
+end
+
+function menu:update( dt ) --(*3)
+end
+
+function menu:draw() -- (*3)
+   love.graphics.print("Menu gamestate. Press Enter to continue", 10, 10)
+end
+
+function menu:keyreleased( key, code ) --(*4)
+   if key == 'return' then      
+	  Gamestate.switch( game )
+   elseif  key == 'escape' then
+	  love.event.quit()
+   end    
+end
+
+function menu:leave() --(*2)
+end
+
+return menu
+```
+
+(*1) A gamestate is just an ordianly Lua module. And we need to load other modules it depends
+on. "gamestate" is obviously one of them. The second line is necessary to load "game" gamestate module
+and I'll explain it a bit later.
+(*2) Right now we do not need any actions on entering or leaving menu gamestate, so 
+appropriate callbacks are empty.
+(*3) The draw and update are similar to the example from the documentation.
+(*4) The last defined callback is menu:keyreleased, which switches to
+'game' gamestate if Enter is pressed (released, actually), or exits if Esc is pressed.
+
+Next is the 'game' state.
+Basically, it contains all the code we had in main.lua previously.
+Except for different callback names.
+
+Contents of love.load are moved to game:enter, love.update to game:update,
+love.draw to game:draw.
+
+The most noticeble difference is game:leave() callback.
+It is a good practice to delete all unnecessary objects on leaving 
+gamestate: call their destructors and delete references on them:
+
+```lua
+function game:leave()
+   level_sequence = nil
+   level_counter = nil
+   level_filename = nil
+   level = nil
+   collider = nil
+   ball = nil
+   platform = nil
+   bricks_container = nil
+   walls_container = nil
+end
+```
+
+
+The last thing is main.lua changes.
+We need to initilize gamestates according to example.
+Another nonobvious thing is that we have to
+declare and preferably load tables for all gamestates in advance, since they can depend on one another. 
+This is the reason for local game = game or require "game" line in menu.lua : 
+We either use preloaded 'game' module or if it has not been loaded for some reason we load it manually.
+
+```lua
+local Gamestate = require "gamestate"
+menu = {}
+game = {}
+local menu = require "menu"
+local game = require "game"
+
+function love.load()	
+   Gamestate.registerEvents()
+   Gamestate.switch( menu )
+end
+
+				  
+function love.quit()
+  print("Thanks for playing! Come back soon!")
+end
+```
