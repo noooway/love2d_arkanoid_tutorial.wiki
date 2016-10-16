@@ -1,13 +1,13 @@
-This tutorial describes how to write a more or less full-featured [Arkanoid (Breakout)](https://en.wikipedia.org/wiki/Arkanoid) clone.
+This tutorial describes how to write a more or less full-featured [Arkanoid](https://en.wikipedia.org/wiki/Arkanoid) ([Breakout](https://en.wikipedia.org/wiki/Breakout_%28video_game%29)) clone. 
 While simple, it contains many elements found in more elaborate games.
 
 My aim is to introduce some common constructs, used in game programming, 
 and to provide a starting point for further modifications.  
 
-Basic programming experience is assumed.
 Lua programming language and [LÖVE](https://love2d.org/) framework are used.
+Basic programming experience is assumed.
 Familiarity with Lua and Love2D is beneficial but not necessary.
-Some non-obvious Lua idioms and constructs are briefly explained.
+Some non-obvious Lua idioms and briefly explained.
 
 One last thing before we start: feedback is crucial.
 If you have any critique, suggestions, improvements or just any other ideas, let me know. 
