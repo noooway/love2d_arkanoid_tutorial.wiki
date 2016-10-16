@@ -4,7 +4,7 @@
 2. [Modules](https://github.com/noooway/love2d_arkanoid_tutorial/wiki/2-Modules)
 3. [Classes](https://github.com/noooway/love2d_arkanoid_tutorial/wiki/3-Classes)
 4. [Container Classes](https://github.com/noooway/love2d_arkanoid_tutorial/wiki/4-Container-Classes)
-5. Detecting Collisions
+5. [Detecting Collisions](https://github.com/noooway/love2d_arkanoid_tutorial/wiki/5-Detecting-Collisions)
 6. Resolving Collisions
 7. Loading Level From External File
 8. Changing Levels
