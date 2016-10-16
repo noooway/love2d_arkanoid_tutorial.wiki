@@ -20,7 +20,7 @@ Contents:
 4. [Container Classes](https://github.com/noooway/love2d_arkanoid_tutorial/wiki/4-Container-Classes)
 5. [Detecting Collisions](https://github.com/noooway/love2d_arkanoid_tutorial/wiki/5-Detecting-Collisions)
 6. [Resolving Collisions](https://github.com/noooway/love2d_arkanoid_tutorial/wiki/6-Resolving-Collisions)
-7. Loading Level From External File
+7. [Loading Level From External File](https://github.com/noooway/love2d_arkanoid_tutorial/wiki/7-Loading-Level-From-External-File)
 8. Changing Levels
 9. Basic Gamestates: Game and Menu
 10. More Gamestates: Gamepaused and Gamefinished
