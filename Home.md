@@ -15,7 +15,7 @@ If you have any critique, suggestions, improvements or just any other ideas, let
 Contents:
 
 1. [The Ball, The Brick, The Platform](https://github.com/noooway/love2d_arkanoid_tutorial/wiki/1-The-Ball,-The-Brick,-The-Platform)
-2. Modules
+2. [Modules](https://github.com/noooway/love2d_arkanoid_tutorial/wiki/2-Modules)
 3. Classes
 4. Container Classes
 5. Detecting Collisions
