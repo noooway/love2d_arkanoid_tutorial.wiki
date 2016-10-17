@@ -1,18 +1,15 @@
-Let's start from getting something on a screen, so there is something to play with. 
-
-Things that are absolutely essential to any arkanoid-type games are a moving platform, 
+Things that are absolutely essential to any arkanoid-type game are a moving platform, 
 a number of bricks that a player has to break, and a ball bouncing back and forth between them.
-A reasonable first step is to make all of them appear on a screen.
+Let's start from getting them on a screen, so there is something to play with.
 
 A good starting point is a hamster ball demo: https://love2d.org/wiki/Tutorial:Hamster_Ball
-It tells us, that to have a game, we basically need to define love.update and love.draw callbacks.
+It tells us, that we need to define `love.update` and `love.draw` callbacks.
 
 For now, it is suffice to represent each object as a simple table with some fields holding different properties.
 This is, of course, not an optimal way, but there is no need worry about the mess right now. 
 It will be cleaned up in the next couple of chapter.
 
-A ball has a position and a speed.
-
+A ball has a position and a speed:
 ```lua
 local ball = {}
 ball.position_x = 300
@@ -21,8 +18,7 @@ ball.speed_x = 300
 ball.speed_y = 300
 ```
 
-Same for platform, but it doesn't need to have speed_y ( since it moves only horizontaly ).
-
+Same for platform, but it doesn't need to have speed_y ( since it moves only horizontaly ):
 ```lua
 local platform = {}
 platform.position_x = 500
@@ -30,8 +26,7 @@ platform.position_y = 500
 platform.speed_x = 300
 ```
 
-The brick doesn't need speed at all.
-
+The brick doesn't need speed at all:
 ```lua
 local brick = {}
 brick.position_x = 100
@@ -39,13 +34,12 @@ brick.position_y = 100
 ```
 
 This information is enough to define `love.update()` callback.
-
 ```lua
 function love.update( dt )
-   ball.position_x = ball.position_x + ball.speed_x * dt
+   ball.position_x = ball.position_x + ball.speed_x * dt --(*1)
    ball.position_y = ball.position_y + ball.speed_y * dt
    
-   if love.keyboard.isDown("right") then
+   if love.keyboard.isDown("right") then  --(*2)
 	  platform.position_x = platform.position_x + (platform.speed_x * dt)
    end
    if love.keyboard.isDown("left") then
@@ -54,10 +48,10 @@ function love.update( dt )
 end
 ```
 
-The ball's position is updated according to it's speed.
-The platform reacts on arrow keys, as suggested by Hamster demo.
+(*1): The ball's position is updated according to it's speed.
+(*2): The platform reacts on arrow keys, as suggested by Hamster demo.
 
-In order to define `love.draw()`, we need some additional properties for our objects: radius for the ball, and width and height for the brick and the platform.
+In order to define `love.draw()`, we need some additional properties for our objects: radius for the ball, width and height for the brick and the platform.
 Actual values are not important right now, so they can be assigned somewhat arbitrary.
 ```lua
    ...
