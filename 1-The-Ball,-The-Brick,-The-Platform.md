@@ -2,29 +2,24 @@ Things that are absolutely essential to any arkanoid-type game are a moving plat
 a number of bricks that a player has to break, and a ball bouncing back and forth between them.
 Let's start from getting them on a screen, so there is something to play with.
 
-As LÖVE (hamster ball demo)[https://love2d.org/wiki/Tutorial:Hamster_Ball] tells us,
+As LÖVE [hamster ball demo](https://love2d.org/wiki/Tutorial:Hamster_Ball) tells us,
 to have an application, we need to define `love.load`, `love.update`, and `love.draw` callbacks.
 `load` is executed only once right after a game is launched
 `update` is continually executed to update states of the game objects.
 `draw` redraws the screen based on the current state of the objects. 
 These functions have to operate on some objects, so we also need to define them and their properties. 
 ```lua
-... --(*1)
+--(*1)
 
 function love.load()
-...
 end
  
 function love.update(dt)
-...
 end
  
 function love.draw()
-...
 end
 ```
-(Ellipsis is a keyword in Lua, but I'm going to use it to denote code skips. 
-Usually it's is clear from the context.)
 (*1): beginning of the file is a good place to define properties of several game objects
 
 For now, it is suffice to represent each object as a simple table with some fields holding different properties.
@@ -75,6 +70,8 @@ end
 
 In order to define `love.draw()`, we need some additional properties for our objects: radius for the ball, width and height for the brick and the platform.
 Actual values are not important right now, so they can be assigned somewhat arbitrary.
+(Ellipsis is a keyword in Lua, but I'm going to use it to denote code skips. 
+Usually it's is clear from the context.)
 ```lua
    ...
    ball.radius = 10
