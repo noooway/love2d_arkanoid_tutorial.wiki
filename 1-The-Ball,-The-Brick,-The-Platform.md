@@ -3,10 +3,10 @@ a number of bricks that a player has to break, and a ball bouncing back and fort
 Let's start from getting them on a screen, so there is something to play with.
 
 As LÖVE [hamster ball demo](https://love2d.org/wiki/Tutorial:Hamster_Ball) tells us,
-to have an application, we need to define `love.load`, `love.update`, and `love.draw` callbacks.
-`load` is executed only once right after a game is launched
-`update` is continually executed to update states of the game objects.
-`draw` redraws the screen based on the current state of the objects. 
+we need to define `love.load`, `love.update`, and `love.draw` callbacks.
+`love.load` is executed only once right after a game is launched,
+`love.update` is continually executed to update states of the game objects, and
+`love.draw` redraws the screen based on the current state of the objects.
 These functions have to operate on some objects, so we also need to define them and their properties. 
 ```lua
 --(*1)
