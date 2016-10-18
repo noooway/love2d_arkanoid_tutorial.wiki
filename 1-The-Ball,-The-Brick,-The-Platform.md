@@ -1,5 +1,5 @@
-Typical game consists of a number of interacting game objects. Each object has a
-number of properties, that control how it is displayed, respond to player actions and
+Typical game consists of a number of interacting game objects. Each object has several 
+properties, that control how it is displayed, respond to player actions and
 interact with other game elements. 
 
 Things that are absolutely essential to any arkanoid-type game are a moving platform, 
