@@ -30,7 +30,7 @@ For now, it is suffice to represent each object as a simple table with some fiel
 This is, of course, not an optimal way, but there is no need worry about the mess right now. 
 It will be cleaned up in the next chapters.
 
-A ball has a position and a speed:
+The ball has a position and a speed:
 ```lua
 local ball = {}
 ball.position_x = 300
@@ -39,7 +39,7 @@ ball.speed_x = 300
 ball.speed_y = 300
 ```
 
-Same for platform, but it doesn't need to have speed_y ( since it moves only horizontaly ):
+Same for the platform, but it doesn't need to have speed_y ( since it moves only horizontaly ):
 ```lua
 local platform = {}
 platform.position_x = 500
@@ -69,10 +69,10 @@ function love.update( dt )
 end
 ```
 
-(*1): The ball's position is updated according to it's speed.
-(*2): The platform reacts on arrow keys, as suggested by Hamster demo.
+(\*1): The ball's position is updated according to it's speed.  
+(\*2): The platform reacts on arrow keys, as suggested by Hamster demo.
 
-In order to define `love.draw()`, we need some additional properties for our objects: radius for the ball, width and height for the brick and the platform.
+In order to define `love.draw()`, we need some additional properties for our objects: a radius for the ball, a width and a height for the brick and the platform.
 Actual values are not important right now, so they can be assigned somewhat arbitrary.
 (Ellipsis is a keyword in Lua, but I'm going to use it to denote code skips. 
 Usually it's is clear from the context.)
@@ -116,8 +116,7 @@ end
 ```
 
 The last two remaining functions are `love.quit()` and `love.load()`.
-We do not need them right now, but it is nice to put a remainder about them.
-
+We do not need them right now, but it is nice to put a remainder about them:
 ```lua
 function love.load()
 end
