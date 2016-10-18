@@ -1,8 +1,8 @@
 Right now the program is quite small. 
-However, very soon I'm going to add a couple of features so that amount of code will grow sufficiently.
-It is much better to separate program into different files to ease it's maintanance. 
+However, features pile up quickly, so that amount of code grows sufficiently.
+It is much better to split the program into different files to simplify it's maintenance.
 
-I'm going to make a separate file for the ball, the brick and the platform table that were defined previously.
+I'm going to make a separate file for the ball, the brick and the platform tables that were defined previously.
 
 #### Digression on Lua modules
 Typically, a module in Lua is a file, that contains a definition for a table with some functions and variables.
