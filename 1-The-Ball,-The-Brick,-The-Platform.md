@@ -1,10 +1,14 @@
+Typical game consists of a number of interacting game objects. Each object has a
+number of properties, that control how it is displayed, respond to player actions and
+interact with other game elements. 
+
 Things that are absolutely essential to any arkanoid-type game are a moving platform, 
 a number of bricks that a player has to break, and a ball bouncing back and forth between them.
 Let's start from getting them on a screen, so there is something to play with.
 
 As LÖVE [hamster ball demo](https://love2d.org/wiki/Tutorial:Hamster_Ball) tells us,
 we need to define `love.load`, `love.update`, and `love.draw` callbacks.
-`love.load` is executed only once right after a game is launched,
+`love.load` is executed only once right after the game is launched,
 `love.update` is continually executed to update states of the game objects, and
 `love.draw` redraws the screen based on the current state of the objects.
 These functions have to operate on some objects, so we also need to define them and their properties. 
