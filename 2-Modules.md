@@ -6,9 +6,8 @@ I'm going to make a separate file for the ball, the brick and the platform table
 
 #### Digression on Lua modules
 Typically, a module in Lua is a file, that contains a definition for a table with some functions and variables.
-In such case, this table is a result of 'require'ing module file.
-It is stored in some variable in the program.
-  some_module = require "some_module_file"
+This table is returned, when module is `require`d.
+It is stored in some variable in the program `some_module = require "some_module_file"`.
 
 Here is an example module. Suppose it is saved in `greetings.lua` file
 
@@ -39,22 +38,20 @@ end
 return greetings --(*6)
 ```
 
-The location (*1) can be used to load other modules. We'll need it later.
-(*2) declares a temporary name, used for a table which is module going to return.
-
-If-else structure at (*3) changes scope of a file from global to module table. 
+The location (\*1) can be used to load other modules.  
+(\*2) declares a temporary name, used for a table which is module going to return.  
+If-else structure at (\*3) changes scope of a file from global to module table. 
 This idiom is slightly different for Lua 5.1 and Lua 5.2
 By default, a scope in the module is global. 
-That is, any nonlocal variable will be visible to a whole program.
-
-The place (*4) is for actual useful properties. 
-At (*5) two module variables are declared: 
+That is, any nonlocal variable will be visible to a whole program.  
+The place (\*4) is for actual useful properties. 
+At (\*5) two module variables are declared: 
 We can prefix a variable with a module table name: both forms are equivalent in the result they produce.
 hi_message is prefixed with module temporaty name. This form with module prefix produces same 
 result to form without prefix used in hello_message. Result is equivalent.
-At (*6) two functions are declared inside the module. Again, one declaration is prefixed with
+At (*\6) two functions are declared inside the module. Again, one declaration is prefixed with
 module table name and result is equivalent to form without prefix. 
-At (*6) a table with module variables and funtions is returned. This is going to be 
+At (\*6) a table with module variables and funtions is returned. This is going to be 
 a result of require "greetings" expression.
 
 We then require it from the main program: 
@@ -66,9 +63,8 @@ greet.say_hi()
 ```
 
 #### Modules for The Ball, The Brick, and The Platform
-Let's start from module for the ball.
+Let's start from a module for the ball.
 According to what have been said, there is some boilerplate code, necessary to define module.
-
 ```lua
 local love = love
 
@@ -85,8 +81,7 @@ end
 return ball
 ```
 
-The first step is to move ball properties from previous example to position <*2> in ball.lua.
-
+The first step is to move ball properties from previous example to ball.lua.
 ```lua
 ...
 if setfenv then
@@ -108,7 +103,6 @@ can be split in noninteracting parts, regarding update and draw of the ball, the
 
 Therefore, it is convenient to define update and draw function in each module. 
 In the case of the ball:
-
 ```lua
 ...
 radius = 10
@@ -129,7 +123,6 @@ end
 ...
 ```
    
-Those pieces are added after properties definitions. 
 One thing to point out, is that we have to place `local love = require love` line in the beginning of the `ball.lua`
 Without this line we won't be able to call `love.graphics.circle` in the body of `draw()`
 
