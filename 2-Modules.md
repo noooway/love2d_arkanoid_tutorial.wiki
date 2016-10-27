@@ -33,23 +33,22 @@ function greetings.say_hi()
   print( hi_message )
 end
 
-return greetings --(*6)
+return greetings --(*7)
 ```
 
-The location (\*1) can be used to load other modules.  
-(\*2) declares a temporary name, used for a table which is module going to return.  
-If-else structure at (\*3) changes scope of a file from global to module table. 
-This idiom is slightly different for Lua 5.1 and Lua 5.2
-By default, a scope in the module is global. 
-That is, any nonlocal variable will be visible to a whole program.  
-The place (\*4) is for actual useful properties. 
-At (\*5) two module variables are declared: 
-We can prefix a variable with a module table name: both forms are equivalent in the result they produce.
-hi_message is prefixed with module temporaty name. This form with module prefix produces same 
-result to form without prefix used in hello_message. Result is equivalent.
-At (*\6) two functions are declared inside the module. Again, one declaration is prefixed with
-module table name and result is equivalent to form without prefix. 
-At (\*6) a table with module variables and funtions is returned. This is going to be 
+(\*1): other modules are loaded in the beginning of the file.  
+(\*2): declaration of temporary table, used to store module contents. This table will be a result of requiring
+this module.  
+(\*3): By default, a scope in the module is global, that is, any nonlocal variable is visible in a whole program.
+Inside if-else, scope is changed such that any nonlocal variable is added to module table instead of global environment. This idiom is slightly different for Lua 5.1 and Lua 5.2, hence the if-else structure.  
+(\*4): After scope is changed, definition of module functions and variables starts.  
+(\*5): Two module variables are declared.
+It is possible to prefix a variable with a module table name:
+`hi_message` is prefixed with module temporaty name, while `hello_message` is not.
+Both forms are equivalent in the result they produce.  
+(\*6): Two functions are declared inside the module. Again, one declaration is prefixed with
+module table name and result is equivalent to the form without prefix.  
+(\*7): At  a table with module variables and functions is returned. This is going to be 
 a result of require "greetings" expression.
 
 We then require it from the main program: 
