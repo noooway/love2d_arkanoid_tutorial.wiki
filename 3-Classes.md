@@ -8,15 +8,15 @@ A good next step is to define separate classes for each of them, describing thei
 ####A digression on Lua class system.
 In Lua, a class is just a table, containing class functions (methods) and class variables. 
 Each instance of the class is also a table, configured such that any missing field is looked at the class-table. 
-This is done by configuring __index metamethod, which is called when an inquired field is missing in the table ( see details at ).
+This is done by configuring `__index` metamethod, which is called when an inquired field is missing in the table ( see details at ).
 
 Here is an example:
 
 ```lua
-  class_A = { name = "The Class", 
-					  say_hello_method = function( object ) 
-							 print( "hello from " .. object.name ) 
-					  end }
+  class_A = { name = "The Class",
+              say_hello_method = function( object )
+                  print( "hello from " .. object.name ) 
+              end }
   class_A.name
   == > "The Class"              --(*1)
   class_A.say_hello_method( class_A )
@@ -36,14 +36,14 @@ Here is an example:
   = = > hello from An Object --(*5)
 ```
 
-(\*1) Field `name` in the `class_A` table is set to "The Class"  
-(\*2) We call a function, stored in the field `say_hello_method` of the `class_A` table.  
+(\*1): Field `name` in the `class_A` table is set to "The Class"  
+(\*2): We call a function, stored in the field `say_hello_method` of the `class_A` table.  
 It expects a single argument "object". We pass `class_A` itself as such argument. 
-(\*3) We define a table `object_of_class_A`. Before `setmetatable` call, attempt to index `name` field returns error.  
-(\*4) After metatable for `object_of_class_A` is set, it is possible to index `name` value.  
+(\*3): We define a table `object_of_class_A`. Before `setmetatable` call, attempt to index `name` field returns error.  
+(\*4): After metatable for `object_of_class_A` is set, it is possible to index `name` value.  
 However, at this point field `name` is not set at `object_of_class_A`, so attempt to index it results in redirection to metatable. 
 In this case, metatable is `class_A` and value of it's `name` field is 'The Class'.    
-(\*5) We set field `name` in the `object_of_class_A`. 
+(\*5): We set field `name` in the `object_of_class_A`. 
 Now it can be successfully indexed without redirection to metatable.  
 The field `say_hello_method` does not present in `object_of_class_A` and it's value is searched for in the metatable ( `class_A` ).
 
