@@ -25,3 +25,4 @@
 23. [Fonts in Lives and Score](https://github.com/noooway/love2d_arkanoid_tutorial/wiki/Fonts-in-Lives-and-Score)
 24. [Mouse Controls](https://github.com/noooway/love2d_arkanoid_tutorial/wiki/Mouse-Controls)
 25. [Details: Random Bonuses](https://github.com/noooway/love2d_arkanoid_tutorial/wiki/Details:-Random-Bonuses)
+26. [Sound](https://github.com/noooway/love2d_arkanoid_tutorial/wiki/Sound)
