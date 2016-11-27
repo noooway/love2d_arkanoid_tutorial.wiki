@@ -20,3 +20,4 @@
 18. [Details: Glue Bonus](https://github.com/noooway/love2d_arkanoid_tutorial/wiki/Details:-Glue-Bonus)
 19. [Menu Buttons](https://github.com/noooway/love2d_arkanoid_tutorial/wiki/Menu-Buttons)
 20. [Lives and Score](https://github.com/noooway/love2d_arkanoid_tutorial/wiki/Lives-and-Score)
+21. [Wall Tiles](https://github.com/noooway/love2d_arkanoid_tutorial/wiki/Wall-Tiles)
