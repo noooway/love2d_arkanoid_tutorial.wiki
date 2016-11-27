@@ -1,9 +1,9 @@
 &nbsp;&nbsp;&nbsp; [Home](https://github.com/noooway/love2d_arkanoid_tutorial/wiki)
 
 1. [The Ball, The Brick, The Platform](https://github.com/noooway/love2d_arkanoid_tutorial/wiki/1-The-Ball,-The-Brick,-The-Platform)
-2. [Modules](https://github.com/noooway/love2d_arkanoid_tutorial/wiki/2-Modules)
+2. [Splitting Code into Several Files (Lua Modules)](https://github.com/noooway/love2d_arkanoid_tutorial/wiki/2-Modules)
 3. [Classes](https://github.com/noooway/love2d_arkanoid_tutorial/wiki/3-Classes)
-4. [Container Classes](https://github.com/noooway/love2d_arkanoid_tutorial/wiki/4-Container-Classes)
+4. [Other Bricks and The Walls (Container Classes)](https://github.com/noooway/love2d_arkanoid_tutorial/wiki/4-Container-Classes)
 5. [Detecting Collisions](https://github.com/noooway/love2d_arkanoid_tutorial/wiki/5-Detecting-Collisions)
 6. [Resolving Collisions](https://github.com/noooway/love2d_arkanoid_tutorial/wiki/6-Resolving-Collisions)
 7. [Loading Level From External File](https://github.com/noooway/love2d_arkanoid_tutorial/wiki/7-Loading-Level-From-External-File)
