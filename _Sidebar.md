@@ -17,4 +17,4 @@
 15. [Details: Add-New-Ball Bonus](https://github.com/noooway/love2d_arkanoid_tutorial/wiki/Details:-Add-New-Ball-Bonus)
 16. [Ball Launch From Platform (Two Objects Moving Together)](https://github.com/noooway/love2d_arkanoid_tutorial/wiki/Ball-Launch-From-Platform-%28Two-Objects-Moving-Together%29)
 17. [Details: Better Ball Rebounds](https://github.com/noooway/love2d_arkanoid_tutorial/wiki/Details:-Better-Ball-Rebounds)
-18. Packaging and Distribution
+18. [Details: Glue Bonus](https://github.com/noooway/love2d_arkanoid_tutorial/wiki/Details:-Glue-Bonus)
