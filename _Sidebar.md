@@ -23,3 +23,4 @@
 21. [Wall Tiles](https://github.com/noooway/love2d_arkanoid_tutorial/wiki/Wall-Tiles)
 22. [Side Panel Background](https://github.com/noooway/love2d_arkanoid_tutorial/wiki/Side-Panel-Background)
 23. [Fonts in Lives and Score](https://github.com/noooway/love2d_arkanoid_tutorial/wiki/Fonts-in-Lives-and-Score)
+24. [Mouse Controls](https://github.com/noooway/love2d_arkanoid_tutorial/wiki/Mouse-Controls)
