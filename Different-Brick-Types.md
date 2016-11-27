@@ -1,0 +1,141 @@
+So far all of our bricks react on ball collision similarly - they disappear on the first hit. 
+We want to add bricks that can take several hits. 
+Fot this we obviously need to change our collision system. 
+The idea is simle: we know the type of each brick, and we need to check it in collision. 
+Currently we encode each brick by twodigit number. 
+We can continue to work with that. 
+However, it helps code readability to define human readable types. 
+It is possible to create a table, that maps a correspondence between twodigit types and human readable types. 
+However I'll use a simpler approach and just define several methods that determine brick properties based on it's type. 
+I'll use a type composed of brick color and brick density. 
+
+Colors are red, orange, yellow, green, blue and purple. 
+In the first row bricks are 'simple'.
+In the second 'armored' 
+Third 'scrathed' 
+Fourth 'cracked'.
+Fifth is 'heavyarmored'
+
+Appropriate methods are following: 
+
+```lua
+function Brick:is_simple()
+   local row = math.floor( self.bricktype / 10 )
+   return ( row == 1 )
+end
+
+function Brick:is_armored()
+   local row = math.floor( self.bricktype / 10 )
+   return ( row == 2 )
+end
+
+function Brick:is_scratched()
+   local row = math.floor( self.bricktype / 10 )
+   return ( row == 3 )
+end
+
+function Brick:is_cracked()
+   local row = math.floor( self.bricktype / 10 )
+   return ( row == 4 )
+end
+
+function Brick:is_heavyarmored()
+   local row = math.floor( self.bricktype / 10 )
+   return ( row == 5 )
+end
+```
+
+If it is simple, we destroybrick on collision. 
+If it is armored, we change it to scratched 
+If it is scratched we change it to cracked 
+Cracked is destroid on collision. 
+Heavyarmored is unaffected by collisions.
+
+Ok, let's modify on-ball-collision accordibgly: 
+Lets put a template for case analisis there 
+
+```lua
+function Brick:react_on_ball_collision(	another_shape, separating_vector )
+   local big_enough_overlap = 0.5
+   local dx, dy = separating_vector.x, separating_vector.y
+   if ( math.abs( dx ) > big_enough_overlap ) or
+	  ( math.abs( dy ) > big_enough_overlap ) then
+	 if self:is_simple() then
+		self.to_destroy = true
+	 elseif self:is_armored() then
+			...
+	 elseif self:is_scratched() then
+		...
+	 elseif self:is_cracked() then
+			...
+	 elseif self:is_heavyarmored() then
+			...
+	 end
+   end
+end
+```
+
+Now we need a series of funcyions that are going to change types of the brick. 
+Armored-to-scratched, 
+Scratched-to-cracked. 
+We can make them simply by adding 10 to the brick type. 
+
+After brick type is changed we also have to redefine it's quad. 
+This is done by calling bricktype-to-quad function. 
+
+```lua
+function Brick:armored_to_scrathed()
+   self.bricktype = self.bricktype + 10
+   self.quad = self:bricktype_to_quad()
+end
+
+function Brick:scrathed_to_cracked()
+   self.bricktype = self.bricktype + 10
+   self.quad = self:bricktype_to_quad()
+end
+```
+
+
+Finally, our collision resolution code looks like this: 
+
+```lua
+function Brick:react_on_ball_collision(	another_shape, separating_vector )
+   local big_enough_overlap = 0.5
+   local dx, dy = separating_vector.x, separating_vector.y
+   if ( math.abs( dx ) > big_enough_overlap ) or
+	  ( math.abs( dy ) > big_enough_overlap ) then
+	 if self:is_simple() then
+		self.to_destroy = true
+	 elseif self:is_armored() then
+		self:armored_to_scratched()
+	 elseif self:is_scrathed() then
+		self:scrathed_to_cracked()
+	 elseif self:is_cracked() then
+		self.to_destroy = true
+	 elseif self:is_heavyarmored() then
+	 end
+   end
+end
+```
+
+
+Don't forget to remove heavyarmored bricks from check to next level switch. 
+
+```lua
+function BricksContainer:check_if_no_more_bricks()
+   local empty_row = true
+   for _, brick_row in pairs( self.bricks ) do
+	  local brick = next( brick_row )
+	  if brick == nil then
+	 empty_row = empty_row and true
+	  else
+	 if brick:is_heavyarmored() then
+		empty_row = empty_row and true
+	 else
+		empty_row = empty_row and false
+	 end
+	  end
+   end
+   self.no_more_bricks = empty_row
+end
+```
