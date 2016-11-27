@@ -1,0 +1,241 @@
+Now it is time to deal with graphical representation of our objects. 
+Love has several functions in love.graphics[link] module, that allow to load and display images on a screen. 
+In particular we are interested in love.image.load[link], which loads image from hard drive, 
+love.graphics.draw, which displays it, 
+and love.image.quad which allows to select a rectangular piece from the whole image and 
+display only it, instead of whole. 
+
+Typically you associate a certain image with each of your game objects and draw in love.draw. 
+
+I start from dealing with image for the ball.
+Love operates only with raster format, such as png or jpg.
+I've drawn all game images in the vector svg format (inkscape), which Love doesn't support. 
+It is necessary to export them into raster format.
+At this point, we have to define resolution for our game. 
+I use 800x600 (which probably is not optimal these days). 
+We have to tell love to run our game in window with such resolution. 
+This is done at the start of our game, in love.load in the main.lua 
+
+```lua
+function love.load()
+   local love_window_width = 800
+   local love_window_height = 600
+   love.window.setMode( love_window_width,
+						love_window_height,
+						{ fullscreen = false } )
+   Gamestate.registerEvents()
+   Gamestate.switch( menu )
+end
+```
+
+
+In practice, you typically draw a more of less comlete game screen to correctly get sizes and proportions and colors of diffetent game objects. 
+To obtain a complete imression of how everything looks together. 
+Typically this is done in high resolution. 
+When this is done, you have to somehow organise your elements to simplify work with them. 
+There is no right or wrong way of how to do it, as long as your game works. 
+However, there are several considerations that you should probably take into account.
+One of them is ease of maintaning of these separate parts of your graphics. 
+Another is a format your map editor of choise supports. 
+
+At first, it seems logical to create a separate image file for each object. 
+A certain drawback of such approach is that it is hard to update your graphics if you don't have any support for automation of export. 
+On the other hand, it allows to fine tune, which images to load, thus providing some control over memory consumption ( for small games memory is not an issue, but modern games are tens of GB in size, most of this size is occupied by graphical contents, you just can't load it all into memory ). 
+
+Another approach is to put everything into a single file. 
+This is fine and used commonly. 
+However, selecting appropriare quads becomes a bit messy. 
+
+I'll use a compromise between the two previous approaches and adapt a convention 
+that there is a separate file with graphics for each class of objects in the game. 
+That is, a separate image file for bricks, separate for platform and so on.
+
+I export all the graphics from svg to png format into img/800x600/* folder. 
+Now we need to work with them in the code. 
+
+A first step is to load the images somewhere. 
+A natural place to do so is in corresponding class definition. 
+We want each instatce of a class to have access to the appropriate image and we do not want to copy it into each object. 
+This is an ideal case for a class variable. 
+
+That way, each object of the class can access it and with appropriate quad definition drawn on a screen. 
+Class variables are defined in appropriate modules. 
+
+Along with image definition there is some information necessary to define quad.
+For the Ball. 
+
+```lua
+ image = love.graphics.newImage( "img/800x600/ball.png" )
+local x_tile_pos = 0
+local y_tile_pos = 0
+local ball_tile_width = 18
+local ball_tile_height = 18
+local tileset_width = 18
+local tileset_height = 18
+```
+
+Quad itself is defined in the constructor 
+For each class object we need to define quad field. 
+This is done in constructor. 
+
+```lua
+...
+   o.quad = o.quad or love.graphics.newQuad( x_tile_pos, y_tile_pos,
+		               		 ball_tile_width, ball_tile_height,
+				         tileset_width, tileset_height )
+...
+local x_tile_pos = 0
+local y_tile_pos = 0
+local ball_tile_width = 18
+local ball_tile_height = 18
+local tileset_width = 18
+local tileset_height = 18
+```
+
+While we are here, change the ball radius also:
+
+```lua
+   o.radius = o.radius or 9
+```
+
+I set default values for quad, but comonly you would need to pass quads as arguments to constructor. 
+So I'll also do it in game.enter() 
+(Code) 
+
+Finally, we need to change draw methods to display quads instead of rectangles. 
+For the ball: 
+
+```lua
+function Ball:draw()
+   love.graphics.draw( self.image,
+   		       self.quad, 
+   		       self.position.x - self.radius,
+   		       self.position.y - self.radius )
+end
+```
+
+After test, delete all the other functions. 
+
+Code for the platform is essentially similar, so I won't go over it.
+
+With bricks situation a bit more complicated. 
+Bricks can be of different type (Brick type is encoded in the level description). From this type we need to determine quad position in a tileset. 
+It is reasonable to define a function for such task: it would accept a brick type and return an appropriate quad. 
+We have bricks of diffetent density and color, arranged in a table-like structure in our tileset. 
+Basically, lets agree to decode brick types by two-digit number, where first digit is a row In a tileset and the second is a column
+( indexing starts from 1 in both cases ).
+The function to convert brick type to quad has the following form: 
+
+```lua
+function Brick:bricktype_to_quad( bricktype )
+   local row = math.floor( id / 10 )
+   local col = id % 10
+   local x_pos = single_tile_width * ( col - 1 )
+   local y_pos = single_tile_height * ( row - 1 )
+   return love.graphics.newQuad( x_pos, y_pos,
+				 brick_tile_width, brick_tile_height,
+				 tileset_width, tileset_height )
+end
+```
+
+We need to call it when constructing bricks: 
+
+```lua
+function Brick:new( o )
+   ...
+   o.bricktype = o.bricktype or 11
+   ...
+   o.quad = bricktype_to_quad( o.bricktype )
+   return o
+end
+```
+
+Due to change in brick size, we need to change map dimension to 8x11. 
+Also we need some adjustments in blocks placement in BlockContainer:
+
+```lua
+function BricksContainer:new( o )
+   o = o or {}
+   ...
+   o.rows = 11
+   o.columns = 8
+   o.top_left_position = vector( 47, 34 )
+   o.horizontal_distance = o.horizontal_distance or 0
+   o.vertical_distance = o.vertical_distance or 0
+   ...
+end
+```
+
+I don't want to deal with wall tiles by now, but it is nice to adjust walls position
+to get a better representation of the final version of the game screen 
+
+```lua
+local defaultThickness = 34
+local top_wall_thickness = 26
+local right_border_x_pos = 576
+
+function WallsContainer:new( o )
+   ...
+   o.wall_thickness = o.wall_thickness or defaultThickness
+   local left_wall = Wall:new{
+	  position = vector( 0, 0 ),
+	  width = o.wall_thickness,
+	  height = love.window.getHeight(),
+	  collider = o.collider
+   }
+   local right_wall = Wall:new{
+	  position = vector( right_border_x_pos, 0 ),
+	  width = o.wall_thickness,
+	  height = love.window.getHeight(),
+	  collider = o.collider
+   }
+   local top_wall = Wall:new{
+	  position = vector( 0, 0 ),
+	  width = right_border_x_pos,
+	  height = top_wall_thickness,
+	  collider = o.collider
+   }
+   local bottom_wall = Wall:new{
+	  position = vector( 0, love.window.getHeight() ),
+	  width = love.window.getWidth(),
+	  height = o.wall_thickness,
+	  collider = o.collider
+   }
+   ...
+end 
+```
+
+(*1) This size and position adjustments are back-and-forth boune process.
+Do not expect to get everything right on the first pass. 
+
+To demonstrate that everything works as expected, here is a test map with bricks of all type. 
+Don't forget to change sequence.lua accordingly. 
+
+```lua
+local level = {}
+
+if setfenv then
+   setfenv(1, level) -- for 5.1
+else
+   _ENV = level -- for 5.2
+end
+
+name = "everything" 
+
+bricks = {
+   {17, 17, 00, 00, 00, 00, 17, 17},
+   {17, 00, 00, 00, 00, 00, 00, 17},
+   {00, 00, 00, 00, 00, 00, 00, 00},
+   {00, 00, 00, 00, 00, 00, 00, 00},
+   {00, 00, 00, 00, 00, 00, 00, 00},
+   {21, 21, 22, 23, 24, 25, 26, 26},
+   {31, 31, 32, 33, 34, 35, 36, 36},
+   {41, 41, 42, 43, 44, 45, 46, 46},
+   {11, 11, 12, 13, 14, 15, 16, 16},
+   {00, 00, 00, 00, 00, 00, 00, 00},
+   {00, 00, 00, 00, 00, 00, 00, 00},
+}
+
+
+return level
+```
