@@ -1,0 +1,170 @@
+Before shipping your game to the public, it is necessary to get rid of the bugs, test, polish and add several game levels.
+I have settled on total number of 10.
+I won't describe details of this process but it is actually what constitutes significant part of game designer work.
+
+After this is done, we need to distribute the game somehow.
+Love provides two possibilities.
+First one is to create a .love package (which is just a zip archive) and run it with love interpreter.
+Second one is to bind love interpreter together with your game and distibute a self-contained executable file.
+
+Advantage of the first approach is simplicity for the developer.
+You don't need to worry about compilation, crosscompilation and so on. Advantage of the second is simplicity for the user. There is no need to install any additional software to run your game.
+ 
+For commercial games you'll most certainly want the second apprach. For this project, however, I'll stick to the first one.
+
+If you are using Linux, creating an *.love archive can be done by Makefile.
+I suggest this approach, just for sole joy of typing 'make love' command. 
+
+```make
+NAME=love2d_arkanoid_tutorial
+
+all: love
+
+love:
+		zip -r ${NAME}.love *.lua \
+				fonts HC img levels sounds \
+				credits.txt Makefile \
+				../LICENSE ../README.md
+
+clean:
+		rm -f *.love
+```
+
+I don't want to go into details of Makefile syntax. 
+In short, typing 'make', 'make all' or 'make love' will create a zip archive with all necessary files to run the game.
+Typing 'make clean' will delete this archive. 
+
+
+Announcing your game:
+To some extend, this work should be done by your publisher.
+However, for a hobby project some things have to be done manually.
+Publisher are doing this kind of work professionally.
+However, some basic things can be done manually.
+Below is a bunch of cites and forums, where you can announce your newly-created game.
+Look for amount of Views/Comments/Likes to see, which of them have most active community.
+
+Making a product is only quarter of the work.
+You also have to distribute it and provide support. 
+
+It is twofold.
+First, it can provide a feedback for your game, which would allow you to improve it.
+Second, it allows to increase Love community. More interesting projects and more buzz in forums
+will attract greater number of people to Love. Which means bigger community.
+Which, in turn, results in better support, more libraries, more interesting projects. 
+
+A general advice:
+Post a couple of screenshots and a gameplay video.
+If possible, provide link to source code. 
+
+Love2d-devoted resources:
+This is absolutely must. 
+Even if your game is in a prototype state.
+
+1) Love forums (example)
+https://love2d.org/forums/
+This place you already should know and love.
+Also do try to get your game to Love projects wiki section. 
+
+2) Reddit Love2d 
+https://www.reddit.com/r/love2d/
+
+3) Github: curated list of Love libraries.
+https://github.com/love2d-community/awesome-love2d
+
+4) Facebook
+
+Also, don't forget local LOVE-devoted resources:
+
+5) Vk ( popular russian social network )
+Разработка игр в LÖVE (LOVE2D, LOVE)
+https://vk.com/club61441078
+
+General social networks:
+Make sure to post announces of your game at least on your personal pages.
+Also, it is nice to get your game to some game-devoted publics, such as: [list-of-groups]
+
+  Facebook, twitter, instagramm.
+In Facebook, announce it on your personal page and also create a personal
+page for the project.
+
+Video blogs:
+Make sure to create a short video for youtube. 
+Also consider popular streaming platforms: twitch. 
+
+If your game is opensource:
+The world of opensource gaming is a barren desert ( with a couple of rare oasises ). Any drop of liquid counts.
+The most active community used to be found at OGA and FreeGameDev. 
+
+1) OpenGameArt
+http://opengameart.org/
+
+2) Freegamedev
+http://forum.freegamedev.net/
+
+Game Development Forums (international and local):
+Usually they have project showcase for indie or beginner's.
+
+1) Reddit gamedev 
+https://www.reddit.com/r/gamedev/
+
+2) Gamejolt http://gamejolt.com/forums
+There is also a devlog format, which looks promising (haven't tested). http://gamejolt.com/devlogs
+
+3) Itch 
+https://itch.io/community
+This is also a marketplace. 
+
+
+4) Fig https://www.fig.co/
+Newly annonced crowdfunding platform, specially for gamedev.
+This can be useful, if you are planning to raise money for development.
+Currently, this is for professionals mostly, but worth keeping an eye on.
+Probably they'll start a section with prototypes soon.
+
+Ludum Dare - форума нет:
+
+Local (in russian):
+gamedev.net
+
+2) gcup
+https://gcup.ru/forum/
+
+Это все по-моему довольно мертвое.
+3) make-games
+http://make-games.ru/forum/
+
+Digital game distribution platforms:
+
+1) Steam.
+It seems, that forums lack any special topics for developers. 
+On the other hand,  there is 'Concepts in Steam Greenlight'.
+Probably, you can publish your game there to get some feedback
+http://steamcommunity.com/workshop/browse/?appid=765&browsesort=trend&section=concepts
+
+2) Humble Indie Bundle https://www.humblebundle.com/
+It doesn't have forums, but it's possible  to create a 'Humble Gamepage'.
+https://www.humblebundle.com/developer
+This is probably more suitable for finished projects. 
+
+3) GOG
+
+4) Desura.
+
+General IT- and Gaming-Devoted Communities.
+
+Gamespot, Slashdot, IGN, etc.  
+Hundreds of them. Sometimes they have a forum, where you can announce your creation.
+
+The first one is devoted to open-source and GNU/Linux software, another is a blog platfrom for IT specialists:
+linux.org.ru
+habr
+
+If your game runs on mobile devices:
+Mobile gaming is wast and another topic in it's own.
+Also, a couple of mobile-games devoted forums:
+
+Make sure to get to markets.
+
+
+Запостить сюда скриншоты с гитхаб-трафика. До и после. 
+И количество посещений на каждом форуме за 3 недели. 
