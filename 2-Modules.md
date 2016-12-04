@@ -2,7 +2,7 @@ Right now the program is quite small.
 However, features pile up quickly, so that amount of code grows sufficiently.
 It is much better to split the program into different files to simplify it's maintenance. A good idea is to make a separate files for the ball, the brick and the platform tables that were defined previously.
 
-#### Digression on Lua modules
+#### Intro to Lua Modules
 Typically, a module in Lua is a file, that contains a definition for a table with some functions and variables.
 This table is returned, when module is `require`d.
 It is stored in some variable in the program `some_module = require "some_module_file"`.
