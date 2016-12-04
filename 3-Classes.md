@@ -5,7 +5,7 @@ it is a good idea to create a corresponding entity to model it in a program — 
 In our case, three concepts that have been already identified are the ball, the brick, and the platform.
 A good next step is to define separate classes for each of them, describing their behaviour. 
 
-####A digression on Lua class system.
+####Intro to Lua Class System.
 In Lua, a class is just a table, containing class functions (methods) and class variables. 
 Each instance of the class is also a table, configured such that any missing field is looked at the class-table. 
 This is done by configuring `__index` metamethod, which is called when an inquired field is missing in the table ( see details at ).
