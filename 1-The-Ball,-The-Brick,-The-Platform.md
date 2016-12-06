@@ -13,7 +13,6 @@ we need to define `love.load`, `love.update`, and `love.draw` callbacks.
 `love.draw` redraws the screen based on the current state of the objects.
 These functions have to operate on some objects, so we also need to define them and their properties. 
 ```lua
---main.lua
 --(*1)
 
 function love.load()
@@ -75,19 +74,19 @@ end
 
 In order to define `love.draw()`, we need some additional properties for our objects: a radius for the ball, a width and a height for the brick and the platform.
 Actual values are not important right now, so they can be assigned somewhat arbitrary.
-(Ellipsis is a keyword in Lua, but I'm going to use it to denote code skips. 
-Usually it's is clear from the context.)
 ```lua
-   ...
+   ..... --(*1)
    ball.radius = 10
-   ...
+   .....
    platform.width = 70
    platform.height = 20
-   ...
+   .....
    brick.width = 50
    brick.height = 30
-   ...
+   .....
 ```
+(\*1): I'm going to use 5 dots to denote code skips. Usually it's is clear from the context.
+
 Of course, it is reasonable to place these properties near position and speed definitions. 
 
 Now it is possible to define `love.draw()` callback.
