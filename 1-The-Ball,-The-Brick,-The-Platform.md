@@ -32,26 +32,26 @@ It will be cleaned up in the next chapters.
 
 The ball has a position and a speed:
 ```lua
-1 local ball = {}
-2 ball.position_x = 300
-3 ball.position_y = 300
-4 ball.speed_x = 300
-5 ball.speed_y = 300
+local ball = {}
+ball.position_x = 300
+ball.position_y = 300
+ball.speed_x = 300
+ball.speed_y = 300
 ```
 
 Same for the platform, but it doesn't need to have speed_y ( since it moves only horizontally ):
 ```lua
-8  local platform = {}
-9  platform.position_x = 500
-10 platform.position_y = 500
-11 platform.speed_x = 300
+local platform = {}
+platform.position_x = 500
+platform.position_y = 500
+platform.speed_x = 300
 ```
 
 The brick doesn't need speed at all:
 ```lua
-15 local brick = {}
-16 brick.position_x = 100
-17 brick.position_y = 100
+local brick = {}
+brick.position_x = 100
+brick.position_y = 100
 ```
 
 This information is enough to define `love.update()` callback.
@@ -103,15 +103,15 @@ function love.draw()
 			 ball.radius,
 			 segments_in_circle )
    love.graphics.rectangle( 'line',
-				platform.position_x,
-				platform.position_y,
-				platform.width,
-				platform.height )
+			    platform.position_x,
+			    platform.position_y,
+			    platform.width,
+			    platform.height )
    love.graphics.rectangle( 'line',
-				brick.position_x,
-				brick.position_y,
-				brick.width,
-				brick.height )
+			    brick.position_x,
+			    brick.position_y,
+			    brick.width,
+			    brick.height )
 end
 ```
 
@@ -120,7 +120,7 @@ We do not need them right now, but it is nice to put a remainder about them:
 ```lua
 function love.load()
 end
-...
+.....
 function love.quit()
   print("Thanks for playing! Come back soon!")
 end
