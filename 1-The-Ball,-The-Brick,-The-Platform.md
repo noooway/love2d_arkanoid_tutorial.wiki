@@ -72,7 +72,7 @@ end
 (\*1): The ball's position is updated according to it's speed.  
 (\*2): The platform reacts on arrow keys, as suggested by Hamster demo.
 
-In order to define `love.draw()`, we need some additional properties for our objects: a radius for the ball, a width and a height for the brick and the platform.
+In order to define `love.draw()`, we need some additional properties for our objects: a radius for the ball, and a width and a height for the brick and the platform.
 Actual values are not important right now, so they can be assigned somewhat arbitrary.
 ```lua
    ..... --(*1)
