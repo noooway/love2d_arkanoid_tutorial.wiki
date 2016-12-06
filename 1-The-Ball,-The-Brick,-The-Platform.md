@@ -13,6 +13,7 @@ we need to define `love.load`, `love.update`, and `love.draw` callbacks.
 `love.draw` redraws the screen based on the current state of the objects.
 These functions have to operate on some objects, so we also need to define them and their properties. 
 ```lua
+--main.lua
 --(*1)
 
 function love.load()
@@ -24,7 +25,7 @@ end
 function love.draw()
 end
 ```
-(*1): beginning of the file is a good place to define properties of several game objects
+(\*1): beginning of the file is a good place to define properties of several game objects
 
 For now, it is suffice to represent each object as a simple Lua table with some fields holding different properties.
 This is, of course, not an optimal way, but there is no need worry about the mess right now. 
@@ -32,26 +33,26 @@ It will be cleaned up in the next chapters.
 
 The ball has a position and a speed:
 ```lua
-local ball = {}
-ball.position_x = 300
-ball.position_y = 300
-ball.speed_x = 300
-ball.speed_y = 300
+1 local ball = {}
+2 ball.position_x = 300
+3 ball.position_y = 300
+4 ball.speed_x = 300
+5 ball.speed_y = 300
 ```
 
-Same for the platform, but it doesn't need to have speed_y ( since it moves only horizontaly ):
+Same for the platform, but it doesn't need to have speed_y ( since it moves only horizontally ):
 ```lua
-local platform = {}
-platform.position_x = 500
-platform.position_y = 500
-platform.speed_x = 300
+8  local platform = {}
+9  platform.position_x = 500
+10 platform.position_y = 500
+11 platform.speed_x = 300
 ```
 
 The brick doesn't need speed at all:
 ```lua
-local brick = {}
-brick.position_x = 100
-brick.position_y = 100
+15 local brick = {}
+16 brick.position_x = 100
+17 brick.position_y = 100
 ```
 
 This information is enough to define `love.update()` callback.
