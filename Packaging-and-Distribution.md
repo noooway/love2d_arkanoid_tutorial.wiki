@@ -65,8 +65,8 @@ https://love2d.org/forums/
 This place you already should know and love.
 Also do try to get your game to Love projects wiki section. 
 
-2) Reddit Love2d 
-https://www.reddit.com/r/love2d/
+2) [Reddit Love2d](https://www.reddit.com/r/love2d/)
+
 
 3) Github: curated list of Love libraries.
 https://github.com/love2d-community/awesome-love2d
