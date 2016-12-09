@@ -1,12 +1,12 @@
-Typical game consists of a number of interacting game objects. Each object has several 
+A typical videogame consists of a number of interacting game objects. Each object has certain 
 properties, that control how it is displayed, respond to player actions and
 interact with other game elements. 
 
 Things that are absolutely essential to any arkanoid-type game are a moving platform, 
-a number of bricks that a player has to break, and a ball bouncing back and forth between them.
+a number of bricks that the player have to break, and a ball bouncing back and forth between them.
 Let's start from getting them on a screen, so there is something to play with.
 
-As LÖVE [hamster ball demo](https://love2d.org/wiki/Tutorial:Hamster_Ball) tells us,
+As the LÖVE [hamster ball demo](https://love2d.org/wiki/Tutorial:Hamster_Ball) tells us,
 we need to define `love.load`, `love.update`, and `love.draw` callbacks.
 `love.load` is executed only once right after the game is launched,
 `love.update` is continually executed to update states of the game objects, and
@@ -39,7 +39,7 @@ ball.speed_x = 300
 ball.speed_y = 300
 ```
 
-Same for the platform, but it doesn't need to have speed_y ( since it moves only horizontally ):
+Same for the platform, but it doesn't need to have `speed_y` ( since it moves only horizontally ):
 ```lua
 local platform = {}
 platform.position_x = 500
@@ -70,7 +70,7 @@ end
 ```
 
 (\*1): The ball's position is updated according to it's speed.  
-(\*2): The platform reacts on arrow keys, as suggested by Hamster demo.
+(\*2): The platform reacts on the arrow keys, as suggested by the [Hamster demo](https://love2d.org/wiki/Tutorial:Hamster_Ball).  
 
 In order to define `love.draw()`, we need some additional properties for our objects: a radius for the ball, and a width and a height for the brick and the platform.
 Actual values are not important right now, so they can be assigned somewhat arbitrary.
