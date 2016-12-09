@@ -1,8 +1,19 @@
 Right now the program is quite small. 
-However, features pile up quickly, so that amount of code grows sufficiently.
-It is much better to split the program into different files to simplify it's maintenance. A good idea is to make separate files for the ball, the brick, and the platform tables that were defined previously.
+However, features pile up quickly, so that amount of code will grow sufficiently.
+It is much better to split the program into different files to simplify it's maintenance. 
+A good idea is to make separate files for the ball, the brick, and the platform tables that were defined previously.
 
 #### Intro to Lua Modules
+In Lua, `require` function is used to load external \*.lua files.
+When a file is `require`d, it's contents are executed. 
+The execution happens in the global environment of the program.
+
+A good practice is to isolate the code, that is loaded from the file, from the rest of the program.
+This is done by creating a local environment inside the file and executing all of the code inside this
+environment. Immediately a question arises, how to get the results into the main program. The answer is
+to use `return` statement inside the file. Whatever is `return`ed, will be the value of the `require` statement
+in the main program.
+
 Typically, a module in Lua is a file, that contains a definition for a table with some functions and variables.
 This table is returned, when module is `require`d.
 It is stored in some variable in the program `some_module = require "some_module_file"`.
