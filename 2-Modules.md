@@ -13,7 +13,7 @@ function say_hello()
 end
 ```
 
-
+You can load it into another Lua program with `require` function.
 In Lua, `require` function is used to load external \*.lua files.
 When a file is `require`d, it's contents are executed. 
 The execution happens in the global environment of the program.
