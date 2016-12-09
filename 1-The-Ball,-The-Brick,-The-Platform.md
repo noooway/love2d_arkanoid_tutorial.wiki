@@ -87,7 +87,7 @@ Actual values are not important right now, so they can be assigned somewhat arbi
 ```
 (\*1): I'm going to use 5 dots to denote code skips. Usually it's is clear from the context.
 
-Of course, it is reasonable to place these properties near position and speed definitions. 
+Of course, it is reasonable to place these properties near the position and the speed definitions. 
 
 Now it is possible to define `love.draw()` callback.
 There are a number of functions in [`love.graphics`](https://love2d.org/wiki/love.graphics), which are capable to draw graphical primitives.
