@@ -136,8 +136,8 @@ greet.say_hi()
 ```
 
 #### Modules for The Ball, The Brick, and The Platform
-Let's start from a module for the ball.
-According to what have been said, there is some boilerplate code, necessary to define module.
+Let's start from a module for the ball and place it into `ball.lua` file.
+According to what have been said, there is some boilerplate code, necessary to define the module:
 ```lua
 local love = love
 
@@ -149,14 +149,14 @@ else
    _ENV = ball -- for 5.2
 end
 
-...
+.....
 
 return ball
 ```
 
-The first step is to move ball properties from previous example to ball.lua.
+The first step is to move the ball properties from the previous example to the `ball.lua`:
 ```lua
-...
+.....
 if setfenv then
    setfenv(1, ball) -- for 5.1
 else
@@ -168,7 +168,7 @@ position_y = 300
 speed_x = 300
 speed_y = 300
 radius = 10
- ...
+.....
 ```
 
 Another thing that is useful to do is to notice that our previous `love.update()` and `love.draw()` functions
@@ -177,7 +177,7 @@ can be split in noninteracting parts, regarding update and draw of the ball, the
 Therefore, it is convenient to define update and draw function in each module. 
 In the case of the ball:
 ```lua
-...
+.....
 radius = 10
 
 function update( dt )
@@ -193,7 +193,7 @@ function draw()
 			 radius,
 			 segments_in_circle )
 end
-...
+.....
 ```
    
 One thing to point out, is that we have to place `local love = require love` line in the beginning of the `ball.lua`
@@ -205,21 +205,23 @@ In the `main.lua` we need to replace parts regarding ball update and draw by cal
 ball module. 
 function love.update( dt )
    ball.update( dt )
-   ...
+   .....
 end
  
 function love.draw()
    ball.draw()
-   ...
+   .....
 end
 ```
 
-Changes in brick.lua and platform.lua are quite similar, so I won't stop on them.
-After this is done, it is necessary to load created modules from the main.lua
+The `brick.lua` and the `platform.lua` are quite similar, so I won't stop on them.
+After they are done, it is necessary to load the created modules from the `main.lua`
 This is done by placing the following lines in the beginning of the file.
 
 ```lua
 local platform = require "platform"
 local ball = require "ball"
 local brick = require "brick"
+
+.....
 ```
