@@ -48,7 +48,7 @@ function say_hello()
   print( hello_message )
 end
 ```
-(\*1): empty table declaration. Actual name is not important and can be anything.
+(\*1): empty table declaration. Actual name is not important and can be anything.  
 (\*2): The code inside if-else does environment switch. It's form is slightly different depending on the 
 Lua version you are using.
 
