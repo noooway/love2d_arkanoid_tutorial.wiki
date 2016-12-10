@@ -48,7 +48,8 @@ function say_hello()
   print( hello_message )
 end
 ```
-
+The if-else construction does environment switch. It's form is slightly different depending on the 
+Lua version you are using.
 
 Immediately a question arises, how to get the results into the main program. The answer is
 to use `return` statement inside the file. Whatever is `return`ed, will be the value of the `require` statement
