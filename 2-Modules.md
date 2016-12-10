@@ -48,7 +48,9 @@ function say_hello()
   print( hello_message )
 end
 ```
-(\*1): empty table declaration. Actual name is not important and can be anything.  
+(\*1): empty table declaration. Actual name is not important and can be anything.
+Note that it is a local variable. The scope of the local variable in this case is limited to the file.
+If we omit `local`, our `greetings` table will end up in the global environment of the main program.  
 (\*2): The code inside if-else does environment switch. It's form is slightly different depending on the 
 Lua version you are using.
 
