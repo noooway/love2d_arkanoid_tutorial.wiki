@@ -32,7 +32,7 @@ Hello from Greetings module.
 A good practice is to prohibit the code from external files to mess with global environment of the main program.
 Therefore, it is necessary to isolate it from the rest of the program.
 This is done by creating a local environment inside the file and executing all of the code inside this
-environment. This is done by creating an empty table and setting it as the environment for the code in the file:
+environment. It is accomplished by creating an empty table and setting it as the environment for the code in the file:
 ```lua
 local greetings = {}
 
