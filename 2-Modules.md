@@ -29,7 +29,7 @@ function: 0x100cb20
 Hello from Greetings module.
 ```
 
-A good practice is to prohibit the code from external files to mess with global environment of the main program.
+A good practice is to prohibit the code from external files to mess with the global environment of the main program.
 Therefore, it is necessary to isolate it from the rest of the program.
 This is done by creating a local environment inside the file and executing all of the code inside this
 environment. It is accomplished by creating an empty table and setting it as the environment for the code in the file:
