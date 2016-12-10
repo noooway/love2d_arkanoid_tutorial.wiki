@@ -34,9 +34,9 @@ Therefore, it is necessary to isolate it from the rest of the program.
 This is done by creating a local environment inside the file and executing all of the code inside this
 environment. It is accomplished by creating an empty table and setting it as the environment for the code in the file:
 ```lua
-local greetings = {}
+local greetings = {} --(*1)
 
-if setfenv then 
+if setfenv then --(*2)
    setfenv(1, greetings) -- for 5.1
 else
    _ENV = greetings -- for 5.2
@@ -48,7 +48,8 @@ function say_hello()
   print( hello_message )
 end
 ```
-The if-else construction does environment switch. It's form is slightly different depending on the 
+(\*1): empty table declaration. Actual name is not important and can be anything.
+(\*2): The code inside if-else does environment switch. It's form is slightly different depending on the 
 Lua version you are using.
 
 Immediately a question arises, how to get the results into the main program. The answer is
