@@ -32,9 +32,10 @@ Hello from Greetings module.
 A good practice is to prohibit the code from external files to mess with the global environment of the main program.
 Therefore, it is necessary to isolate it from the rest of the program.
 This is done by creating a local environment inside the file and executing all of the code inside this
-environment. It is accomplished by creating an empty table and setting it as the environment for the code in the file:
+environment. It is accomplished by creating an empty table and setting it as the environment for the code in the file.
+As the first attempt let's try:
 ```lua
-local greetings = {} --(*1)
+greetings = {} --(*1)
 
 if setfenv then --(*2)
    setfenv(1, greetings) -- for 5.1
@@ -49,20 +50,37 @@ function say_hello()
 end
 ```
 (\*1): empty table declaration. Actual name is not important and can be anything.
-Note that it is a local variable. The scope of the local variable in this case is limited to the file.
-If we omit `local`, our `greetings` table will end up in the global environment of the main program.  
 (\*2): The code inside if-else does environment switch. It's form is slightly different depending on the 
 Lua version you are using.
 
-Immediately a question arises, how to get the results into the main program. The answer is
-to use `return` statement inside the file. Whatever is `return`ed, will be the value of the `require` statement
-in the main program.
+If we `require` such file, we get `greetings` table in the global environment with all the necessary
+definitions inside it:
+```
+> require "greetings"
+true
+> greetings.hello_message
+Hello from Greetings module.
+> greetings.say_hello
+function: 0x15b2a90
+```
 
-Typically, a module in Lua is a file, that contains a definition for a table with some functions and variables.
-This table is returned, when module is `require`d.
-It is stored in some variable in the program `some_module = require "some_module_file"`.
+```
+> greetings.say_hello()
+./greetings.lua:12: attempt to call a nil value (global 'print')
+stack traceback:
+        ./greetings.lua:12: in function <./greetings.lua:11>
+        (...tail calls...)
+        [C]: in ?
+```
 
-Here is an example module. Suppose it is saved in `greetings.lua` file
+We need to declare our empty table `local`. This way, it's scope would be limited to the file we are loading.
+At the end, we need to use `return` statement to actually return some results into the main code. 
+
+One last problem is with `print` function. It is not available in the `greetings` environment.
+Hence the error in the `say_hello` call. This is fixed by creating local variable `print` and assigning 
+it the value of the `print` from the global environment. Since the scope of a `local` variable is whole file,
+`say_hello` function now can get access to this `local` print. In a similar fashion it is necessary to
+load any global functions used by your module. 
 
 ```lua
 local print = print --(*1)
@@ -106,6 +124,7 @@ module table name and result is equivalent to the form without prefix.
 (\*7): At  a table with module variables and functions is returned. This is going to be 
 a result of require "greetings" expression.
 
+And this is a typical structure of the module.
 We then require it from the main program: 
 
 ```lua
