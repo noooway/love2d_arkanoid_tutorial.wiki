@@ -49,7 +49,7 @@ function say_hello()
   print( hello_message )
 end
 ```
-(\*1): empty table declaration. Actual name is not important and can be anything.
+(\*1): Empty table declaration. Actual name is not important and can be anything.  
 (\*2): The code inside if-else does environment switch. It's form is slightly different depending on the 
 Lua version you are using.
 
@@ -63,7 +63,8 @@ Hello from Greetings module.
 > greetings.say_hello
 function: 0x15b2a90
 ```
-
+There are two problems, however. The first one is that `greetings` table leaks in the
+global environment, which is not good. The second, the `say_hello` function doesn't work:
 ```
 > greetings.say_hello()
 ./greetings.lua:12: attempt to call a nil value (global 'print')
