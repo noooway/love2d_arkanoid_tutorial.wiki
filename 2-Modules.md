@@ -74,11 +74,13 @@ stack traceback:
         [C]: in ?
 ```
 
-We need to declare our empty table `local`. This way, it's scope would be limited to the file we are loading.
-At the end, we need to use `return` statement to actually return some results into the main code. 
+The first one is fixed by declaring our empty table `local`.
+This way, it's scope would be limited to the file we are loading.
+At the end of the module, we need to use `return` statement to actually return this table into the main code.
+The value of the `return` statement in the module will be the result of `require` in the main program. 
 
-One last problem is with `print` function. It is not available in the `greetings` environment.
-Hence the error in the `say_hello` call. This is fixed by creating local variable `print` and assigning 
+The problem with `say_hello` function is because the `print` function is not available in the `greetings` environment.
+This is fixed by creating local variable `print` and assigning 
 it the value of the `print` from the global environment. Since the scope of a `local` variable is whole file,
 `say_hello` function now can get access to this `local` print. In a similar fashion it is necessary to
 load any global functions used by your module. 
