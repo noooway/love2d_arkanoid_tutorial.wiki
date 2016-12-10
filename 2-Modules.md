@@ -4,7 +4,7 @@ It is much better to split the program into different files to simplify it's mai
 A good idea is to make separate files for the ball, the brick, and the platform tables that were defined previously.
 
 #### Intro to Lua Modules
-Say you have a `greetings.lua` file with some variables and function definitions:
+Say we have a `greetings.lua` file with some variables and function definitions:
 ```lua
 hello_message = "Hello from Greetings module."
 
@@ -12,11 +12,11 @@ function say_hello()
   print( hello_message )
 end
 ```
-You can load it into another Lua program with `require` function.
+It is possible to load it into another Lua program with `require` function.
 When a file is `require`d, it's contents are executed. 
 The execution happens in the global environment of the program.
-For example, if we `require` `greetings.lua` from the Lua interpreter, 
-the definitions in this file will be accessible in the global scope:
+For example, if we `require` `greetings.lua` in the Lua interpreter, 
+the definitions from this file will be accessible in the global scope:
 ```
 > require "greetings"
 true
