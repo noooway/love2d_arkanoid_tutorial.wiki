@@ -18,6 +18,17 @@ In Lua, `require` function is used to load external \*.lua files.
 When a file is `require`d, it's contents are executed. 
 The execution happens in the global environment of the program.
 
+```lua
+> require "greetings"
+true
+> hello_message
+Hello from Greetings module.
+> say_hello
+function: 0x100cb20
+> say_hello()
+Hello from Greetings module.
+```
+
 A good practice is to isolate the code, that is loaded from the file, from the rest of the program.
 This is done by creating a local environment inside the file and executing all of the code inside this
 environment. Immediately a question arises, how to get the results into the main program. The answer is
