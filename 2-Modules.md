@@ -15,11 +15,10 @@ end
 You can load it into another Lua program with `require` function.
 When a file is `require`d, it's contents are executed. 
 The execution happens in the global environment of the program.
-
 For example, if we `require` `greetings.lua` from the Lua interpreter, 
 the definitions in this file will be accessible in the global scope:
 ```
-> require "greetings"
+> require "greetings" --(*1)
 true
 > hello_message
 Hello from Greetings module.
@@ -28,6 +27,7 @@ function: 0x100cb20
 > say_hello()
 Hello from Greetings module.
 ```
+(\*1): note that ".lua" extension is omitted when file is required.
 
 A good practice is to isolate the code, that is loaded from the file, from the rest of the program.
 This is done by creating a local environment inside the file and executing all of the code inside this
