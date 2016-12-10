@@ -17,7 +17,7 @@ When a file is `require`d, it's contents are executed.
 The execution happens in the global environment of the program.
 For example, if we `require` `greetings.lua` in the Lua interpreter, 
 the definitions from this file will be accessible in the global scope 
-(note that ".lua" extension is omitted when file is required):
+(note that ".lua" extension is omitted when the file is required):
 ```
 > require "greetings"
 true
@@ -29,9 +29,28 @@ function: 0x100cb20
 Hello from Greetings module.
 ```
 
-A good practice is to isolate the code, that is loaded from the file, from the rest of the program.
+A good practice is to prohibit the code from external files to mess with global environment of the main program.
+Therefore, it is necessary to isolate it from the rest of the program.
 This is done by creating a local environment inside the file and executing all of the code inside this
-environment. Immediately a question arises, how to get the results into the main program. The answer is
+environment. This is done by creating an empty table and setting it as the environment for the code in the file:
+```lua
+local greetings = {}
+
+if setfenv then 
+   setfenv(1, greetings) -- for 5.1
+else
+   _ENV = greetings -- for 5.2
+end
+
+hello_message = "Hello from Greetings module."
+
+function say_hello()
+  print( hello_message )
+end
+```
+
+
+Immediately a question arises, how to get the results into the main program. The answer is
 to use `return` statement inside the file. Whatever is `return`ed, will be the value of the `require` statement
 in the main program.
 
