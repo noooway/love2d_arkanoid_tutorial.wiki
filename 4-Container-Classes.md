@@ -1,6 +1,6 @@
-Next step is to draw several brick on the screen.
-We'll need some kind of array to store them.
-In fact, it turns out to be more convinient to create a separate class for this purpose — BricksContainer.
+The next step is to draw several bricks on the screen.
+We'll need a some kind of array to store them.
+In fact, it turns out to be more convenient to create a separate class for this purpose — BricksContainer.
 
 This class is going to serve two basic purposes.
 First, it's going to manage all low level details of looping over different bricks.
