@@ -83,7 +83,7 @@ The problem with `say_hello` function is because the `print` function is not ava
 This is fixed by creating local variable `print` and assigning 
 it the value of the `print` from the global environment. Since the scope of a `local` variable is whole file,
 `say_hello` function now can get access to this `local` print. In a similar fashion it is necessary to
-load any global functions used by your module. 
+load any global functions used by the module. 
 
 ```lua
 local print = print --(*1)
@@ -113,8 +113,7 @@ return greetings --(*7)
 ```
 
 (\*1): other modules are loaded in the beginning of the file.  
-(\*2): declaration of temporary table, used to store module contents. This table will be a result of requiring
-this module.  
+(\*2): declaration of temporary table, used to store module contents. This table is returned at (\*7) and will be a result of requiring this module.  
 (\*3): By default, a scope in the module is global, that is, any nonlocal variable is visible in a whole program.
 Inside if-else, scope is changed such that any nonlocal variable is added to module table instead of global environment. This idiom is slightly different for Lua 5.1 and Lua 5.2, hence the if-else structure.  
 (\*4): After scope is changed, definition of module functions and variables starts.  
