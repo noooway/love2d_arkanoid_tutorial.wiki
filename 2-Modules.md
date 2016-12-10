@@ -199,10 +199,9 @@ end
 One thing to point out, is that we have to place `local love = require love` line in the beginning of the `ball.lua`
 Without this line we won't be able to call `love.graphics.circle` in the body of `draw()`
 
-In the `main.lua` we need to replace parts regarding ball update and draw by calls to update and draw from 
-
+In the `main.lua` we need to replace parts regarding the ball update and draw by calls to the update and draw from 
+the ball module. 
 ```lua
-ball module. 
 function love.update( dt )
    ball.update( dt )
    .....
