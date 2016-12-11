@@ -75,7 +75,7 @@ function love.load()
 end
 ```
 
-Now at each constructor we need to add the appropriate shapes to the `collider`. 
+Now at each constructor we need to add the appropriate shape to the `collider`. 
 Let's start from the Ball.
 
 ```lua
