@@ -49,7 +49,7 @@ end
 
 How to use this library in our project?
 First we need to create an HC world and add there all our objects.
-Obviously, creation should be done in love.load() ( don't forget to download the library and require it first. I've renamed the folder simply to HC ).
+Obviously, creation should be done in `love.load()` ( don't forget to download the library and require it first. I've renamed the folder simply to `HC` ).
 
 ```lua
 local Platform = require "Platform"
@@ -64,7 +64,7 @@ function love.load()
 end
 ```
 
-After the creation, it is necessary to pass collider instance to the constructors of the other objects, so we can later add appropriate shapes into it.
+After the creation, it is necessary to pass the collider instance to the constructors of the other objects, so we can later add appropriate shapes into it.
 
 ```lua
 function love.load()
@@ -76,14 +76,7 @@ function love.load()
 end
 ```
 
-It might be a good idea to store all collisions-related information in a separate subtable and write something like
-```lua
- ball = Ball:new( { collisions = { collider = collider } } )
- .....
-```
-but right now this seems like an overcomplication, so I'll use a simple approach.
-
-Now at each constructor we need to add appropriate shapes to the collider. 
+Now at each constructor we need to add the appropriate shapes to the collider. 
 Let's start from the Ball.
 
 ```lua
