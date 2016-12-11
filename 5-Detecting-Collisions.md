@@ -64,7 +64,7 @@ function love.load()
 end
 ```
 
-After the creation, it is necessary to pass the collider instance to the constructors of the other objects, so we can later add appropriate shapes into it.
+After the creation, it is necessary to pass the `collider` instance to the constructors of the other objects, so we can later add appropriate shapes into it.
 
 ```lua
 function love.load()
@@ -76,7 +76,7 @@ function love.load()
 end
 ```
 
-Now at each constructor we need to add the appropriate shapes to the collider. 
+Now at each constructor we need to add the appropriate shapes to the `collider`. 
 Let's start from the Ball.
 
 ```lua
@@ -91,11 +91,11 @@ function Ball:new( o )
    return o
 end
 ```
-(\*1): First, inside each ball object we are going to store a reference to the collider object.  
-(\*2): And when each new ball object is constructed, we are going to add an appropriate shape to the collider.
+(\*1): First, inside each ball object we are going to store a reference to the `collider` object.  
+(\*2): And when each new ball object is constructed, we are going to add an appropriate shape to the `collider`.
 
-We need to keep the ball.position and the position of the ball.collider_shape in sync.
-Therefore, during each update we are going to call a moveTo method of the ball.collider_shape to make it coincide with the ball.position.
+We need to keep the `ball.position` and the position of the `ball.collider_shape` in sync.
+Therefore, during each update we are going to call a `moveTo` method of the `ball.collider_shape` to make it coincide with the `ball.position`.
 
 ```lua
 function Ball:update( dt )
@@ -106,7 +106,7 @@ end
 
 This might seem like an unnecessary complication to have to duplicating variables, however for now it is better to leave it that way.
 
-HC also has a number of debugging methods that allow to draw each shape added to the collider.
+`HC` also has a number of debugging methods that allow to draw each shape added to the `collider`.
 It is good to use it for now to check that everything works as expected.
 I'm going to draw the shape of the ball in the transparent green. 
 
@@ -120,9 +120,9 @@ function Ball:draw()
 end
 ```
 
-It is necessary to make same changes in the Wall, Brick and Platform classes.
+It is necessary to make the same changes in the Wall, Brick and Platform classes.
 They are similar in nature, so I won't stop on them.
-Some care should be taken regarding rectangle:moveTo. 
+Some care should be taken regarding `rectangle:moveTo`. 
 It positions the center of the rectangle shape to the provided coordinates, so a shift is necessary.
 
 ```lua
@@ -133,7 +133,7 @@ function Platform:update( dt )
 end
 ```
 
-Walls and bricks do not move, so there is no need to call moveTo method for their collider_shape.
+Walls and bricks do not move, so there is no need to call `moveTo` method for their `collider_shape`.
 Still, it is useful to draw appropriate shapes.
 
 ```lua
@@ -151,7 +151,7 @@ end
 ```
 
 We do not construct bricks and walls directly - this is done by bricks_container and walls_container.
-So we have to make sure that reference to collider is passed to bricks and walls.
+So we have to make sure that reference to `collider` is passed to bricks and walls.
 
 ```lua
 function BricksContainer:new( o )
@@ -173,7 +173,7 @@ end
 ```
 
 A final touch for this chapter is to display some information when actual collision happens.
-This is done by resolve_collisions function, placed in love.update.
+This is done by `resolve_collisions` function, placed in `love.update`.
 
 ```lua
 function love.update( dt )
@@ -183,7 +183,7 @@ end
 ```
 
 For now, it's definition is simple.
-As suggested by HC example, it prints a displacement vector when the ball collides with something
+As suggested by the `HC` example, it prints a displacement vector when the ball collides with something
 
 ```lua
 function resolve_collisions( dt )
