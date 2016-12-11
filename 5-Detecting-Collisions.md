@@ -13,7 +13,7 @@ The resolution of the collisions will be done purely manually.
 So, how does HC work?
 It maintains it's own world, so to say, populated by different geometrical primitives, called shapes.
 Those shapes are added to the world manually, and each time you add one, you receive a reference to this shape.
-Then you can query this HC world by this shape-reference and it will tell you, what are other shapes, that overlap with the one you specified. 
+Then you can query this HC world by this shape-reference and it will tell you, what are the other shapes, that overlap with the one you specified. 
 Here is a slightly modified code from the [official example](http://hc.readthedocs.io/en/latest/):
 
 ```lua
