@@ -1,7 +1,7 @@
 Right now the program is quite small. 
 However, features pile up quickly, so that amount of code will grow sufficiently.
 It is much better to split the program into different files to simplify it's maintenance. 
-A good idea is to make separate files for the ball, the brick, and the platform tables that were defined previously.
+A good idea is to make separate files for the ball, the brick, and the platform tables that were defined in the previous part.
 
 #### Intro to Lua Modules
 Say we have a `greetings.lua` file with some variables and function definitions:
@@ -32,7 +32,7 @@ Hello from Greetings module.
 A good practice is to prohibit the code from external files to mess with the global environment of the main program.
 Therefore, it is necessary to isolate it from the rest of the program.
 This is done by creating a local environment inside the file and executing all of the code inside this
-environment. It is accomplished by creating an empty table and setting it as the environment for the code in the file.
+environment. In Lua, this is accomplished by creating an empty table and setting it as the environment for the code in the file.
 As the first attempt let's try:
 ```lua
 greetings = {} --(*1)
@@ -50,8 +50,8 @@ function say_hello()
 end
 ```
 (\*1): Empty table declaration. Actual name is not important and can be anything.  
-(\*2): The code inside if-else does environment switch. It's form is slightly different depending on the 
-Lua version you are using.
+(\*2): The code inside the if-else does environment switch. It's form is slightly different depending on the 
+Lua version.
 
 If we `require` such file, we get `greetings` table in the global environment with all the necessary
 definitions inside it:
@@ -64,7 +64,7 @@ Hello from Greetings module.
 function: 0x15b2a90
 ```
 There are two problems, however. The first one is that `greetings` table leaks in the
-global environment, which is not good. The second, the `say_hello` function doesn't work:
+global environment, which is not good. The second problem is that the `say_hello` function doesn't work:
 ```
 > greetings.say_hello()
 ./greetings.lua:12: attempt to call a nil value (global 'print')
@@ -74,14 +74,13 @@ stack traceback:
         [C]: in ?
 ```
 
-The first one is fixed by declaring our empty table `local`.
-This way, it's scope would be limited to the file we are loading.
+The first problem is fixed by declaring the empty table `local`.
+This way, it's scope would be limited to the file where it is declared.
 At the end of the module, we need to use `return` statement to actually return this table into the main code.
 The value of the `return` statement in the module will be the result of `require` in the main program. 
 
-The problem with `say_hello` function is because the `print` function is not available in the `greetings` environment.
-This is fixed by creating local variable `print` and assigning 
-it the value of the `print` from the global environment. Since the scope of a `local` variable is whole file,
+The problem with the `say_hello` function is because the `print` function is not available in the `greetings` environment. This is fixed by creating local variable `print` and assigning 
+it the value of the `print` from the global environment. Since the scope of a `local` variable is the whole file,
 `say_hello` function now can get access to this `local` print. In a similar fashion it is necessary to
 load any global functions used by the module. 
 
@@ -112,32 +111,32 @@ end
 return greetings --(*7)
 ```
 
-(\*1): other modules are loaded in the beginning of the file.  
-(\*2): declaration of temporary table, used to store module contents. This table is returned at (\*7) and will be a result of requiring this module.  
-(\*3): By default, a scope in the module is global, that is, any nonlocal variable is visible in a whole program.
-Inside if-else, scope is changed such that any nonlocal variable is added to module table instead of global environment. This idiom is slightly different for Lua 5.1 and Lua 5.2, hence the if-else structure.  
-(\*4): After scope is changed, definition of module functions and variables starts.  
-(\*5): Two module variables are declared.
-It is possible to prefix a variable with a module table name:
-`hi_message` is prefixed with module temporaty name, while `hello_message` is not.
-Both forms are equivalent in the result they produce.  
+(\*1): All the necessary functions and modules are loaded in the beginning of the file.  
+(\*2): A declaration of the temporary table, used to store module contents. This table is returned at (\*7) and will be a result of requiring this module from the main program.  
+(\*3): By default, a scope in the module is global, that is, any nonlocal variable is visible in the whole program.
+Inside the if-else, the scope is changed such that any nonlocal variable is added to the module table instead of the global environment. This idiom is slightly different for Lua 5.1 and Lua 5.2, hence the if-else structure.  
+(\*4): After the scope is changed, definitions of the module functions and variables starts.  
+(\*5): Two module variables are declared. It is possible to prefix a variable with a module table name:
+`hi_message` is prefixed with the module temporaty name, while `hello_message` is not. Both forms are equivalent in the result they produce.  
 (\*6): Two functions are declared inside the module. Again, one declaration is prefixed with
-module table name and result is equivalent to the form without prefix.  
-(\*7): At  a table with module variables and functions is returned. This is going to be 
-a result of require "greetings" expression.
+the module table name and the result is equivalent to the form without the prefix.  
+(\*7): The table with the module variables and functions is returned. This is going to be 
+a result of `require` "greetings" expression.
 
-And this is a typical structure of the module.
+This is a typical structure of the module.
 We then require it from the main program: 
 
 ```lua
-greet = require "greetings"
-greet.say_hello()
-greet.say_hi()
+> greet = require "greetings"
+> greet.say_hello()
+Hello from Greetings module.
+> greet.say_hi()
+Hi from Greetings module.
 ```
 
 #### Modules for The Ball, The Brick, and The Platform
 Let's start from a module for the ball and place it into `ball.lua` file.
-According to what have been said, there is some boilerplate code, necessary to define the module:
+According to what has been said, there is some boilerplate code, necessary to define the module:
 ```lua
 local love = love
 
@@ -171,8 +170,9 @@ radius = 10
 .....
 ```
 
-Another thing that is useful to do is to notice that our previous `love.update()` and `love.draw()` functions
-can be split in noninteracting parts, regarding update and draw of the ball, the brick and platform independently.
+Also we can notice that the previous `love.update()` and `love.draw()` functions
+can be split in noninteracting parts, regarding update and draw of the ball, 
+the brick and platform independently.
 
 Therefore, it is convenient to define update and draw function in each module. 
 In the case of the ball:
@@ -196,8 +196,7 @@ end
 .....
 ```
    
-One thing to point out, is that we have to place `local love = require love` line in the beginning of the `ball.lua`
-Without this line we won't be able to call `love.graphics.circle` in the body of `draw()`
+Because `love.graphics.circle` is used in the body of the `draw`, it is necessary to place `local love = require love` line in the beginning of the `ball.lua`.
 
 In the `main.lua` we need to replace parts regarding the ball update and draw by calls to the update and draw from 
 the ball module. 
