@@ -1,29 +1,28 @@
 Now it is time to deal with collisions.
-Collisions is a part of a game, where a good part of it's logic resigns.
+Collisions are a part of the game, where a good piece of it's logic resigns.
 We'll start from some basic things.
 
 A collision happens when two objects overlap.
-First we need to detect an overlap, then to react somehow.
+First we need to detect an overlap, then to react on it.
 
-It is possible to manually write overlap checking, however, I'm going to use external library, called HardonCollider ( HC ). [link]
-And resolution of collision will be done purely manually.
+It is possible to manually write overlap checking, however, I'm going to use an external library, called [HardonCollider (HC)](https://github.com/vrld/HC)
+The resolution of collisions will be done purely manually.
 
 So, how does HC work?
 It maintains it's own world, so to say, populated by different geometrical primitives, called shapes.
 Those shapes are added to the world manually, and each time you add one, you receive a reference to this shape.
 Then you can query this HC world by this shape-reference and it will tell you, what are other shapes, that overlap with the one you specified. 
-Here is a slightly modified code from the official example:
+Here is a slightly modified code from the [official example](http://hc.readthedocs.io/en/latest/):
 
 ```lua
-	 -- (*1) 
-HC = require 'HC'
-...
+HC = require 'HC' -- (*1) 
+.....
 
 function love.load()
 	--(*2)
 	rect = HC.rectangle(200,400,400,20)
 	circ = HC.circle(400,300,20)
-	...
+	.....
 end
 
 function love.update(dt)
@@ -37,22 +36,18 @@ function love.update(dt)
 									  delta.x, delta.y)
 		
 	end
-	...
+	.....
 end
 ```
-
-( see original example at  http://hc.readthedocs.io/en/latest/ )
 (*1) - first, it is necessary to load this library.
 (*2) - rectangle and circle are added to the HC 'world' to check collisions between them
-(*3) - both shapes positions are updated: circ is moved under the mouse coursore, and rect is rotated. 
-(*4) - we query HC on which shapes collide with circ. For each collision, the query returns two things: 
-   first is another shape, which circ collides with. Second is separation vector delta. We need to displace
-   circ by this vector to make sure that it will no longer overlap with another_shape. 
+(*3) - both shapes positions are updated: circ is moved under the mouse coursor, and rect is rotated. 
+(*4) - we query HC on which shapes collide with circ. For each collision, the query returns two things: the first one is another shape, that circ collides with; the second one is separation vector delta. We need to displace circ by this vector to make sure that it will no longer overlap with the another_shape.
 
 
 How to use this library in our project?
 First we need to create an HC world and add there all our objects.
-Creation obviously should be done in love.load() ( don't forget to download the library and require it first. I've renamed folder simply to HC ).
+Obviously, creation should be done in love.load() ( don't forget to download the library and require it first. I've renamed the folder simply to HC ).
 
 ```lua
 local Platform = require "Platform"
@@ -63,12 +58,11 @@ local HC = require "HC"
 
 function love.load()
    collider = HC.new()
-   ...
+   .....
 end
 ```
 
-After creation, it is necessary to pass collider instance to constructors of other objects, so we can later add appropriate shapes
-into it.
+After the creation, it is necessary to pass collider instance to the constructors of the other objects, so we can later add appropriate shapes into it.
 
 ```lua
 function love.load()
@@ -80,37 +74,33 @@ function love.load()
 end
 ```
 
-It might be a good idea to store all collision related information in a separate subtable. 
-And write something like
-
+It might be a good idea to store all collisions-related information in a separate subtable and write something like
 ```lua
  ball = Ball:new( { collisions = { collider = collider } } )
- ...
+ .....
 ```
+but right now this seems like an overcomplication, so I'll use a simple approach.
 
-but right now this seems like overcomplication, so I'll use a simple approach.
-
-Now at each constructor we need to add appropriate shapes to collider. 
+Now at each constructor we need to add appropriate shapes to the collider. 
 Let's start from the Ball.
 
 ```lua
 function Ball:new( o )
-   ...
+   .....
    o.speed = o.speed or vector( 300, 300 )
-   o.collider = o.collider or {}
-   o.collider_shape = o.collider:circle( o.position.x,
+   o.collider = o.collider or {} --(*1)
+   o.collider_shape = o.collider:circle( o.position.x,   --(*2)
 					 o.position.y,
 					 o.radius )
-   ...
+   .....
    return o
 end
 ```
+(\*1): First, inside each ball object we are going to store a reference to the collider object.  
+(\*2): And when each new ball object is constructed, we are going to add an appropriate shape to the collider.
 
-First, inside each ball object we are going to store a reference to collider object.
-And when each new ball object is constructed, we are going to add an appropriate shape to the collider.
-
-We need to keep ball.position and position of ball.collider_shape in sync.
-Therefore, during each update we are going to call a moveTo method of the ball.collider_shape to make it coincide with ball.position.
+We need to keep the ball.position and the position of the ball.collider_shape in sync.
+Therefore, during each update we are going to call a moveTo method of the ball.collider_shape to make it coincide with the ball.position.
 
 ```lua
 function Ball:update( dt )
@@ -121,13 +111,13 @@ end
 
 This might seem like an unnecessary complication to have to duplicating variables, however for now it is better to leave it that way.
 
-HC also has a number of debugging methods that allow to draw each shape added to collider.
+HC also has a number of debugging methods that allow to draw each shape added to the collider.
 It is good to use it for now to check that everything works as expected.
-I'm going to draw it in transparent green. 
+I'm going to draw the shape of the ball in the transparent green. 
 
 ```lua
 function Ball:draw()
-   ...
+   .....
    local r, g, b, a = love.graphics.getColor( )
    love.graphics.setColor( 0, 255, 0, 100 )
    self.collider_shape:draw( 'fill' )
@@ -135,13 +125,14 @@ function Ball:draw()
 end
 ```
 
-It is necessary to make same changes in Wall, Brick and Platform classes.
+It is necessary to make same changes in the Wall, Brick and Platform classes.
 They are similar in nature, so I won't stop on them.
-Some care should be taken regarding rectangle:moveTo. It positions center of the rectangle shape to the provided coordinates, so shift is necessary.
+Some care should be taken regarding rectangle:moveTo. 
+It positions the center of the rectangle shape to the provided coordinates, so a shift is necessary.
 
 ```lua
 function Platform:update( dt )
-   ...
+   .....
    self.collider_shape:moveTo( self.position.x + self.width / 2,
    			       self.position.y + self.height / 2 )
 end
@@ -173,7 +164,7 @@ function BricksContainer:new( o )
    o.name = o.name or "bricks_container"
    o.bricks = o.bricks or {}
    o.collider = o.collider or {}
-   ...
+   .....
 	 local new_brick = Brick:new{
 		width = o.brick_width,
 		height = o.brick_height,
@@ -181,7 +172,7 @@ function BricksContainer:new( o )
 		collider = o.collider
 	 }
 	 new_row[ col ] = new_brick
-   ...
+   .....
    return o
 end
 ```
@@ -191,7 +182,7 @@ This is done by resolve_collisions function, placed in love.update.
 
 ```lua
 function love.update( dt )
-   ...
+   .....
    resolve_collisions( dt )
 end
 ```
@@ -210,5 +201,5 @@ end
 ```
 
 For now we do not know what is ball colliding with exactly - a brick, a wall or the platform.
-Obviously, we need to know this information to properly resolve collisions. 
-This is done in the next chapter. 
+Obviously, we need to know this information to resolve collisions properly. 
+This is done in the next chapter.
