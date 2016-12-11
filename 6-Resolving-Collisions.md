@@ -1,20 +1,20 @@
-We can detect collisions, now it's time to deal with how our objects react on them, i.e. with collision resolution.
+We can detect collisions, now it's time to deal with how our objects react on them, i.e. with the collision resolution.
 
-Function resolve_collisions is responsible for this.
+The `resolve_collisions` function is responsible for this.
 In our current setting we have 4 types of collisions: ball-brick, ball-wall, ball-platform, and platform-wall.
 Certainly, they should be resolved differently.
-Right now we know the first shape, since we query collider for collision with it, but we can not tell a type of the second shape.
-To proceed, we need to somehow define it.
+Right now we know the first shape, since we query `collider` for collisions with it, but we can not tell a type of the second shape.
+To proceed, we need to somehow identify it.
 
 Hopefully, the trick is quite simple.
-For each game object, we add another field to it's collider_shape table, referencing this game object.
+For each game object, we add another field to it's `collider_shape` table, referencing this game object itself.
 Here is an example for the Ball class:
 
 ```lua
 function Ball:new( o )
-   ...
+   .....
    o.name = o.name or "ball"
-   ...
+   .....
    o.collider_shape = o.collider:circle( o.position.x,
 					 o.position.y,
 					 o.radius )
@@ -22,11 +22,10 @@ function Ball:new( o )
    return o
 end
 ```
+Same line, `o.collider_shape.game_object = o` should be added to the Brick, Wall and Platform classes.
 
-Same line  'o.collider_shape.game_object = o' should be added to the Brick, Wall and Platform classes.
-
-This way, in resolve_collision function we can get access to all properties of second colliding object by
-referencing another_shape.game_object table.
+This way, in the `resolve_collision` function we can get access to all properties of the second colliding object by
+referencing `another_shape.game_object` table.
 
 ```lua
 function resolve_collisions( dt )
@@ -38,11 +37,11 @@ function resolve_collisions( dt )
 end
 ```
 
-Note that another crutial ingredient for this trick is field name in each of Ball, Wall, Platform and Brick classes.
-It allows to identify the type of the object collision takes place with.
+Note that another crucial ingredient for this trick is the field `name` in each of the Ball, Wall, Platform and Brick classes.
+It allows to identify the type of the other object, that participates in the collision.
 
 Ok, so we have 4 types of collisions: ball-brick, ball-wall, ball-platform, and platform-wall.
-And for now the only reaction will to be to deny platform pass the walls, change ball speed on collision with anything, and destroy brick on collision with the ball.
+For now, the only reaction will to be to deny platform pass the walls, change ball speed on collision with anything, and destroy brick on collision with the ball.
 
 ```lua
 function resolve_collisions( dt )
@@ -72,7 +71,7 @@ end
 
 If collision is identified, we call an appropriate function, which resolves collision for each object.
 In ball-brick collision we call both callback for ball to react on a brick, and for brick to react on the ball.
-Note that we have to reverse separating_vector for react_on_ball_collision, since it is expect
+Note that we have to reverse `separating_vector` for `react_on_ball_collision`, since it is expected
 to point outside of the shape that experiences collision with another one.
 
 For platform-wall we simply need to shift platform position by separating vector. 
@@ -86,7 +85,7 @@ function Platform:react_on_wall_collision( other, separating_vector )
 end
 ```
 
-Platform is not affected by the ball, so we do not need Platform:react_on_ball_collision for now.
+Platform is not affected by the ball, so we do not need `Platform:react_on_ball_collision` for now.
 
 For ball, for we have 3 similar functions ( we'll make them different later ):
 
@@ -110,7 +109,7 @@ function Ball:react_on_platform_collision( another_shape, separating_vector )
 end
 ```
 
-Ball:normal_rebound function works like this:
+`Ball:normal_rebound` function works like this:
 
 ```lua
 function Ball:normal_rebound( separating_vector )
@@ -135,14 +134,14 @@ end
 If overlap over x or y-axis is big enough (i.e. more than 0.5 pixel), we reverse direction of the relevant speed 
 component.
 
-It is also necessary to shift ball initial position so it doesn't start colliding with bricks.
+It is also necessary to shift the ball initial position so it doesn't start colliding with bricks.
 This can be done by providing postion with constructor call or just by changing defualt position value.
 
 ```lua
 function Ball:new( o )
-   ...
+   .....
    o.position = o.position or vector( 500, 500 )
-   ...
+   .....
 end
 ```
 
