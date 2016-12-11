@@ -5,8 +5,10 @@ We'll start from some basic things.
 A collision happens when two objects overlap.
 First we need to detect an overlap, then to react on it.
 
-It is possible to manually write overlap checking, however, I'm going to use an external library, called [HardonCollider (HC)](https://github.com/vrld/HC)
-The resolution of collisions will be done purely manually.
+It is possible to code an overlap-checking from scratch.
+However, I'm going to use an external library, called [HardonCollider (HC)](https://github.com/vrld/HC).
+Unlike `love.physics` module, `HC` only serves to detect collisions, but does not resolve them.
+The resolution of the collisions will be done purely manually.
 
 So, how does HC work?
 It maintains it's own world, so to say, populated by different geometrical primitives, called shapes.
