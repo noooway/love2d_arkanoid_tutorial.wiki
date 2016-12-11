@@ -91,7 +91,7 @@ function Ball:new( o )
 end
 ```
 (\*1): First, inside each ball object we are going to store a reference to the `collider` object.  
-(\*2): And when each new ball object is constructed, we are going to add an appropriate shape to the `collider`.
+(\*2): When each new ball object is constructed, we are going to add an appropriate shape to the `collider`.
 
 We need to keep the `ball.position` and the position of the `ball.collider_shape` in sync.
 Therefore, during each update we are going to call a `moveTo` method of the `ball.collider_shape` to make it coincide with the `ball.position`.
