@@ -1,9 +1,9 @@
 A typical videogame consists of a number of interacting game objects. Each object has certain 
-properties, that control how it is displayed, respond to player actions and
-interact with other game elements. 
+properties, that control how it is displayed, responds to player actions and
+interacts with other game elements. 
 
 Things that are absolutely essential to any arkanoid-type game are a moving platform, 
-a number of bricks that the player have to break, and a ball bouncing back and forth between them.
+a number of bricks that the player has to break, and a ball bouncing back and forth between them.
 Let's start from getting them on a screen, so there is something to play with.
 
 As the LÖVE [hamster ball demo](https://love2d.org/wiki/Tutorial:Hamster_Ball) tells us,
