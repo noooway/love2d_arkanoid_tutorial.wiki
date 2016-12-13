@@ -121,7 +121,8 @@ function Ball:new( o )
    return o
 end
 ```
-(\*1) I'm loading [HUMP vector module](https://github.com/vrld/hump), which contains a class definition for a 2d-vector.   It is used at (\*3) to set speed and position of the ball.  
+(\*1) I'm loading [HUMP vector module](https://github.com/vrld/hump), which contains a class definition for a 2d-vector.   
+It is used at (\*3) to set speed and position of the ball.  
 (\*2) All the necessary ball properties are placed in the constructor.  
 (\*3) Position and speed are now vector objects.  
 
