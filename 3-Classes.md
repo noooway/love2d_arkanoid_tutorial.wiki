@@ -33,11 +33,9 @@ hello from An Object --(*5)
 
 (\*1): Field `name` in the `class_A` table is set to "The Class"  
 (\*2): We call a function, stored in the field `say_hello_method` of the `class_A` table.  
-It expects a single argument "object". We pass `class_A` itself as such argument. 
-(\*3): We define a table `object_of_class_A`. Before `setmetatable` call, attempt to index `name` field returns an error.  
-(\*4): After metatable for `object_of_class_A` is set, it is possible to index `name` value.  
-However, at this point field `name` is not set at `object_of_class_A`, so attempt to index it results in redirection to metatable. 
-In this case, metatable is `class_A` and value of it's `name` field is 'The Class'.    
+It expects a single argument `z`. We pass `class_A` itself as such argument. 
+(\*3): We define a table `object_of_class_A`. An attempt to index it's `name` field returns `nil`.  
+(\*4): After `__index` and `setmetatable` magic, an attempt to index the `name` field of the `object_of_class_A` doesn't return `nil` any longer. However, at this point field `name` is not set at `object_of_class_A`, so attempt to index it results in redirection to metatable. In this case, metatable is `class_A` and value of it's `name` field is 'The Class'.    
 (\*5): We set field `name` in the `object_of_class_A`. 
 Now it can be successfully indexed without redirection to metatable.  
 The field `say_hello_method` does not present in `object_of_class_A` and it's value is searched for in the metatable ( `class_A` ).
