@@ -1,8 +1,12 @@
-It turns out to be more convenient to use classes. 
+So far we have only a single brick in our game but soon enough we'll need more of them. 
+Different bricks share most properties, such as `update` and `draw` functions, but differ in position.
+We can create several bricks by making and maintaining an array of copies of the current `brick` table. 
+However, the same problem -- maintaining several objects that share a lot of common properties but still have some differences -- can accomplished much cleaner using classes.
+For standardization and unification, it is also convenient to define classes for the platform and the ball.
 
 ####Intro to Lua Class System.
 From a technical point, a class in Lua is a table, containing class functions (a.k.a. methods) and class variables. 
-Each instance (a.k.a. object) of the class is also a table, configured such that any missing field is looked at the class-table. In Lua this is achieved by configuring so-called `__index` metametod in each instance of the class. This `__index` metametod can be a function or another table that is used when an inquired field is missing in the table.
+Each instance (a.k.a. object) of the class is also a table, configured such that any missing field is looked at the class-table. This allows objects to have customized properties stored in their own table, while sharing common properties using the class table. In Lua, such arrangement is achieved by configuring so-called `__index` metamethod in each instance of the class. This `__index` metametod is either a function or another table that is used when an inquired field is missing in the table being quered. 
 
 Here is an example:
 ```lua
