@@ -121,10 +121,10 @@ function Ball:new( o )
    return o
 end
 ```
-(\*1) I'm loading [HUMP vector module](https://github.com/vrld/hump), which contains a class definition for a 2d-vector.   
+(\*1): I'm loading [HUMP vector module](https://github.com/vrld/hump), which contains a class definition for a 2d-vector.   
 It is used at (\*3) to set speed and position of the ball.  
-(\*2) All the necessary ball properties are placed in the constructor.  
-(\*3) Position and speed are now vector objects.  
+(\*2): All the necessary ball properties are placed in the constructor.  
+(\*3): Position and speed are now vector objects.  
 
 The `update` and `draw` functions now become methods, defined with the colon syntax:
 ```lua
@@ -172,4 +172,4 @@ end
 While syntactically simple, it marks a shift in point of view from tables and functions in them 
 to classes and methods.
 
-**Possible todo: Use hump.classes instead?**
+**Possible todo: Use hump.classes instead.**
