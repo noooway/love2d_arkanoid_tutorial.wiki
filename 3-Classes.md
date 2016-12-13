@@ -6,31 +6,29 @@ For standardization and unification purposes, it is also convenient to define cl
 
 ####Intro to Lua Class System.
 From a technical point, a class in Lua is a table, containing class functions (a.k.a. methods) and class variables. 
-Each instance (a.k.a. object) of the class is also a table, configured such that any missing field is looked at the class-table. This allows objects to have customized properties stored in their own table, while sharing common properties using the class table. In Lua, such arrangement is achieved by configuring so-called `__index` metamethod in each instance of the class. This `__index` metametod is either a function or another table that is used when an inquired field is missing in the table being quered. 
+Each instance (a.k.a. object) of the class is also a table, configured such that any missing field is looked at the class-table. This allows objects to have customized properties stored in their own table, while sharing common properties using the class table. In Lua, such arrangement is achieved by configuring so-called `__index` metamethod in each instance of the class. This `__index` metametod is either a function or another table that is used when an inquired field is missing in the quered table. 
 
 Here is an example:
 ```lua
-  class_A = { name = "The Class",
-              say_hello_method = function( object )
-                  print( "hello from " .. object.name ) 
-              end }
-  class_A.name
-  == > "The Class"              --(*1)
-  class_A.say_hello_method( class_A )
-  == > hello from The class   --(*2)
-
-  object_of_class_A = {}
-  object_of_class_A.name
-  == > *Error*       --(*3)
-  object_of_class_A.__index = class_A
-  setmetatable( object_of_class_A, object_of_class_A )
-  object_of_class_A.name 
-  = = > "The Class" --(*4)
-  object_of_class_A.say_hello_method( object_of_class_A )
-  = = > hello from The Class
-  object_of_class_A.name = "An object"
-  object_of_class_A.say_hello_method( object_of_class_A )
-  = = > hello from An Object --(*5)
+> class_A = {}
+> class_A.name = 'The Class'
+> class_A.say_hello_method = function( object ) print( "hello from " .. object.name ) end
+> class_A.name 
+The Class --(*1)
+> class_A.say_hello_method( class_A )
+hello from The class   --(*2)
+> object_of_class_A = {}
+> object_of_class_A.name
+nil --(*3)
+> object_of_class_A.__index = class_A
+> setmetatable( object_of_class_A, object_of_class_A )
+> object_of_class_A.name 
+The Class --(*4)
+> object_of_class_A.say_hello_method( object_of_class_A )
+hello from The Class
+> object_of_class_A.name = "An object"
+> object_of_class_A.say_hello_method( object_of_class_A )
+hello from An Object --(*5)
 ```
 
 (\*1): Field `name` in the `class_A` table is set to "The Class"  
