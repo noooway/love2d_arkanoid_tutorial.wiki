@@ -2,7 +2,7 @@ So far we have only a single brick in our game, but soon enough we'll need more 
 Different bricks share most properties, such as `update` and `draw` functions, but differ in position.
 We can create several bricks by making and maintaining an array of copies of the current `brick` table. 
 However, the same problem -- maintaining several objects that share a lot of common properties but still have some differences -- can accomplished much cleaner using classes.
-For standardization and unification, it is also convenient to define classes for the platform and the ball.
+For standardization and unification purposes, it is also convenient to define classes for the platform and the ball.
 
 ####Intro to Lua Class System.
 From a technical point, a class in Lua is a table, containing class functions (a.k.a. methods) and class variables. 
