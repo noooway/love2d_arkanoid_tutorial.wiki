@@ -66,24 +66,22 @@ end
 
 In our case: 
 ```lua
-function class_A:self_say_hello_method( hello_ending )
-  print( "self-hello from " .. self.name .. hello_ending )
-end
-class_A:self_say_hello_method( "!!!" )	
-= = > self-hello from The Class!!!
-object_of_class_A:self_say_hello_method( "???" )
-= = > self-hello from An Object???
+> function class_A:self_say_hello_method( hello_ending )
+>> print( "self-hello from " .. self.name .. hello_ending )
+>> end
+> class_A:self_say_hello_method( "!!!" )
+self-hello from The Class!!!
+> object_of_class_A:self_say_hello_method( "???" )
+self-hello from An Object???
 ```
 
 The dot and the colon forms can be mixed freely: 
-
 ```lua
-object_of_class_A.self_say_hello_method( object_of_class_A, "!!!" )
-= = > self-hello from An Object!!!
+> object_of_class_A.self_say_hello_method( object_of_class_A, "!!!" )
+self-hello from An Object!!!
 ```
 
-A common Lua idiom to define class looks like this:
-
+A common Lua idiom to define class constructor looks like this:
 ```lua
 function Class:new( o )
    o = o or {}
@@ -92,13 +90,13 @@ function Class:new( o )
    o.name = o.name or "Class"
    o.property_1 = o.property_1 or 10
    o.property_2 = o.property_2 or 20
-   ...
+   .....
    return o
 end
 ```
 
-After a call to the Class:new() method it will return a table with __index pointing to Class table,
-and some properties with predefined values. Effectively, it's an object of the class Class. 
+After a call to the `Class:new()` method it will return a table with `__index` pointing to `Class` table,
+and some properties with predefined values. Effectively, it's an object of the class `Class`. 
 
 One more thing: in Lua syntax 
    some_function{} 
