@@ -12,7 +12,7 @@ Here is an example:
 ```lua
 > class_A = {}
 > class_A.name = 'The Class'
-> class_A.say_hello_method = function( object ) print( "hello from " .. object.name ) end
+> class_A.say_hello_method = function( o ) print( "hello from " .. o.name ) end
 > class_A.name 
 The Class --(*1)
 > class_A.say_hello_method( class_A )
