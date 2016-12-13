@@ -1,14 +1,10 @@
-According to a well known programming rule of thumb, if, in a human language statement of a
-problem, there is a certain concept that has it's own name, or can be clearly pointed out and described, 
-it is a good idea to create a corresponding entity to model it in a program — a function, a data structure, or a class, or a method, or whatever.
-
-In our case, three concepts that have been already identified are the ball, the brick, and the platform.
-A good next step is to define separate classes for each of them, describing their behaviour. 
+Currently, the ball, the platform and the brick are represented by simple tables.
+However, it turns out to be more convenient to use classes. 
 
 ####Intro to Lua Class System.
-In Lua, a class is just a table, containing class functions (methods) and class variables. 
-Each instance of the class is also a table, configured such that any missing field is looked at the class-table. 
-This is done by configuring `__index` metamethod, which is called when an inquired field is missing in the table ( see details at ).
+In Lua, a class is just a table, containing class functions (class functions are traditionally called methods) and class variables. 
+Each instance (object) of the class is also a table, configured such that any missing field is looked at the class-table. 
+In Lua this is achieved by configuring `__index` metamethod. which is called when an inquired field is missing in the table ( see details at ).
 
 Here is an example:
 
