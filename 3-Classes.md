@@ -1,7 +1,7 @@
 So far we have only a single brick in our game, but we'll need more of them to construct a level. 
 Different bricks share most properties, such as `update` and `draw` functions, but differ in position.
 We can create several bricks by making and maintaining an array of copies of the current `brick` table. 
-However, the same problem -- maintaining several objects that share a lot of common properties but still have some differences -- can accomplished much cleaner using classes.
+However, the same problem -- maintaining several objects that share a lot of common properties but still have some differences -- can be accomplished much cleaner using classes.
 For standardization and unification purposes, it is also convenient to define classes for the platform and the ball.
 
 ####Intro to Lua Class System.
