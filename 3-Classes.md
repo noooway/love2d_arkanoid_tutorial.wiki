@@ -1,13 +1,10 @@
-Currently, the ball, the platform and the brick are represented by simple tables.
-However, it turns out to be more convenient to use classes. 
+It turns out to be more convenient to use classes. 
 
 ####Intro to Lua Class System.
-In Lua, a class is just a table, containing class functions (class functions are traditionally called methods) and class variables. 
-Each instance (object) of the class is also a table, configured such that any missing field is looked at the class-table. 
-In Lua this is achieved by configuring `__index` metamethod. which is called when an inquired field is missing in the table ( see details at ).
+From a technical point, a class in Lua is a table, containing class functions (a.k.a. methods) and class variables. 
+Each instance (a.k.a. object) of the class is also a table, configured such that any missing field is looked at the class-table. In Lua this is achieved by configuring so-called `__index` metametod in each instance of the class. This `__index` metametod can be a function or another table that is used when an inquired field is missing in the table.
 
 Here is an example:
-
 ```lua
   class_A = { name = "The Class",
               say_hello_method = function( object )
@@ -35,7 +32,7 @@ Here is an example:
 (\*1): Field `name` in the `class_A` table is set to "The Class"  
 (\*2): We call a function, stored in the field `say_hello_method` of the `class_A` table.  
 It expects a single argument "object". We pass `class_A` itself as such argument. 
-(\*3): We define a table `object_of_class_A`. Before `setmetatable` call, attempt to index `name` field returns error.  
+(\*3): We define a table `object_of_class_A`. Before `setmetatable` call, attempt to index `name` field returns an error.  
 (\*4): After metatable for `object_of_class_A` is set, it is possible to index `name` value.  
 However, at this point field `name` is not set at `object_of_class_A`, so attempt to index it results in redirection to metatable. 
 In this case, metatable is `class_A` and value of it's `name` field is 'The Class'.    
@@ -45,7 +42,7 @@ The field `say_hello_method` does not present in `object_of_class_A` and it's va
 
 
 There is a syntactic trick in Lua, which simplifies writing and calling methods — the colon syntax.
-When a method is called and it's name is prefixed by the colon, a table before ':' is substituted as a first formal parameter of the method:
+When a method is called and it's name is prefixed by the colon, a table before ':' is substituted as the first formal parameter of the method:
 
 ```lua
    some_table:function_inside_table() → some_table.function_inside_table( some_table )
@@ -113,34 +110,31 @@ is identical to
 It is commonly found in calls to class constructors, so don't be surprised. 
 
 ####Defining the game object classes.
-A common convention is to start class names from capital letter.
+A common convention is to start class names from the capital letter.
 Let's convert the ball module to the Ball class using class constructor definition idiom:
 
 ```lua
-		 1 local vector = require "vector"  --(*1)
-  2 local love = love
-  3 local setmetatable = setmetatable
-  4 
-     ...
- 12 
- 13 function Ball:new( o )
- 14    o = o or {}
- 15    setmetatable(o, self)
- 16    self.__index = self
- 17    o.name = o.name or "ball"
- 18    o.radius = o.radius or 10  -- (*2)
- 19    o.position = o.position or vector( 300, 300 ) --(*3)
- 20    o.speed = o.speed or vector( 300, 300 )
- 21    return o
- 22 end
+local vector = require "vector"  --(*1)
+local love = love
+local setmetatable = setmetatable
+.....
+function Ball:new( o )
+   o = o or {}
+   setmetatable(o, self)
+   self.__index = self
+   o.name = o.name or "ball"
+   o.radius = o.radius or 10  -- (*2)
+   o.position = o.position or vector( 300, 300 ) --(*3)
+   o.speed = o.speed or vector( 300, 300 )
+   return o
+end
 ```
 
-(*1) I'm using HUMP vector module [link], which contains a class definition for a 2d-vector. It is used at (*3)
-(*2) All the necessary ball properties are placed in the constructor
-(*3) Position and speed are now vector objects.
+(\*1) I'm loading [HUMP vector module](https://github.com/vrld/hump), which contains a class definition for a 2d-vector. It is used at (\*3) to set speed and position of the ball.  
+(\*2) All the necessary ball properties are placed in the constructor.  
+(\*3) Position and speed are now vector objects.  
 
-Update and draw function now become methods, defined with a colon syntax.
-
+The `update` and `draw` function now become methods, defined with the colon syntax:
 ```lua
 function Ball:update( dt )
    self.position = self.position + self.speed * dt
@@ -149,20 +143,19 @@ end
 function Ball:draw()
    local segments_in_circle = 16
    love.graphics.circle( 'line',
-			 self.position.x,
-			 self.position.y,
-			 self.radius,
-			 segments_in_circle )
+                         self.position.x,
+                         self.position.y,
+                         self.radius,
+                         segments_in_circle )
 end
 ```
 
 No other changes are needed for the Ball.
-Procedure to define Brick and Platform classes is mostly similar.
+A procedure to define the Brick and the Platform classes is mostly similar.
 By and large, there is no need for a separate Platform class, since we are not going to have more than one platform. 
-However, it is convinient to have this class just for standartisation and unification. 
+However, it is convenient to have this class just for standardization and unification. 
 
-After classes definition, in love.load() we need to call constructors of the classes to create game objects, which
-we are going to update and draw.
+After the classes are defined,  we need to call constructors of the classes in `love.load()` to create game objects, that we are going to update and draw.
 
 ```lua
 function love.load()
@@ -172,7 +165,7 @@ function love.load()
 end
 ```
 
-In love.update and love.draw, the only change is basically replacement of '.' by ':' .
+In `love.update` and `love.draw`, the only change is basically the replacement of '.' by ':' .
 
 ```lua
 function love.update( dt )
@@ -188,6 +181,7 @@ function love.draw()
 end
 ```
 
-While syntactically simple, it marks a shift of point of view from tables and functions inside them to classes and methods.
+While syntactically simple, it marks a shift of point of view from tables and functions inside them 
+to classes and methods.
 
 **Possible todo: Use hump.classes instead?**
