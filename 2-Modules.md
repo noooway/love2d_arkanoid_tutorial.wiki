@@ -53,8 +53,9 @@ end
 (\*2): The code inside the if-else does environment switch. It's form is slightly different depending on the 
 Lua version.
 
-If we `require` such file, we get `greetings` table in the global environment with all the necessary
-definitions inside it:
+After the environment switch (\*2), the `greetings` table acts as the global environment for the 
+rest of the code in the file. Therefore, all subsequent variables and function definitions are stored inside it. 
+On the other hand, the `greetings` table itself was declared before (\*2) and therefore belongs to the global environment of the main program. For example, if we `require` such file from interpreter, we get `greetings` table in the global environment with all the necessary definitions inside it:
 ```
 > require "greetings"
 true
