@@ -55,7 +55,7 @@ Lua version.
 
 After the environment switch (\*2), the `greetings` table acts as the global environment for the 
 rest of the code in the file. Therefore, all subsequent variables and function definitions are stored inside it. 
-On the other hand, the `greetings` table itself was declared before (\*2) and therefore belongs to the global environment of the main program. For example, if we `require` such file from interpreter, we get `greetings` table in the global environment with all the necessary definitions inside it:
+On the other hand, the `greetings` table itself was declared before (\*2) and therefore belongs to the global environment of the main program. For example, if we `require` such file from an interpreter, we would get `greetings` table in the global environment with all the necessary definitions inside it:
 ```
 > require "greetings"
 true
@@ -77,8 +77,8 @@ stack traceback:
 
 The first problem is fixed by declaring the empty table `local`.
 This way, it's scope would be limited to the file where it is declared.
-At the end of the module, we need to use `return` statement to actually return this table into the main code.
-The value of the `return` statement in the module will be the result of `require` in the main program. 
+With such declaration, it won't be defined in the global environment of the main program, and we would need to use `return` statement at the end of the module to actually return this table into the main code.
+The value of the `return` statement in the module will be the result of the `require` in the main program. 
 
 The problem with the `say_hello` function is because the `print` function is not available in the `greetings` environment. This is fixed by creating local variable `print` and assigning 
 it the value of the `print` from the global environment. Since the scope of a `local` variable is the whole file,
