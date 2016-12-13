@@ -81,7 +81,7 @@ The dot and the colon forms can be mixed freely:
 self-hello from An Object!!!
 ```
 
-A common Lua idiom to define class constructor looks like this:
+A common Lua idiom for class constructor looks like this:
 ```lua
 function Class:new( o )
    o = o or {}
@@ -95,7 +95,7 @@ function Class:new( o )
 end
 ```
 
-After a call to the `Class:new()` method it will return a table with `__index` pointing to `Class` table,
+After a call to the `Class:new()` method it will return a table with `__index` pointing to the `Class` table,
 and some properties with predefined values. Effectively, it's an object of the class `Class`. 
 
 One more thing: in Lua syntax `some_function{}` is identical to `some_function( {} )`.
@@ -121,12 +121,11 @@ function Ball:new( o )
    return o
 end
 ```
-
 (\*1) I'm loading [HUMP vector module](https://github.com/vrld/hump), which contains a class definition for a 2d-vector. It is used at (\*3) to set speed and position of the ball.  
 (\*2) All the necessary ball properties are placed in the constructor.  
 (\*3) Position and speed are now vector objects.  
 
-The `update` and `draw` function now become methods, defined with the colon syntax:
+The `update` and `draw` functions now become methods, defined with the colon syntax:
 ```lua
 function Ball:update( dt )
    self.position = self.position + self.speed * dt
@@ -144,11 +143,8 @@ end
 
 No other changes are needed for the Ball.
 A procedure to define the Brick and the Platform classes is mostly similar.
-By and large, there is no need for a separate Platform class, since we are not going to have more than one platform. 
-However, it is convenient to have this class just for standardization and unification. 
 
-After the classes are defined,  we need to call constructors of the classes in `love.load()` to create game objects, that we are going to update and draw.
-
+After the classes are defined,  we need to call constructors of the classes in `love.load()` to create game objects, that we are going to update and draw:
 ```lua
 function love.load()
    ball = Ball:new{}
@@ -158,7 +154,6 @@ end
 ```
 
 In `love.update` and `love.draw`, the only change is basically the replacement of '.' by ':' .
-
 ```lua
 function love.update( dt )
    ball:update( dt )
@@ -173,7 +168,7 @@ function love.draw()
 end
 ```
 
-While syntactically simple, it marks a shift of point of view from tables and functions inside them 
+While syntactically simple, it marks a shift in point of view from tables and functions in them 
 to classes and methods.
 
 **Possible todo: Use hump.classes instead?**
