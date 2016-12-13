@@ -98,11 +98,8 @@ end
 After a call to the `Class:new()` method it will return a table with `__index` pointing to `Class` table,
 and some properties with predefined values. Effectively, it's an object of the class `Class`. 
 
-One more thing: in Lua syntax 
-   some_function{} 
-is identical to 
-   some_function( {} )
-It is commonly found in calls to class constructors, so don't be surprised. 
+One more thing: in Lua syntax `some_function{}` is identical to `some_function( {} )`.
+Such shorthand is commonly found in calls to class constructors, so don't be surprised. 
 
 ####Defining the game object classes.
 A common convention is to start class names from the capital letter.
