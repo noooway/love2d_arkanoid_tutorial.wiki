@@ -38,21 +38,21 @@ It expects a single argument `z`. We pass `class_A` itself as such argument.
 (\*4): After `__index` and `setmetatable` magic, an attempt to index `object_of_class_A.name` field doesn't return `nil` any longer. However, at this point the field `name` still isn't set at the `object_of_class_A`, so the attempt to index it results in an invocation of the `__index` method. In this case, it points to the `class_A`, where it redirects the query for the `name`. The value this field is 'The Class', which is printed in the output.      
 (\*5): We set field `name` in the `object_of_class_A`. Now it can be successfully indexed without any redirections. Still, the field `say_hello_method` does not present in the `object_of_class_A` and it's value is searched for in the `class_A` (where `__index` points to).
 
-
 There is a syntactic trick in Lua, which simplifies writing and calling methods — the colon syntax.
-When a method is called and it's name is prefixed by the colon, a table before ':' is substituted as the first formal parameter of the method:
+When a method is prefixed by the colon instead of the dot, a table before ':' is substituted as the first formal parameter of the method:
 
 ```lua
-   some_table:function_inside_table() → some_table.function_inside_table( some_table )
+some_table:function_inside_table() 
+-- is equivalent to
+some_table.function_inside_table( some_table )
 ```
 
 That way it is possible to write:
-
 ```lua
-  class_A:say_hello_method()
-  == > hello from The Class
-  object_of_class_A:say_hello_method()
-  = = > hello from An Object 
+> class_A:say_hello_method()
+hello from The Class
+> object_of_class_A:say_hello_method()
+hello from An Object 
 ```
 
 It is also possible to define methods using colon syntax. 
