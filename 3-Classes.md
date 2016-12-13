@@ -30,7 +30,6 @@ hello from The Class
 > object_of_class_A.say_hello_method( object_of_class_A )
 hello from An Object --(*5)
 ```
-
 (\*1): Field `name` in the `class_A` table is set to "The Class".  
 (\*2): We call a function, stored in the field `say_hello_method` of the `class_A` table.  
 It expects a single argument `z`. We pass `class_A` itself as such argument.   
@@ -40,13 +39,11 @@ It expects a single argument `z`. We pass `class_A` itself as such argument.
 
 There is a syntactic trick in Lua, which simplifies writing and calling methods — the colon syntax.
 When a method is prefixed by the colon instead of the dot, a table before ':' is substituted as the first formal parameter of the method:
-
 ```lua
 some_table:function_inside_table() 
 -- is equivalent to
 some_table.function_inside_table( some_table )
 ```
-
 That way it is possible to write:
 ```lua
 > class_A:say_hello_method()
@@ -56,16 +53,18 @@ hello from An Object
 ```
 
 It is also possible to define methods using colon syntax. 
-In that case, a first formal parameter with name 'self' is implied.
-
+In that case, a first formal parameter with name `self` is implied.
 ```lua
-function some_table:function_inside_table( arg1, arg2, etc )  → function some_table.function_inside_table( self, arg1, arg2, etc )
-  ...                                                                                                   ...
-end	                                                                                             end
+function some_table:function_inside_table( arg1, arg2, etc )
+  ..... 
+end
+-- is equivalent to
+function some_table.function_inside_table( self, arg1, arg2, etc )
+  .....
+end
 ```
 
 In our case: 
-
 ```lua
 function class_A:self_say_hello_method( hello_ending )
   print( "self-hello from " .. self.name .. hello_ending )
