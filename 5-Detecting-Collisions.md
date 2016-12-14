@@ -43,7 +43,7 @@ end
 (\*1) - first, it is necessary to load this library.  
 (\*2) - rectangle and circle are added to the HC 'world' to check collisions between them.  
 (\*3) - both shapes positions are updated: circ is moved under the mouse coursor, and rect is rotated.  
-(\*4) - we query HC on which shapes collide with circ. For each collision, the query returns two things: the first one is another shape, that circ collides with; the second one is separation vector delta. We need to displace circ by this vector to make sure that it will no longer overlap with the another_shape.
+(\*4) - we query HC on which shapes collide with circ. For each collision, the query returns two things: the first one is another shape, that circ collides with; the second one is separation vector delta. We need to displace another shape by this vector to make sure that it will no longer overlap with the circ.
 
 
 How to use this library in our project?
