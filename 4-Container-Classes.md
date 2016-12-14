@@ -124,9 +124,9 @@ end
 ```
 
 While we are discussing container classes, it is also a good time to add walls to the borders of the screen.
-A wall is a rectangle, just as a brick is, so the Wall class is similar to Brick class, only renaming and change of default values is necessary.
-By default it's going to be a vertical wall 20 pixel wide on the left side of the screen.
-
+A wall is a rectangle, just as a brick is, so the `Wall` class is similar to the `Brick` class. 
+The only necessary changes are renaming and modification of the default values.
+By default, the wall will be 20 pixel wide, located vertically on the left side of the screen:
 ```lua
 function Wall:new( o )
    o = o or {}
@@ -140,9 +140,9 @@ function Wall:new( o )
 end
 ```
 
-We need a wall on each side of the screen, so we'll need a WallsContainer class.
-It is mostly similar to BricksContainer, except for constructor. 
-In BricksContainer it was necessary to define an array of bricks, in this case
+Since we need the walls on each side of the screen, it's useful to define `WallsContainer` class.
+It is mostly similar to `BricksContainer`, except for constructor. 
+In `BricksContainer` it was necessary to define an array of bricks, in this case
 there are only four walls on each side of the screen and there is no need to make o.walls a 2d array.
 
 ```lua
