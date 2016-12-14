@@ -128,7 +128,7 @@ It positions the center of the rectangle shape to the provided coordinates, so a
 function Platform:update( dt )
    .....
    self.collider_shape:moveTo( self.position.x + self.width / 2,
-   			       self.position.y + self.height / 2 )
+                               self.position.y + self.height / 2 )
 end
 ```
 
