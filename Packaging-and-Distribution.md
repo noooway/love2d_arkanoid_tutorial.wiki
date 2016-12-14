@@ -34,6 +34,10 @@ I don't want to go into details of Makefile syntax.
 In short, typing 'make', 'make all' or 'make love' will create a zip archive with all necessary files to run the game.
 Typing 'make clean' will delete this archive. 
 
+A helpful tool is [love-release](https://github.com/MisterDA/love-release), which automates distribution.
+
+With external tools such as [love.js](https://github.com/TannerRogalsky/love.js) it is relatively easy to 
+create a web-version of your game. Give it a try.
 
 Announcing your game:
 To some extend, this work should be done by your publisher.
