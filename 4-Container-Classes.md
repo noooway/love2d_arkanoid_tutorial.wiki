@@ -140,14 +140,14 @@ function Wall:new( o )
 end
 ```
 
-Since we need the walls on each side of the screen, it's useful to define `WallsContainer` class.
-It is mostly similar to `BricksContainer`, except for constructor. 
-In `BricksContainer` it was necessary to define an array of bricks, in this case
-there are only four walls on each side of the screen and there is no need to make o.walls a 2d array.
+Since we need 4 walls -- one on each side of the screen, -- it's useful to define `WallsContainer` class.
+It is mostly similar to `BricksContainer`, except for the constructor. 
+In `BricksContainer` it was necessary to define a 2d array of the bricks; in this case
+there are only four walls and there is no need to make `o.walls` a 2d array.
 
 ```lua
-   function WallsContainer:new( o )
-   ...
+function WallsContainer:new( o )
+   .....
    o.walls = o.walls or {}
    o.wall_thickness = o.wall_thickness or 20
    local left_wall = Wall:new{
@@ -174,27 +174,27 @@ there are only four walls on each side of the screen and there is no need to mak
    o.walls.right = right_wall
    o.walls.top = top_wall
    o.walls.bottom = bottom_wall
-   ...
+   .....
+end
 ```
 
-The walls overlap a bit, but that is not a problem.
+The walls overlap a bit, but currently that is not a problem.
 
-Iteration over walls in update and draw is also a bit simpler for 1d array:
-
+Iteration over the walls in `update` and `draw` is also a bit simpler for 1d array:
 ```lua
 function WallsContainer:update( dt )
    for _, wall in pairs( self.walls ) do
-	  wall:update( dt ) 
+       wall:update( dt ) 
    end   
 end
 
 function WallsContainer:draw()
    for _, wall in pairs( self.walls ) do
-	  wall:draw()
+       wall:draw()
    end   
 end
 ```
 
-Of course, it is also necessary to require "WallsContainer" from the main.lua,
-make an object of this type in love.load(), and then repeatedly call it's update and draw callbacks.
-This is done similar to bricks_container.
+Of course, it is also necessary to require `WallsContainer` from the `main.lua`,
+make an object of this type in `love.load()`, and then repeatedly call it's `update` and `draw` callbacks.
+This is all similar to the `bricks_container` case.
