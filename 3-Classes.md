@@ -101,7 +101,7 @@ and some properties with predefined values. Effectively, it's an object of the c
 In Lua syntax `some_function{}` is identical to `some_function( {} )`.
 Such shorthand is commonly found in calls to class constructors, so don't be surprised. 
 
-To implement inheritance, it is necessary to configure `__index` metamethod in the table representing a child class to point to the table representing the parent class. I'm not going to use inheritance in this project. 
+Finally, to implement inheritance, it is necessary to configure `__index` metamethod in the table representing the child class to point to the table representing the parent class. I won't need this, since I'm not going to use inheritance in this project. 
 
 ####Defining the game object classes.
 A common convention is to start class names from the capital letter.
