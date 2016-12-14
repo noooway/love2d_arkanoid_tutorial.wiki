@@ -34,7 +34,7 @@ hello from An Object --(*5)
 (\*2): We call a function, stored in the field `say_hello_method` of the `class_A` table.  
 It expects a single argument `z`. We pass `class_A` itself as such argument.   
 (\*3): We define a table `object_of_class_A`. An attempt to index it's `name` field returns `nil`.    
-(\*4): After `__index` and `setmetatable` magic, an attempt to index `object_of_class_A.name` field doesn't return `nil` any longer. However, at this point the field `name` still isn't set at the `object_of_class_A`, so the attempt to index it results in an invocation of the `__index` method. In this case, it points to the `class_A`, where it redirects the query for the `name`. The value this field is 'The Class', which is printed in the output.      
+(\*4): After `__index` and `setmetatable` magic, an attempt to index `object_of_class_A.name` field doesn't return `nil` any longer. However, at this point the field `name` still isn't set at the `object_of_class_A`, so the attempt to index it results in an invocation of the `__index` method. In this case, it points to the `class_A`, where it redirects the query for the `name`. The value of this field is 'The Class', which is printed in the output.      
 (\*5): We set field `name` in the `object_of_class_A`. Now it can be successfully indexed without any redirections. Still, the field `say_hello_method` does not present in the `object_of_class_A` and it's value is searched for in the `class_A` (where `__index` points to).
 
 There is a syntactic trick in Lua, which simplifies writing and calling methods — the colon syntax.
