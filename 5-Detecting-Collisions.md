@@ -1,6 +1,6 @@
 Now it is time to deal with collisions.
 A collision happens when two objects overlap.
-First we need to detect an overlap, then to react on it.
+First we need to detect an overlap, then to react on it (i.e. resolve collision).
 Collisions are the part of the game, where a good piece of it's logic resigns.
 We'll start from some basic things.
 
