@@ -22,7 +22,7 @@ function BricksContainer:new( o )
 end
 ```
 
-In arkanoid, bricks are laid on a level in 2d pattern.
+In arkanoid, bricks are laid on a level in a 2d pattern.
 We can make `o.bricks` array plain 1d rather than 2d. 
 However, the debugging and testing considerations suggest, that it is better to mimic the 2d structure and to make 
 this array 2d for easier access to individual bricks.
@@ -46,13 +46,13 @@ function BricksContainer:draw()
    end   
 end
 ```
-(\*1): an underscore `_` is valid Lua name, that is commonly used for dumb variables, 
-that are not used in the further code.  
+(\*1): an underscore `_` is a valid Lua name, that is commonly used for dumb variables, 
+that are not necessary in the further code.  
 
-We also have to populate the array with bricks. This is done in constructor.
+We also have to populate the array with bricks. This is also done in constructor.
 For each brick we have to provide at least it's top left corner position.
 To calculate this quantity for each brick, BricksContainer needs to know a number of rows and number of columns,
-position of the top left corner of the first brick, width and height of individual bricks, and, finally, horizontal and vertical distance between them.
+position of the top left corner of the first brick, width and height of individual bricks, and, finally, horizontal and vertical distances between them.
 With such information, it is possible to populate `o.bricks`: 
 
 ```lua
@@ -84,45 +84,42 @@ function BricksContainer:new( o )
    .....
 end 
 ```
-(\*1a) - (\*1b): definition of the properties necessary to compute top left corner position for each brick.  
+(\*1a)-(\*1b): definition of the properties necessary to compute top left corner position for each brick.  
 (\*2): top left position is computed.  
 (\*3): a new brick is created.  
 (\*4): the new brick is inserted into the table representing a row
 (\*5): the table holding a row of bricks is inserted into the `bricks` table. 
 
-Now, when the BricksContainer class is ready, it is necessary to require it in the main.lua
-We are not going to use individual Brick class from the main.lua ( unless for testing and debugging ), so it is possible to delete 
-corresponding require lines.
-
+After the `BricksContainer` class is ready, it is necessary to `require` it in the `main.lua`
+We are not going to use individual `Brick` class from the `main.lua` any longer (unless for testing and debugging), so it is possible to delete corresponding `require` lines.
 ```lua
 local Platform = require "Platform"
 local Ball = require "Ball"
 local BricksContainer = require "BricksContainer"
-...
+.....
 ```
 
-In love.load(), love.update() and love.draw() we also have to change individual brick to bricks_container.
-
+In `love.load()`, `love.update()` and `love.draw()` we also have to change individual `brick` to `bricks_container`:
 ```lua
 function love.load()
    ball = Ball:new()
    platform = Platform:new()
    bricks_container = BricksContainer:new()
-   ...
+   .....
 end
  
 function love.update( dt )
    ball:update( dt )
    platform:update( dt )
    bricks_container:update( dt )
-   ...
+   .....
 end
  
 function love.draw()
    ball:draw()
    platform:draw()
    bricks_container:draw()
-   ...
+   .....
 end
 ```
 
