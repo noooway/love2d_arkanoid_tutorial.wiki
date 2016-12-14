@@ -1,16 +1,16 @@
-The next step is to draw several bricks on the screen.
-We'll need a some kind of array to store them.
-In fact, it turns out to be more convenient to create a separate class for this purpose — BricksContainer.
+Now, when the preparations are finished, the next step is to draw several bricks on the screen.
+We'll need an array of some kind to store them.
+In fact, it turns out to be more convenient to create a specialized class for this task — `BricksContainer`.
 
-This class is going to serve two basic purposes.
+`BricksContainer` is going to serve two basic purposes.
 First, it's going to manage all low level details of looping over different bricks.
 Second, it is responsible for, so to say, collective properties of these bricks. 
-For example, when there are no more bricks, we would need to change to next level.
+For example, when there are no more bricks left, we would need to change to the next level.
 Individual bricks do not need to know anything about other bricks. 
-Responsibility to track number of bricks is laid upon BricksContainer class.
+Therefore, responsibility to track remaining bricks is laid upon the `BricksContainer` class.
 
-So, the key component of this class is array, containing all bricks, which is defined in constructor ( o.bricks ):
-
+The key component of this class is an array, containing all the bricks. 
+Here is an according constructor definition:
 ```lua
 function BricksContainer:new( o )
    o = o or {}
@@ -18,70 +18,77 @@ function BricksContainer:new( o )
    self.__index = self
    o.name = o.name or "bricks_container"
    o.bricks = o.bricks or {}
-   ...
+   .....
 end
 ```
 
-In arcanoid, bricks are laid in 2d pattern.
-We can make o.bricks array plain 1d rather than 2d. 
-Debugging and testing considerations suggest, that it is better to mimic 2d structure and make this array 2d for easier access to individual bricks.
+In arkanoid, bricks are laid on a level in 2d pattern.
+We can make `o.bricks` array plain 1d rather than 2d. 
+However, the debugging and testing considerations suggest, that it is better to mimic the 2d structure and to make 
+this array 2d for easier access to individual bricks.
+2d array can be represented as a table of tables, with each inner table holding a single row of bricks. 
 
-That is, a table of tables, representing rows with bricks. 
-
-This allows to write update and draw functions:
-
+Such structure allows to define `update` and `draw` functions:
 ```lua
 function BricksContainer:update( dt )
-   for _, brick_row in pairs( self.bricks ) do
-	  for _, brick in pairs( brick_row ) do
-	 brick:update( dt )
-	  end
+   for _, brick_row in pairs( self.bricks ) do --(*1)
+      for _, brick in pairs( brick_row ) do
+         brick:update( dt )
+      end
    end   
 end
 
 function BricksContainer:draw()
    for _, brick_row in pairs( self.bricks ) do
-	  for _, brick in pairs( brick_row ) do
-	 brick:draw()
-	  end
+      for _, brick in pairs( brick_row ) do
+         brick:draw()
+      end
    end   
 end
 ```
+(\*1): an underscore `_` is valid Lua name, that is commonly used for dumb variables, 
+that are not used in the further code.  
 
-In constructor we also have to populate this bricks array.
+We also have to populate the array with bricks. This is done in constructor.
 For each brick we have to provide at least it's top left corner position.
-In order to do this, we need to define in BricksContainer number of rows and number of columns,
-position of the top left corner of the first brick,  width and height of individual brick, and finally horizontal and vertical distance between them.
-After that it is possible to populate o.bricks. 
+To calculate this quantity for each brick, BricksContainer needs to know a number of rows and number of columns,
+position of the top left corner of the first brick, width and height of individual bricks, and, finally, horizontal and vertical distance between them.
+With such information, it is possible to populate `o.bricks`: 
 
 ```lua
-       ...
+function BricksContainer:new( o )
+   .....
    o.bricks = o.bricks or {}
-   o.rows = 10
+   o.rows = 10 --(*1a)
    o.columns = 10   
    o.top_left_position = vector( 100, 50 )
    o.horizontal_distance = o.horizontal_distance or 10
    o.vertical_distance = o.vertical_distance or 10
    o.brick_width = o.brick_width or 50
-   o.brick_height = o.brick_height or 30
+   o.brick_height = o.brick_height or 30 --(*1b)
    for row = 1, o.rows do
       local new_row = {}
       for col = 1, o.columns do	 
-	 local new_brick_position = o.top_left_position +
-	    vector(
-	       ( col - 1 ) * ( o.brick_width + o.horizontal_distance ),
-	       ( row - 1 ) * ( o.brick_height + o.vertical_distance ) )
-	 local new_brick = Brick:new{
-	    width = o.brick_width,
-	    height = o.brick_height,
-	    position = new_brick_position
-	 }
-	 new_row[ col ] = new_brick
+          local new_brick_position = o.top_left_position +                    --(*2)
+             vector( ( col - 1 ) * ( o.brick_width + o.horizontal_distance ),
+                     ( row - 1 ) * ( o.brick_height + o.vertical_distance ) )  
+          local new_brick = Brick:new{    --(*3)
+             width = o.brick_width,
+             height = o.brick_height,
+             position = new_brick_position
+          }
+          new_row[ col ] = new_brick --(*4)
       end
-      o.bricks[ row ] = new_row
+      o.bricks[ row ] = new_row --(*5)
    end
-   ... 
+   .....
+end 
 ```
+(\*1a) - (\*1b): definition of the properties necessary to compute top left corner position for each brick.  
+(\*2): top left position is computed.  
+(\*3): a new brick is created.  
+(\*4): the new brick is inserted into the table representing a row
+(\*5): the table holding a row of bricks is inserted into the `bricks` table. 
 
 Now, when the BricksContainer class is ready, it is necessary to require it in the main.lua
 We are not going to use individual Brick class from the main.lua ( unless for testing and debugging ), so it is possible to delete 
