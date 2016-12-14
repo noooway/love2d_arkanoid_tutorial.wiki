@@ -149,8 +149,8 @@ function Brick:draw()
 end
 ```
 
-We do not construct bricks and walls directly - this is done by bricks_container and walls_container.
-So we have to make sure that reference to `collider` is passed to bricks and walls.
+We do not construct bricks and walls directly - this is done by `bricks_container` and `walls_container`.
+We have to make sure that reference to `collider` is passed to bricks and walls.
 
 ```lua
 function BricksContainer:new( o )
@@ -183,7 +183,6 @@ end
 
 For now, it's definition is simple.
 As suggested by the `HC` example, it prints a displacement vector when the ball collides with something
-
 ```lua
 function resolve_collisions( dt )
    for another_shape, delta in pairs( collider:collisions( ball.collider_shape ) ) do
