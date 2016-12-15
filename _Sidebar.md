@@ -1,4 +1,4 @@
-&nbsp;&nbsp;&nbsp; [Home](https://github.com/noooway/love2d_arkanoid_tutorial/wiki)
+&nbsp;&nbsp;&nbsp; [Home](https://github.com/noooway/love2d_arkanoid_tutorial/wiki)  
 &nbsp;&nbsp;&nbsp; [Acknowledgements](https://github.com/noooway/love2d_arkanoid_tutorial/wiki/Acknowledgements)
 
 1. [The Ball, The Brick, The Platform](https://github.com/noooway/love2d_arkanoid_tutorial/wiki/1-The-Ball,-The-Brick,-The-Platform)
