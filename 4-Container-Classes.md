@@ -87,7 +87,7 @@ end
 (\*1a)-(\*1b): definition of the properties necessary to compute top left corner position for each brick.  
 (\*2): top left position is computed.  
 (\*3): a new brick is created.  
-(\*4): the new brick is inserted into the table representing a row
+(\*4): the new brick is inserted into the table representing a row  
 (\*5): the table holding a row of bricks is inserted into the `bricks` table. 
 
 After the `BricksContainer` class is ready, it is necessary to `require` it in the `main.lua`
