@@ -81,7 +81,7 @@ It is also necessary to synchronize it's new position with the `HC` shape.
 function Platform:react_on_wall_collision( other, separating_vector )
    self.position = self.position + separating_vector
    self.collisions.shape:moveTo( self.position.x + self.width / 2,
-   				 self.position.y + self.height / 2 )   
+                                 self.position.y + self.height / 2 )   
 end
 ```
 
