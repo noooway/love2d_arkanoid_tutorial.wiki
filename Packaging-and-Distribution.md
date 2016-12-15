@@ -60,7 +60,7 @@ A general advice:
 Post a couple of screenshots and a gameplay video.
 If possible, provide link to source code. 
 If you post an announcement on a forum, the topic will become obsolete very soon, unless you bump
-it regularly. 
+it regularly -- be prepared to write (or prepare in advance) a sequence of updates to post roughly once a week.
 
 
 ####Love2d-devoted resources:
