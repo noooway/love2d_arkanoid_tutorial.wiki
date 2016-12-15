@@ -15,8 +15,8 @@ function Ball:new( o )
    o.name = o.name or "ball"
    .....
    o.collider_shape = o.collider:circle( o.position.x,
-					 o.position.y,
-					 o.radius )
+                                         o.position.y,
+                                         o.radius )
    o.collider_shape.game_object = o --(*1)
    return o
 end
