@@ -1,10 +1,9 @@
 Ok, we can detect collisions. 
 Now it's time to deal with how our objects react on them, i.e. with the collision resolution.
 
-Collision resolution happens in the `resolve_collisions` function.
 In our current setting we have 4 types of collisions: ball-brick, ball-wall, ball-platform, and platform-wall.
 Certainly, they should be resolved differently.
-Right now we know the first shape, since we query `collider` for collisions with it, but we can not tell the type of the second shape. To proceed, we need to identify it somehow.
+Right now, in the `resolve_collisions` function we can query `collider` for collisions with the `collider_shape` of any game object. `HC` would return all other colliding shapes, but we have no way to tell, which game objects they belong to. To proceed, we need to identify not only colliding shapes, but also corresponding game objects.
 
 Hopefully, the trick is simple.
 For each game object, we need to add another field into it's `collider_shape` table, referencing this game object itself.
