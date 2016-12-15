@@ -40,8 +40,7 @@ function resolve_collisions( dt )
 end
 ```
 
-Note that another crucial ingredient for this trick is the field `name` in each of the `Ball`, `Wall`, `Platform` and `Brick` classes.
-It allows to identify the type of the other object, that participates in the collision.
+Note that another crucial ingredient for this trick to work is the field `name` in each of the `Ball`, `Wall`, `Platform` and `Brick` classes. It allows to identify the type of the other object, that participates in the collision.
 
 Ok, so we have 4 types of collisions: ball-brick, ball-wall, ball-platform, and platform-wall.
 For now, the only reaction will to be to deny platform pass the walls, change ball speed on collision with anything, and destroy brick on collision with the ball.
@@ -51,8 +50,8 @@ function resolve_collisions( dt )
    -- Platform
    local collisions = collider:collisions( platform.collider_shape )
    for another_shape, separating_vector in pairs( collisions ) do
-	  if another_shape.game_object.name == "wall" then
-	 platform:react_on_wall_collision( another_shape, separating_vector )
+      if another_shape.game_object.name == "wall" then
+         platform:react_on_wall_collision( another_shape, separating_vector )
 	  end
    end
    -- Ball
