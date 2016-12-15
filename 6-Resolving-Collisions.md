@@ -42,8 +42,8 @@ end
 
 Note that another crucial ingredient for this trick to work is the field `name` in each of the `Ball`, `Wall`, `Platform` and `Brick` classes. It allows to identify the type of the other object, that participates in the collision.
 
-Now that we now what objects are colliding we can call appropriate methods that describe object's reaction
-on collision:
+Now that we know, what objects are colliding, we can call appropriate methods that describe 
+objects' reaction on collisions:
 ```lua
 function resolve_collisions( dt )
    -- Platform
@@ -69,16 +69,14 @@ function resolve_collisions( dt )
    end
 end
 ```
-(\*1): In ball-brick collision we call both callback for the ball to react on the brick (\*1a), 
-and for the brick to react on the ball (\*1b). Note that we have to reverse `separating_vector` for `react_on_ball_collision` (\*1c), since it is expected to point outside of the shape that 
-experiences collision with another one.
+(\*1): In the ball-brick collision, we call both the ball's method to react on the brick (\*1a), 
+as well as the brick's method to react on the ball (\*1b). Note, that we have to reverse `separating_vector` for `react_on_ball_collision` (\*1c), since it is expected to point outside of the shape that 
+experiences a collision with another one.
 
-Ok, so we have 4 types of collisions: ball-brick, ball-wall, ball-platform, and platform-wall.
-For now, the only reaction will to be to deny platform pass the walls, change ball speed on collision with anything, and destroy brick on collision with the ball.
+Speaking of actual collision effects, we need to deny platform pass the walls, change the ball speed on collision with anything, and destroy bricks on collision with the ball.
 
-For platform-wall we simply need to shift platform position by separating vector. 
-It is also necessary to synchronize the new position with HC shape.
-
+For the platform-wall, it is enough to shift the platform position by the separating vector. 
+It is also necessary to synchronize it's new position with the `HC` shape.
 ```lua
 function Platform:react_on_wall_collision( other, separating_vector )
    self.position = self.position + separating_vector
@@ -87,10 +85,9 @@ function Platform:react_on_wall_collision( other, separating_vector )
 end
 ```
 
-Platform is not affected by the ball, so we do not need `Platform:react_on_ball_collision` for now.
+Since the platform is not affected by the ball, we do not need `Platform:react_on_ball_collision` for now.
 
-For ball, for we have 3 similar functions ( we'll make them different later ):
-
+For the ball, for we have 3 similar functions ( we'll make them different later ):
 ```lua
 function Ball:react_on_wall_collision( another_shape, separating_vector )
    self.position = self.position + separating_vector
@@ -111,11 +108,10 @@ function Ball:react_on_platform_collision( another_shape, separating_vector )
 end
 ```
 
-`Ball:normal_rebound` function works like this:
-
+`Ball:normal_rebound` function reverses the direction of the x or y speed component if the overlap over relevant axis is big enough (i.e. more than 0.5 pixel):
 ```lua
 function Ball:normal_rebound( separating_vector )
-   local big_enough_overlap = 1
+   local big_enough_overlap = 0.5
    local vx, vy = self.speed:unpack()
    local dx, dy = separating_vector.x, separating_vector.y
    local new_vx, new_vy
@@ -127,18 +123,13 @@ function Ball:normal_rebound( separating_vector )
    if math.abs( dy ) > big_enough_overlap then
 	  new_vy = -vy
    else
-	  new_vy = vy
+          new_vy = vy
    end
    self.speed = vector( new_vx, new_vy )
 end
 ```
 
-If overlap over x or y-axis is big enough (i.e. more than 0.5 pixel), we reverse direction of the relevant speed 
-component.
-
-It is also necessary to shift the ball initial position so it doesn't start colliding with bricks.
-This can be done by providing postion with constructor call or just by changing defualt position value.
-
+It is also better to shift the ball's initial position in such a way, that it doesn't overlap with the bricks on the start of the level. This can be done by providing the position in the call to the constructor, or just by changing the default position value:
 ```lua
 function Ball:new( o )
    .....
@@ -147,16 +138,15 @@ function Ball:new( o )
 end
 ```
 
-One last thing we can do for now is to make brick disappear on collision with the ball.
-For brick to annihilate, we have to manually erase it from bricks_container table.
-Also, we should call a proper destructor, but there is no need for it right now.
-The mechanism is following: we add a flag to_destroy into the Brick class, which we raise on collision with the ball.
+One last thing that is left for now, is to make bricks disappear on the collision with the ball.
+To annihilate a brick, we have to call the brick's destructor and then manually erase it from the `bricks_container` table. 
 
+The mechanism is following: we add the flag `to_destroy` into the `Brick` class, which we raise on collision with the ball:
 ```lua
 function Brick:new( o )
    ...
    o.collider_shape.game_object = o
-   o.to_destroy = o.to_destroy or false
+   o.to_destroy = o.to_destroy or false  --(*1)
    return o
 end
 
@@ -165,26 +155,28 @@ function Brick:react_on_ball_collision(	another_shape, separating_vector )
    local big_enough_overlap = 0.5
    local dx, dy = separating_vector.x, separating_vector.y
    if ( math.abs( dx ) > big_enough_overlap ) or
-	  ( math.abs( dy ) > big_enough_overlap ) then
-	 self.to_destroy = true
+      ( math.abs( dy ) > big_enough_overlap ) then
+	 self.to_destroy = true  --(*2)
    end
 end
 ```
+(\*1): `to_destroy` flag in the constructor.  
+(\*2): `to_destroy` set to `true` if collision happens.  
 
-Then, we check these flags for each brick in bricks_container update() function.
-We remove bricks with to_destroy == true flag from the bricks_container.bricks table.
-For now, there is no need for nontrivial destructor for brick, except for we manually remove brick's shape from the collider to facilitate garbage collection.
+Then, for each brick we check these flags in the `bricks_container` `update()` function.
+We remove bricks with the `to_destroy == true` flag from the `bricks_container.bricks` table.
+For now, there is no need for nontrivial destructor for brick, except that I manually remove brick's shape from the `collider` to facilitate garbage collection.
 
 ```lua
 function BricksContainer:update( dt )
    for i, brick_row in pairs( self.bricks ) do
-	  for j, brick in pairs( brick_row ) do
-	 brick:update( dt )
-	 if brick.to_destroy then
-			brick.collider:remove( brick.collider_shape )
-		self.bricks[i][j] = nil
-	 end
-	  end
+      for j, brick in pairs( brick_row ) do
+         brick:update( dt )
+         if brick.to_destroy then
+            brick.collider:remove( brick.collider_shape )
+            self.bricks[i][j] = nil
+         end
+      end
    end   
 end
 ```
