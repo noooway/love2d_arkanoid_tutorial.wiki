@@ -132,17 +132,18 @@ This can be useful, if you are planning to raise money for development.
 Currently, this is for professionals mostly, but worth keeping an eye on.
 Probably they'll start a section with prototypes soon.
 
-5) Ludum Dare - форума нет:
-
 Local (in russian):  
-1) gamedev.net
+1) [GameDev.ru](http://www.gamedev.ru/forum/)
 
-2) gcup
-https://gcup.ru/forum/
+2) [gcup](https://gcup.ru/forum/)
 
-Это все по-моему довольно мертвое.
-3) make-games
-http://make-games.ru/forum/
+3) [make-games](http://make-games.ru/forum/)
+Not very active, but you won't lose much posting an announcement...
+
+####GameJams
+It won't hurt if you participate. Some of them have forums, where you can announce your game.
+
+1) [Ludum Dare](http://ludumdare.com/compo/)
 
 ####Digital game distribution platforms:
 
