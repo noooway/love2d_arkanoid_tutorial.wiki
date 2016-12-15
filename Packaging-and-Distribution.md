@@ -39,7 +39,7 @@ A helpful tool is [love-release](https://github.com/MisterDA/love-release), whic
 With external tools such as [love.js](https://github.com/TannerRogalsky/love.js) it is relatively easy to 
 create a web-version of your game. Give it a try.
 
-Announcing your game:
+### Announcing your game:
 To some extend, this work should be done by your publisher.
 However, for a hobby project some things have to be done manually.
 Publisher are doing this kind of work professionally.
@@ -59,31 +59,43 @@ Which, in turn, results in better support, more libraries, more interesting proj
 A general advice:
 Post a couple of screenshots and a gameplay video.
 If possible, provide link to source code. 
+If you post an announcement on a forum, the topic will become obsolete very soon, unless you bump
+it regularly. 
 
-Love2d-devoted resources:
+
+####Love2d-devoted resources:
+That's where most active audience can be found:
+
+1) [Love forums](https://love2d.org/forums/)  
+This place you already should know and love.
 This is absolutely must. 
 Even if your game is in a prototype state.
-
-1) Love forums (example)
-https://love2d.org/forums/
-This place you already should know and love.
 Also do try to get your game to Love projects wiki section. 
+Here is an example of early announcement [link].
 
-2) [Reddit Love2d](https://www.reddit.com/r/love2d/)
+2) [Reddit Love2d](https://www.reddit.com/r/love2d/)  
+[Example](https://www.reddit.com/r/love2d/comments/5gkc56/tutorial_on_making_arkanoidtype_game_with_love2d/)
 
+3) Github:   
+[A curated list of amazingly awesome LÖVE libraries, resources and shiny things.](https://github.com/love2d-community/awesome-love2d).
 
-3) Github: curated list of Love libraries.
-https://github.com/love2d-community/awesome-love2d
-
-4) Facebook
+4) Facebook:  
+[list of LOVE groups]
 
 Also, don't forget local LOVE-devoted resources:
 
-5) Vk ( popular russian social network )
-Разработка игр в LÖVE (LOVE2D, LOVE)
-https://vk.com/club61441078
+5) Vk ( popular russian social network )  
+[Разработка игр в LÖVE (LOVE2D, LOVE)](https://vk.com/club61441078)
 
-General social networks:
+####Forums of other Lua-based game engines:
+Show these lost souls the power of LOVE.
+Most frequently, the following surface up: [Corona](https://forums.coronalabs.com/),
+[Gideros](http://giderosmobile.com/forum/), [MOAI](http://getmoai.com/forums/),
+[Defold](https://forum.defold.com/c/Show-your-Defold-work), [Amulet](https://groups.google.com/forum/#!forum/amulet-forum]).
+Here is a more [comprehensive list](http://stackoverflow.com/questions/5053134/what-is-a-good-game-engine-that-uses-lua).
+
+
+####General social networks:
 Make sure to post announces of your game at least on your personal pages.
 Also, it is nice to get your game to some game-devoted publics, such as: [list-of-groups]
 
@@ -95,40 +107,35 @@ Video blogs:
 Make sure to create a short video for youtube. 
 Also consider popular streaming platforms: twitch. 
 
-If your game is opensource:
-The world of opensource gaming is a barren desert ( with a couple of rare oasises ). Any drop of liquid counts.
+####If your game is opensource:
+The world of opensource gaming is a barren desert ( with a couple of rare oases ). Any drop of liquid counts.
 The most active community used to be found at OGA and FreeGameDev. 
 
-1) OpenGameArt
-http://opengameart.org/
+1) [OpenGameArt](http://opengameart.org/)
 
-2) Freegamedev
-http://forum.freegamedev.net/
+2) [FreeGameDev](http://forum.freegamedev.net/)
 
-Game Development Forums (international and local):
+####Game Development Forums (international and local):  
 Usually they have project showcase for indie or beginner's.
 
-1) Reddit gamedev 
-https://www.reddit.com/r/gamedev/
+1) [Reddit gamedev](https://www.reddit.com/r/gamedev/)
 
-2) Gamejolt http://gamejolt.com/forums
+2) [Gamejolt](http://gamejolt.com/forums)  
 There is also a devlog format, which looks promising (haven't tested). http://gamejolt.com/devlogs
 
-3) Itch 
-https://itch.io/community
+3) [Itch](https://itch.io/community)  
 This is also a marketplace. 
 
-
-4) Fig https://www.fig.co/
-Newly annonced crowdfunding platform, specially for gamedev.
+4) [Fig](https://www.fig.co/)  
+Newly announced crowdfunding platform, specially for gamedev.
 This can be useful, if you are planning to raise money for development.
 Currently, this is for professionals mostly, but worth keeping an eye on.
 Probably they'll start a section with prototypes soon.
 
-Ludum Dare - форума нет:
+5) Ludum Dare - форума нет:
 
-Local (in russian):
-gamedev.net
+Local (in russian):  
+1) gamedev.net
 
 2) gcup
 https://gcup.ru/forum/
@@ -137,7 +144,7 @@ https://gcup.ru/forum/
 3) make-games
 http://make-games.ru/forum/
 
-Digital game distribution platforms:
+####Digital game distribution platforms:
 
 1) Steam.
 It seems, that forums lack any special topics for developers. 
@@ -145,7 +152,7 @@ On the other hand,  there is 'Concepts in Steam Greenlight'.
 Probably, you can publish your game there to get some feedback
 http://steamcommunity.com/workshop/browse/?appid=765&browsesort=trend&section=concepts
 
-2) Humble Indie Bundle https://www.humblebundle.com/
+2) [Humble Indie Bundle](https://www.humblebundle.com/)  
 It doesn't have forums, but it's possible  to create a 'Humble Gamepage'.
 https://www.humblebundle.com/developer
 This is probably more suitable for finished projects. 
@@ -154,16 +161,15 @@ This is probably more suitable for finished projects.
 
 4) Desura.
 
-General IT- and Gaming-Devoted Communities.
+####General IT- and Gaming-Devoted Communities.
 
-Gamespot, Slashdot, IGN, etc.  
+International: Gamespot, Slashdot, IGN, etc.  
 Hundreds of them. Sometimes they have a forum, where you can announce your creation.
 
+Local: linux.org.ru, habr
 The first one is devoted to open-source and GNU/Linux software, another is a blog platfrom for IT specialists:
-linux.org.ru
-habr
 
-If your game runs on mobile devices:
+####If your game runs on mobile devices:
 Mobile gaming is wast and another topic in it's own.
 Also, a couple of mobile-games devoted forums:
 
