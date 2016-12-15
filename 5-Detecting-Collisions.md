@@ -63,7 +63,7 @@ function love.load()
 end
 ```
 
-After the creation, it is necessary to pass the `collider` instance to the constructors of the other objects, so we can later add appropriate shapes into it.
+After the creation, it is necessary to pass the `collider` instance to the constructors of the other objects, so we can later add appropriate shapes into it:
 
 ```lua
 function love.load()
