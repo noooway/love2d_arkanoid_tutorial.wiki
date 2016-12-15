@@ -144,7 +144,7 @@ To annihilate a brick, we have to call the brick's destructor and then manually 
 The mechanism is following: we add the flag `to_destroy` into the `Brick` class, which we raise on collision with the ball:
 ```lua
 function Brick:new( o )
-   ...
+   .....
    o.collider_shape.game_object = o
    o.to_destroy = o.to_destroy or false  --(*1)
    return o
