@@ -156,7 +156,7 @@ function Brick:react_on_ball_collision(	another_shape, separating_vector )
    local dx, dy = separating_vector.x, separating_vector.y
    if ( math.abs( dx ) > big_enough_overlap ) or
       ( math.abs( dy ) > big_enough_overlap ) then
-	 self.to_destroy = true  --(*2)
+         self.to_destroy = true  --(*2)
    end
 end
 ```
