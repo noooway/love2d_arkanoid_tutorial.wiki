@@ -1,15 +1,14 @@
 Ok, we can detect collisions. 
 Now it's time to deal with how our objects react on them, i.e. with the collision resolution.
 
-The `resolve_collisions` function is responsible for this.
+Collision resolution happens in the `resolve_collisions` function.
 In our current setting we have 4 types of collisions: ball-brick, ball-wall, ball-platform, and platform-wall.
 Certainly, they should be resolved differently.
-Right now we know the first shape, since we query `collider` for collisions with it, but we can not tell a type of the second shape.
-To proceed, we need to somehow identify it.
+Right now we know the first shape, since we query `collider` for collisions with it, but we can not tell the type of the second shape. To proceed, we need to identify it somehow.
 
-Hopefully, the trick is quite simple.
-For each game object, we add another field to it's `collider_shape` table, referencing this game object itself.
-Here is an example for the Ball class:
+Hopefully, the trick is simple.
+For each game object, we need to add another field into it's `collider_shape` table, referencing this game object itself.
+Here is an example for the `Ball` class:
 
 ```lua
 function Ball:new( o )
@@ -19,26 +18,29 @@ function Ball:new( o )
    o.collider_shape = o.collider:circle( o.position.x,
 					 o.position.y,
 					 o.radius )
-   o.collider_shape.game_object = o
+   o.collider_shape.game_object = o --(*1)
    return o
 end
 ```
-Same line, `o.collider_shape.game_object = o` should be added to the Brick, Wall and Platform classes.
+(\*1): `o` is the new ball object we are constructing. `o.collider_shape` is the `HC`-shape object, used by
+`HC` to detect collisions. Internally, `o.collider_shape` is just a Lua table, so we can manually add the new field `game_object` to this table (as long as it doesn't mess with how `HC` works).  
 
-This way, in the `resolve_collision` function we can get access to all properties of the second colliding object by
-referencing `another_shape.game_object` table.
+Same line, `o.collider_shape.game_object = o` should be added to the `Brick`, `Wall` and `Platform` classes.
+
+This way, in the `resolve_collision` function we can get access to all properties of the 
+second colliding object by referencing `another_shape.game_object` table.
 
 ```lua
 function resolve_collisions( dt )
    for another_shape, delta in pairs( collider:collisions( ball.collider_shape ) ) do
-	  local toprint = string.format("Ball is colliding with %s. Separating vector = (%s,%s)",
-					another_shape.game_object.name, delta.x, delta.y)
+	  local toprint = string.format("Ball is colliding with %s. Separating vector = (%s,%s)", 
+                                         another_shape.game_object.name, delta.x, delta.y)
 	  print( toprint )     
    end
 end
 ```
 
-Note that another crucial ingredient for this trick is the field `name` in each of the Ball, Wall, Platform and Brick classes.
+Note that another crucial ingredient for this trick is the field `name` in each of the `Ball`, `Wall`, `Platform` and `Brick` classes.
 It allows to identify the type of the other object, that participates in the collision.
 
 Ok, so we have 4 types of collisions: ball-brick, ball-wall, ball-platform, and platform-wall.
