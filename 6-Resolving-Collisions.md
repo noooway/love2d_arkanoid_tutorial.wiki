@@ -116,12 +116,12 @@ function Ball:normal_rebound( separating_vector )
    local dx, dy = separating_vector.x, separating_vector.y
    local new_vx, new_vy
    if math.abs( dx ) > big_enough_overlap then
-	  new_vx = -vx
+          new_vx = -vx
    else
-	  new_vx = vx
+          new_vx = vx
    end
    if math.abs( dy ) > big_enough_overlap then
-	  new_vy = -vy
+          new_vy = -vy
    else
           new_vy = vy
    end
