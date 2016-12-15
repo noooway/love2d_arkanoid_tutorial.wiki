@@ -82,13 +82,13 @@ Here is an example of early announcement [link].
 4) Facebook:  
 [list of LOVE groups]
 
-Also, don't forget local LOVE-devoted resources:
+Also, don't forget local LÖVE-devoted resources:
 
 5) Vk ( popular russian social network )  
 [Разработка игр в LÖVE (LOVE2D, LOVE)](https://vk.com/club61441078)
 
 ####Forums of other Lua-based game engines:
-Show these lost souls the power of LOVE.  
+Show these lost souls the power of LÖVE.  
 Most frequently, the following surface up: [Corona](https://forums.coronalabs.com/),
 [Gideros](http://giderosmobile.com/forum/), [MOAI](http://getmoai.com/forums/),
 [Defold](https://forum.defold.com/c/Show-your-Defold-work), [Amulet](https://groups.google.com/forum/#!forum/amulet-forum).
