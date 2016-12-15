@@ -141,7 +141,7 @@ end
 One last thing that is left for now, is to make bricks disappear on the collision with the ball.
 To annihilate a brick, we have to call the brick's destructor and then manually erase it from the `bricks_container` table. 
 
-The mechanism is following: we add the flag `to_destroy` into the `Brick` class, which we raise on collision with the ball:
+The mechanism is following: we add a `to_destroy` flag into the `Brick` class, which we raise on collision with the ball:
 ```lua
 function Brick:new( o )
    .....
