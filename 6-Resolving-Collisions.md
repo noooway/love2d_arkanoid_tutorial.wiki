@@ -1,4 +1,5 @@
-We can detect collisions, now it's time to deal with how our objects react on them, i.e. with the collision resolution.
+Ok, we can detect collisions. 
+Now it's time to deal with how our objects react on them, i.e. with the collision resolution.
 
 The `resolve_collisions` function is responsible for this.
 In our current setting we have 4 types of collisions: ball-brick, ball-wall, ball-platform, and platform-wall.
