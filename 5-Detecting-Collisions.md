@@ -2,7 +2,7 @@ Now it is time to deal with collisions.
 A collision happens when two objects overlap.
 First we need to detect an overlap, then to react on it (i.e. resolve collision).
 Collisions are the part of the game, where a good piece of it's logic resigns.
-We'll start from some basic things.
+I'm going to start from some basic things and deal with collision detection first. 
 
 It is possible to code an overlap-checking from scratch.
 However, I'm going to use an external library, called [HardonCollider (HC)](https://github.com/vrld/HC).
