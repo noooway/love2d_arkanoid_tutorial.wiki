@@ -69,8 +69,8 @@ function resolve_collisions( dt )
    end
 end
 ```
-(\*1): In ball-brick collision we call both callback for the ball to react on the brick (*1a), 
-and for the brick to react on the ball (*1b). Note that we have to reverse `separating_vector` for `react_on_ball_collision` (\*1c), since it is expected to point outside of the shape that 
+(\*1): In ball-brick collision we call both callback for the ball to react on the brick (\*1a), 
+and for the brick to react on the ball (\*1b). Note that we have to reverse `separating_vector` for `react_on_ball_collision` (\*1c), since it is expected to point outside of the shape that 
 experiences collision with another one.
 
 Ok, so we have 4 types of collisions: ball-brick, ball-wall, ball-platform, and platform-wall.
