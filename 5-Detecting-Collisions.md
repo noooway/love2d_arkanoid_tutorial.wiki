@@ -84,8 +84,8 @@ function Ball:new( o )
    o.speed = o.speed or vector( 300, 300 )
    o.collider = o.collider or {} --(*1)
    o.collider_shape = o.collider:circle( o.position.x,   --(*2)
-					 o.position.y,
-					 o.radius )
+                                         o.position.y,
+                                         o.radius )
    .....
    return o
 end
