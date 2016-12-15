@@ -154,7 +154,7 @@ We have to make sure that reference to `collider` is passed to bricks and walls.
 
 ```lua
 function BricksContainer:new( o )
-   ...
+   .....
    o.name = o.name or "bricks_container"
    o.bricks = o.bricks or {}
    o.collider = o.collider or {}
