@@ -31,12 +31,12 @@ second colliding object by referencing `another_shape.game_object` table.
 
 ```lua
 function resolve_collisions( dt )
-   for another_shape, delta in pairs( collider:collisions( ball.collider_shape ) ) do
-	  local toprint = string.format(
-                            "Ball is colliding with %s. Separating vector = (%s,%s)", 
-                            another_shape.game_object.name, delta.x, delta.y)
-	  print( toprint )     
-   end
+  for another_shape, delta in pairs( collider:collisions( ball.collider_shape ) ) do
+     local toprint = string.format(
+                          "Ball is colliding with %s. Separating vector = (%s,%s)", 
+                          another_shape.game_object.name, delta.x, delta.y)
+     print( toprint )     
+  end
 end
 ```
 
