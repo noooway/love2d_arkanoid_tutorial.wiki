@@ -103,7 +103,7 @@ Also, it is nice to get your game to some game-devoted publics, such as: [list-o
 In Facebook, announce it on your personal page and also create a personal
 page for the project.
 
-Video blogs:
+####Video blogs:
 Make sure to create a short video for youtube. 
 Also consider popular streaming platforms: twitch. 
 
