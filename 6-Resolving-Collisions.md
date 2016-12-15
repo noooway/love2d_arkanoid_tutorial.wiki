@@ -42,9 +42,8 @@ end
 
 Note that another crucial ingredient for this trick to work is the field `name` in each of the `Ball`, `Wall`, `Platform` and `Brick` classes. It allows to identify the type of the other object, that participates in the collision.
 
-Ok, so we have 4 types of collisions: ball-brick, ball-wall, ball-platform, and platform-wall.
-For now, the only reaction will to be to deny platform pass the walls, change ball speed on collision with anything, and destroy brick on collision with the ball.
-
+Now that we now what objects are colliding we can call appropriate methods that describe object's reaction
+on collision:
 ```lua
 function resolve_collisions( dt )
    -- Platform
@@ -62,19 +61,20 @@ function resolve_collisions( dt )
       elseif another_shape.game_object.name == "platform" then
          ball:react_on_platform_collision( another_shape, separating_vector )
       elseif another_shape.game_object.name == "brick" then
-         ball:react_on_brick_collision( another_shape, separating_vector )
-         another_shape.game_object:react_on_ball_collision(
+         ball:react_on_brick_collision( another_shape, separating_vector )   --(*1a)
+         another_shape.game_object:react_on_ball_collision(                  --(*1b)
             ball.collider_shape,
-            (-1) * vector( separating_vector.x, separating_vector.y )  )
+            (-1) * vector( separating_vector.x, separating_vector.y )  )     --(*1c)
       end
    end
 end
 ```
+(\*1): In ball-brick collision we call both callback for the ball to react on the brick (*1a), 
+and for the brick to react on the ball (*1b). Note that we have to reverse `separating_vector` for `react_on_ball_collision` (\*1c), since it is expected to point outside of the shape that 
+experiences collision with another one.
 
-If collision is identified, we call an appropriate function, which resolves collision for each object.
-In ball-brick collision we call both callback for ball to react on a brick, and for brick to react on the ball.
-Note that we have to reverse `separating_vector` for `react_on_ball_collision`, since it is expected
-to point outside of the shape that experiences collision with another one.
+Ok, so we have 4 types of collisions: ball-brick, ball-wall, ball-platform, and platform-wall.
+For now, the only reaction will to be to deny platform pass the walls, change ball speed on collision with anything, and destroy brick on collision with the ball.
 
 For platform-wall we simply need to shift platform position by separating vector. 
 It is also necessary to synchronize the new position with HC shape.
