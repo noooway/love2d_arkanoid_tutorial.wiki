@@ -88,10 +88,10 @@ Also, don't forget local LOVE-devoted resources:
 [Разработка игр в LÖVE (LOVE2D, LOVE)](https://vk.com/club61441078)
 
 ####Forums of other Lua-based game engines:
-Show these lost souls the power of LOVE.
+Show these lost souls the power of LOVE.  
 Most frequently, the following surface up: [Corona](https://forums.coronalabs.com/),
 [Gideros](http://giderosmobile.com/forum/), [MOAI](http://getmoai.com/forums/),
-[Defold](https://forum.defold.com/c/Show-your-Defold-work), [Amulet](https://groups.google.com/forum/#!forum/amulet-forum]).
+[Defold](https://forum.defold.com/c/Show-your-Defold-work), [Amulet](https://groups.google.com/forum/#!forum/amulet-forum).
 Here is a more [comprehensive list](http://stackoverflow.com/questions/5053134/what-is-a-good-game-engine-that-uses-lua).
 
 
