@@ -171,8 +171,7 @@ end
 (\*2): `to_destroy` set to `true` if collision happens.  
 
 Then, for each brick we check these flags in the `bricks_container` `update()` function.
-We remove bricks with the `to_destroy == true` flag from the `bricks_container.bricks` table.
-For now, there is no need for nontrivial destructor for brick, except that I manually remove brick's shape from the `collider` to facilitate garbage collection.
+If the `to_destroy` flag is `true`, we call brick's destructor and then remove it from the `bricks_container.bricks` table.
 
 ```lua
 function BricksContainer:update( dt )
@@ -180,10 +179,21 @@ function BricksContainer:update( dt )
       for j, brick in pairs( brick_row ) do
          brick:update( dt )
          if brick.to_destroy then
-            brick.collider:remove( brick.collider_shape )
-            self.bricks[i][j] = nil
+            brick:destroy()           --(*1)
+            self.bricks[i][j] = nil   --(*2)
          end
       end
    end   
+end
+```
+(\*1): Brick's destructor call.  
+(\*2): Brick is removed from the `bricks_container.bricks` table.  
+
+For now, there is no need for nontrivial destructor for the brick -- the garbage collector should handle it automatically.
+However, to facilitate the process, I believe (I'm not sure, whether it will have any effect or not) it is better to remove cyclic references and to delete the brick's `collider_shape` from the `HC` collider instance.
+```lua
+function Brick:destroy()
+   self.collider_shape.game_object = nil
+   self.collider:remove( self.collider_shape )
 end
 ```
