@@ -54,21 +54,21 @@ function resolve_collisions( dt )
    local collisions = collider:collisions( platform.collider_shape )
    for another_shape, separating_vector in pairs( collisions ) do
       if another_shape.game_object.name == "wall" then
-         platform:react_on_wall_collision( another_shape, separating_vector )  --(*1)
+         platform:react_on_wall_collision( another_shape, separating_vector ) --(*1)
       end
    end
    -- Ball
    local collisions = collider:collisions( ball.collider_shape )
    for another_shape, separating_vector in pairs( collisions ) do
       if another_shape.game_object.name == "wall" then
-         ball:react_on_wall_collision( another_shape, separating_vector )      --(*2)
+         ball:react_on_wall_collision( another_shape, separating_vector )     --(*2)
       elseif another_shape.game_object.name == "platform" then
-         ball:react_on_platform_collision( another_shape, separating_vector )  --(*3)
+         ball:react_on_platform_collision( another_shape, separating_vector ) --(*3)
       elseif another_shape.game_object.name == "brick" then
-         ball:react_on_brick_collision( another_shape, separating_vector )     --(*4a)
-         another_shape.game_object:react_on_ball_collision(                    --(*4b)
+         ball:react_on_brick_collision( another_shape, separating_vector )    --(*4a)
+         another_shape.game_object:react_on_ball_collision(                   --(*4b)
             ball.collider_shape,
-            (-1) * vector( separating_vector.x, separating_vector.y )  )       --(*4c)
+            (-1) * vector( separating_vector.x, separating_vector.y )  )      --(*4c)
       end
    end
 end
