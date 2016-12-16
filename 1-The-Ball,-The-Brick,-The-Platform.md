@@ -6,6 +6,10 @@ Things that are absolutely essential to any arkanoid-type game are a moving plat
 a number of bricks that the player has to break, and a ball bouncing back and forth between them.
 Let's start from getting them on a screen, so there is something to play with.
 
+<p align="center">
+<img src="https://github.com/noooway/love2d_arkanoid_tutorial/blob/master/doc/img/01.png" width="500"/>
+</p>
+
 As the LÖVE [hamster ball demo](https://love2d.org/wiki/Tutorial:Hamster_Ball) tells us,
 we need to define `love.load`, `love.update`, and `love.draw` callbacks.
 `love.load` is executed only once right after the game is launched,
