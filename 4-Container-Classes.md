@@ -2,6 +2,10 @@ Now, when the preparations are finished, the next step is to draw several bricks
 We'll need an array of some kind to store them.
 In fact, it turns out to be more convenient to create a specialized class for this task — `BricksContainer`.
 
+<p align="center">
+<img src="https://github.com/noooway/love2d_arkanoid_tutorial/blob/master/doc/img/04.png" width="500"/>
+</p>
+
 `BricksContainer` is going to serve two basic purposes.
 First, it's going to manage all low level details of looping over different bricks.
 Second, it is responsible for, so to say, collective properties of these bricks. 
