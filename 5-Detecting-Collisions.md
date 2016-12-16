@@ -4,6 +4,10 @@ First we need to detect an overlap, then to react on it (i.e. resolve collision)
 Collisions are the part of the game, where a good piece of it's logic resigns.
 I'm going to start from some basic things and deal with collision detection first. 
 
+<p align="center">
+<img src="https://github.com/noooway/love2d_arkanoid_tutorial/blob/master/doc/img/05.png" width="500"/>
+</p>
+
 It is possible to code an overlap-checking from scratch.
 However, I'm going to use an external library, called [HardonCollider (HC)](https://github.com/vrld/HC).
 Unlike `love.physics` module, `HC` only serves to detect collisions, but does not resolve them.
