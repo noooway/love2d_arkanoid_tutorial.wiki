@@ -20,7 +20,7 @@ Basic programming experience is assumed.
 Familiarity with Lua and Love2D is beneficial but not necessary.
 Some non-obvious Lua idioms are briefly explained.
 
-Each step can be run with the `love` interpreter by issuing a `love` 
+Each step can be run with the LÖVE interpreter by issuing a `love` 
 command followed by the folder name, for example
 
     cd /your-path/love2d_arkanoid_tutorial
