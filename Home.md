@@ -3,7 +3,7 @@ This tutorial describes how to write a more or less full-featured [Arkanoid](htt
 The intended audience are people, who have basic programming experience, but have
 trouble structuring their code for projects bigger than 'Hello World'.
 An Arkanoid, while simple, contains many elements found in more elaborate games.
-My aim is to introduce some common code structure,
+My aim is to introduce typical code structure,
 and to provide a starting point for further modifications.
 
 The ideas discussed in parts from 1 to 11 and the 26
