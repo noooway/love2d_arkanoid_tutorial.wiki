@@ -1,6 +1,10 @@
 Ok, we can detect collisions. 
 Now it's time to deal with how our objects react on them, i.e. with the collision resolution.
 
+<p align="center">
+<img src="https://github.com/noooway/love2d_arkanoid_tutorial/blob/master/doc/img/06.png" width="500"/>
+</p>
+
 In our current setting we have 4 types of collisions: ball-brick, ball-wall, ball-platform, and platform-wall.
 Certainly, they should be resolved differently.
 Right now, in the `resolve_collisions` function we can query `collider` for collisions with the `collider_shape` of any game object. `HC` would return all other colliding shapes, but we have no way to tell, which game objects they belong to. To proceed, we need to identify not only colliding shapes, but also corresponding game objects.
