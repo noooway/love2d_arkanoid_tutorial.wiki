@@ -54,27 +54,30 @@ function resolve_collisions( dt )
    local collisions = collider:collisions( platform.collider_shape )
    for another_shape, separating_vector in pairs( collisions ) do
       if another_shape.game_object.name == "wall" then
-         platform:react_on_wall_collision( another_shape, separating_vector )
+         platform:react_on_wall_collision( another_shape, separating_vector )  --(*1)
       end
    end
    -- Ball
    local collisions = collider:collisions( ball.collider_shape )
    for another_shape, separating_vector in pairs( collisions ) do
       if another_shape.game_object.name == "wall" then
-         ball:react_on_wall_collision( another_shape, separating_vector )
+         ball:react_on_wall_collision( another_shape, separating_vector )      --(*2)
       elseif another_shape.game_object.name == "platform" then
-         ball:react_on_platform_collision( another_shape, separating_vector )
+         ball:react_on_platform_collision( another_shape, separating_vector )  --(*3)
       elseif another_shape.game_object.name == "brick" then
-         ball:react_on_brick_collision( another_shape, separating_vector )   --(*1a)
-         another_shape.game_object:react_on_ball_collision(                  --(*1b)
+         ball:react_on_brick_collision( another_shape, separating_vector )     --(*4a)
+         another_shape.game_object:react_on_ball_collision(                    --(*4b)
             ball.collider_shape,
-            (-1) * vector( separating_vector.x, separating_vector.y )  )     --(*1c)
+            (-1) * vector( separating_vector.x, separating_vector.y )  )       --(*4c)
       end
    end
 end
 ```
-(\*1): In the ball-brick collision, we call both the ball's method to react on the brick (\*1a), 
-as well as the brick's method to react on the ball (\*1b). Note, that we have to reverse `separating_vector` for `react_on_ball_collision` (\*1c), since it is expected to point outside of the shape that 
+(\*1): Platform-wall.  
+(\*2): Ball-wall.  
+(\*3): Ball-platform.  
+(\*4): Ball-brick. In the ball-brick collision, we call both the ball's method to react on the brick (\*4a), 
+as well as the brick's method to react on the ball (\*4b). Note, that we have to reverse `separating_vector` for `react_on_ball_collision` (\*4c), since it is expected to point outside of the shape that 
 experiences a collision with another one.
 
 Speaking of actual collision effects, we need to deny platform pass the walls, change the ball speed on collision with anything, and destroy bricks on collision with the ball.
