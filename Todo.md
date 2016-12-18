@@ -15,6 +15,8 @@ Take a look at different libraries, choose one.
 Alternatively:  
 Consider to avoid OOP altogether: https://love2d.org/forums/viewtopic.php?p=207046#p207075
 
+Meanwhile: add an explanation to the class constructor idiom. 
+
 4) Clearly mark OOP and Collision detection system as unnecessary for such a simple game. 
 
 **Propagating changes:**  
