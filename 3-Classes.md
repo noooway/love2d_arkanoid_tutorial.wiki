@@ -94,14 +94,13 @@ function Class:new( o )
    return o
 end
 ```
+`setmetatable(o, self)` sets Class as the metatable for an each new `Class` object.
+`self.__index = self` sets `__index` metamethod in the `Class` to point to `Class` itself.
 
-After a call to the `Class:new()` method it will return a table with `__index` pointing to the `Class` table,
-and some properties with predefined values. Effectively, it's an object of the class `Class`. 
+To implement inheritance, it is necessary to configure `__index` metamethod of the child class to point to the table representing the parent class. In this case it can be done simply by `SubClass = Class:new()`. Then it is possible to proceed defining `SubClass` methods. I won't need this, since I'm not going to use inheritance in this project. 
 
-In Lua syntax `some_function{}` is identical to `some_function( {} )`.
+One last thing: in Lua syntax `some_function{}` is identical to `some_function( {} )`.
 Such shorthand is commonly found in calls to class constructors, so don't be surprised. 
-
-Finally, to implement inheritance, it is necessary to configure `__index` metamethod in the table representing the child class to point to the table representing the parent class. I won't need this, since I'm not going to use inheritance in this project. 
 
 ####Defining the game object classes.
 A common convention is to start class names from the capital letter.
