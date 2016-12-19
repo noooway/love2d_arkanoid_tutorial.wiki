@@ -1,26 +1,21 @@
-The next thing I want to show is how to load levels from external files and also switch between them.
+The next thing I want to show is how to load levels from external files and how to switch between them.
 
-A common situation is to have a separate file for each level or
-each distinct location in your game.
-We are also going to use this structure.
-Files with levels description will be kept at levels folder.
+A common situation is to have a separate file for each level or each distinct location in your game.
+I'm also going to use such structure.
+Files with the level descriptions will be kept at the `levels` folder.
 
-For testing purposes, lets make 3 levels.
-In our current game, a level is basically described by
-an arragement of bricks.
-Levels in arcanoid are composed of different arrangements
-of bricks. Besides, bricks can be of different type (say, have different
-color ).
+For testing purposes, 3 levels are enough. 
+Levels in arkanoid are composed of different arrangements of bricks. 
+Apart from position, bricks also can differ in type (say, have different color ).
 
-Immediately, a question arises, which format to choose to store
-this information in a level-file.
-In a large game, most probably you are going to use a separate
-tool for level design, such as map editon ( Tiled [link], for example )
-or some homebrew tool. It's output is usually an *.xml file.
-In our case, there is no need for such complications and we
-can store a level using Lua tables.
+Immediately, the question arises, which format to choose to store this information in a level-file.
+For a large game, most probably you are going to use a separate tool for level design, for example, [Tiled](http://www.mapeditor.org/) map editor. An output of such tool is usually an *.xml or some other text file.
 
-So, each level-file is going to be a Lua module.
+In our case, there is no need for such complications and it is possible to store a level using Lua tables.
+I'm going to use Lua syntax to describe level files. 
+
+It is possible to write each level-file as a separate Lua module.
+However, it is considered a good practice to avoid any code in level files, preferably making them data-only.
 
 When writing a constructor for BricksContainer
 class, we have identified parameters necessary to
