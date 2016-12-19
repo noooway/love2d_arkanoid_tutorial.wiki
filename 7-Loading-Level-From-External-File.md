@@ -109,32 +109,37 @@ function BricksContainer:new( o )
 end
 ```
 
-The default procedure doesn't change much from the previous parts:
+The default procedure doesn't change much from the previous parts.
+Construction from the file should take into account the specified type of the brick. 
+If it is nonzero, it is assigned to the newly created brick; if it is zero, brick is not created at all.
+Otherwise, `BricksContainer:construct_from_level()` is similar to `BricksContainer:default_level_construction_procedure()`:
 ```lua
-function BricksContainer:default_level_construction_procedure()
+function BricksContainer:construct_from_level()
    for row = 1, self.rows do
       local new_row = {}
-      for col = 1, self.columns do       
-         local new_brick_position = self.top_left_position +
-            vector(
-               ( col - 1 ) * ( self.brick_width + self.horizontal_distance ),
-               ( row - 1 ) * ( self.brick_height + self.vertical_distance ) )
-         local new_brick = Brick:new{
-            width = self.brick_width,
-            height = self.brick_height,
-            position = new_brick_position,
-            collider = self.collider
-         }
-         new_row[ col ] = new_brick
+      for col = 1, self.columns do
+         local bricktype = self.level.bricks[row][col]
+         if bricktype ~= 0 then
+            local new_brick_position = self.top_left_position +
+               vector(
+                  ( col - 1 ) *
+                     ( self.brick_width + self.horizontal_distance ),
+                  ( row - 1 ) *
+                     ( self.brick_height + self.vertical_distance ) )
+            local new_brick = Brick:new{
+               width = self.brick_width,
+               height = self.brick_height,
+               position = new_brick_position,
+               bricktype = bricktype,
+               collider = self.collider
+            }
+            new_row[ col ] = new_brick
+         end
       end
       self.bricks[ row ] = new_row
    end   
 end
 ```
-
-Construction from the file should take into account the specified type of the brick. 
-If it is nonzero, it is assigned to the newly created brick; if it is zero, brick is not created at all.
-Otherwise, `BricksContainer:construct_from_level()` is similar to `BricksContainer:default_level_construction_procedure()`
 
 To add a bit of diversity, we can make `Brick:draw()` function display various brick types a bit differently.
 Let's say, that bricks of type 1 will be in red, 2 - green, and 3 - blue.
