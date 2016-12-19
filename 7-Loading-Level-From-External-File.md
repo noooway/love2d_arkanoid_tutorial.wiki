@@ -1,5 +1,9 @@
 The next thing I want to show is how to load levels from external files and how to switch between the levels.
 
+<p align="center">
+<img src="https://github.com/noooway/love2d_arkanoid_tutorial/blob/master/doc/img/07.png" width="500"/>
+</p>
+
 A common situation is to have a separate file for each level or each distinct location in your game.
 I'm also going to use such approach.
 The files with the level descriptions will be kept at the `levels` folder.
@@ -30,30 +34,21 @@ Therefore, the only thing that remains from the Lua module structure is the `ret
 Here is an example of 01.lua file:
 
 ```lua
-local level = {}
-
-if setfenv then
-   setfenv(1, level) -- for 5.1
-else
-   _ENV = level -- for 5.2
-end
-
-name = "first" 
-
-bricks = {
-   {0, 0, 0, 0, 0, 0, 0, 0, 0, 0},
-   {0, 0, 0, 0, 0, 0, 0, 0, 0, 0},
-   {0, 0, 0, 0, 0, 0, 0, 0, 0, 0},
-   {0, 0, 0, 0, 0, 0, 0, 0, 0, 0},
-   {0, 0, 0, 0, 0, 0, 0, 0, 0, 0},
-   {0, 0, 0, 0, 0, 0, 0, 0, 0, 0},
-   {0, 0, 0, 0, 0, 0, 0, 0, 0, 0},
-   {3, 3, 3, 3, 3, 3, 3, 3, 3, 3},
-   {2, 2, 2, 2, 2, 2, 2, 2, 2, 2},
-   {1, 1, 1, 1, 1, 1, 1, 1, 1, 1},
+return {
+   name = "first",
+   bricks = {
+      {0, 0, 0, 0, 0, 0, 0, 0, 0, 0},
+      {0, 0, 0, 0, 0, 0, 0, 0, 0, 0},
+      {0, 0, 0, 0, 0, 0, 0, 0, 0, 0},
+      {0, 0, 0, 0, 0, 0, 0, 0, 0, 0},
+      {0, 0, 0, 0, 0, 0, 0, 0, 0, 0},
+      {0, 0, 0, 0, 0, 0, 0, 0, 0, 0},
+      {0, 0, 0, 0, 0, 0, 0, 0, 0, 0},
+      {3, 3, 3, 3, 3, 3, 3, 3, 3, 3},
+      {2, 2, 2, 2, 2, 2, 2, 2, 2, 2},
+      {1, 1, 1, 1, 1, 1, 1, 1, 1, 1},
+   }
 }
-
-return level
 ```
 
 0 zero in this table means that there is no brick,
