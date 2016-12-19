@@ -1,4 +1,4 @@
-The next thing I want to show is how to load levels from external files and how to switch between them.
+The next thing I want to show is how to load levels from external files and how to switch between the levels.
 
 A common situation is to have a separate file for each level or each distinct location in your game.
 I'm also going to use such structure.
