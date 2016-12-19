@@ -10,12 +10,8 @@ Apart from position, bricks also can differ in type (say, have different color )
 
 Immediately, the question arises, which format to choose to store this information in a level-file.
 For a large game, most probably you are going to use a separate tool for level design, for example, [Tiled](http://www.mapeditor.org/) map editor. An output of such tool is usually an *.xml or some other text file.
-
-In our case, there is no need for such complications and it is possible to store a level using Lua tables.
-I'm going to use Lua syntax to describe level files. 
-
-It is possible to write each level-file as a separate Lua module.
-However, it is considered a good practice to avoid any code in level files, preferably making them data-only.
+To load it, it is necessary either to write a parser or to use an external library. 
+In our case, there is no need for such complications and I'm going to use Lua syntax to describe level files.
 
 When writing a constructor for BricksContainer
 class, we have identified parameters necessary to
@@ -33,6 +29,8 @@ So, it is natural to store it a level file a 2d table,
 telling us, wheather or not we should create a brick on a certain position,
 and which type it should have. 
 
+It is possible to write each level-file as a separate Lua module.
+However, it is considered a good practice to avoid any code in level files, preferably making them data-only.
 Here is an example of 01.lua file:
 
 ```lua
