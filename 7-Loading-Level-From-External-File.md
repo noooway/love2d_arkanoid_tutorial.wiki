@@ -118,8 +118,8 @@ function BricksContainer:construct_from_level()
    for row = 1, self.rows do
       local new_row = {}
       for col = 1, self.columns do
-         local bricktype = self.level.bricks[row][col]
-         if bricktype ~= 0 then
+         local bricktype = self.level.bricks[row][col]           --(*1)
+         if bricktype ~= 0 then                                  --(*2)
             local new_brick_position = self.top_left_position +
                vector(
                   ( col - 1 ) *
@@ -140,6 +140,8 @@ function BricksContainer:construct_from_level()
    end   
 end
 ```
+(\*1): Reading bricktype from the saved level description.  
+(\*2): Only bricks with nonzero types are created.  
 
 To add a bit of diversity, we can make `Brick:draw()` function display various brick types a bit differently.
 Let's say, that bricks of type 1 will be in red, 2 - green, and 3 - blue.
