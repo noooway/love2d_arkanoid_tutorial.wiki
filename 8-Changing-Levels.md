@@ -68,101 +68,63 @@ function BricksContainer:new( o )
 end
 ```
 
-What should a 'switch to next level' function do?
-First, it should check bricks_container.no_more_bricks flag.
-Then it should destroy all object we do not need any longer and modify those, that are necessary for the next level.
-Then It should destroy all unnecessary game objects and then create new ones.
-Bricks map should be created from different level file and ball and platform should be repositioned to 
-initial place. There is no need to touch walls.
-In practice, it is simpler to destroy and construct new objects
-
+The `switch_to_next level` function should, in the first place, check `bricks_container.no_more_bricks` flag.
+Then it should destroy all objects, that are not necessary any longer, and modify those, that are needed for the next level.
+Bricks arrangement should be created from a different level file and the ball and the platform should be repositioned to start-of-the-level position. Since walls do not need any change, there is no need to touch them.
+In practice, instead of repositioning the ball and the platform, I'm just going to destroy and create the new ones.
 ```lua
 function switch_to_next_level()
    if bricks_container.no_more_bricks then
-	  ball = nil
-	  platform = nil
-	  bricks_container = nil
-	  level_counter = level_counter + 1
-	  if level_counter > #level_sequence.sequence then
-	 love.event.quit()
-	  else
-	 level_filename = "levels/" .. level_sequence.sequence[ level_counter ]
-	 level = require( level_filename )
-	 ball = Ball:new( { collider = collider } )
-	 platform = Platform:new( { collider = collider } )
-	 bricks_container = BricksContainer:new( { level = level,
-						   collider = collider } )
-	  end
+      level_counter = level_counter + 1
+      if level_counter > #level_sequence.sequence then
+         love.event.quit()   
+      else
+         ball = nil
+         platform = nil
+         bricks_container = nil
+         level_filename = "levels/" .. level_sequence.sequence[ level_counter ]
+         level = require( level_filename )
+         ball = Ball:new( { collider = collider } )
+         platform = Platform:new( { collider = collider } )
+         bricks_container = BricksContainer:new( { level = level,
+                                                   collider = collider } )
+      end
    end
 end
 ```
 
-
-The one last thing is we need some machinery to handle order of levels.
-This is done by creating levels/sequence.lua module, which is going to store level files in needed order.
-
+The one last thing we need is some machinery to handle order of the levels.
+This is done by creating `levels/sequence.lua` file, which is going to store level files in needed order.
 ```lua
-local level_sequence = {}
-
-if setfenv then
-   setfenv(1, level) -- for 5.1
-else
-   _ENV = level -- for 5.2
-end
-
-name = "level_sequence" 
-
-sequence = {
-   "01",
-   "02",
+return {
+   name = "level_sequence" ,
+   sequence = {
+      "01",
+      "02",
+   }
 }
-
-return level_sequence
 ```
+On level switch, we update the current level counter and extract the relevant filename from the `.sequence` field.
 
-
-Then at level switch we maintain a current level and extract relevant filename from sequence field.
-
-```lua
-function switch_to_next_level()
-   if bricks_container.no_more_bricks then
-	  ball = nil
-	  platform = nil
-	  bricks_container = nil
-	  level_counter = level_counter + 1
-	  if level_counter > #level_sequence.sequence then
-	 love.event.quit()
-	  else
-	 level_filename = "levels/" .. level_sequence.sequence[ level_counter ]
-	 level = require( level_filename )
-	 ball = Ball:new( { collider = collider } )
-	 platform = Platform:new( { collider = collider } )
-	 bricks_container = BricksContainer:new( { level = level,
-						   collider = collider } )
-	  end
-   end
-end
-```
-
-We also need some updates in love.load() according to this new method.
-
+We also need some updates in `love.load()` to load `levels/sequence` and initialize the `level_counter`.
 ```lua
 function love.load()
+   level_sequence = require "levels/sequence"
    level_counter = 1
    if level_counter > #level_sequence.sequence then
-	  love.event.quit()
+      love.event.quit()
    end
    level_filename = "levels/" .. level_sequence.sequence[ level_counter ]
    level = require( level_filename )
    collider = HC.new()
-   ...
+   .....
 end
 ```
  
 **TODO:**
-As a final touch, we can add brick:mousepressed() callback 
+As a final touch, we can add `brick:mousepressed()` callback 
 to facilitate the process of bricks destruction: on mouseclick it's going
-to raise brick.to_destroy flag.
+to raise `brick.to_destroy` flag.
 
 ```lua
 love:mousepressed()
