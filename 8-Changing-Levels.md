@@ -72,9 +72,10 @@ end
 ```
 
 The `switch_to_next level` function should, in the first place, check `bricks_container.no_more_bricks` flag.
-Then it should destroy all objects, that are not necessary any longer, and modify those, that are needed for the next level.
-Bricks arrangement should be created from a different level file and the ball and the platform should be repositioned to start-of-the-level position. Since walls do not need any change, there is no need to touch them.
+If it is `true`, it should destroy all objects, that are not necessary any longer, and modify those, that are needed for the next level.
+Bricks arrangement should be created from a different level file and the ball and the platform should be repositioned to the start-of-the-level position. Since walls do not need any change, there is no need to touch them.
 In practice, instead of repositioning the ball and the platform, I'm just going to destroy and create the new ones.
+`destroy()` methods for different objects are similar to `Brick:destroy()`, defined previously.
 ```lua
 function switch_to_next_level()
    if bricks_container.no_more_bricks then
