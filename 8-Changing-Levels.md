@@ -1,64 +1,60 @@
-Let's deal with change of levels when there are no more bricks.
-First we need another level.
-We can define it simialr to 01.lua with just minor rearrangements to make it distinct.
+The next logical step is to deal with the change of levels when there are no more bricks.
+For testing purposes I define another level similar to `01.lua` with just minor rearrangements to make it distinct.
 
 ```lua
-local level = {}
-
-if setfenv then
-   setfenv(1, level) -- for 5.1
-else
-   _ENV = level -- for 5.2
-end
-
-name = "first" 
-
-bricks = {
-   {0, 0, 0, 0, 0, 0, 0, 0, 0, 0},
-   {0, 0, 0, 0, 0, 0, 0, 0, 0, 0},
-   {0, 0, 0, 0, 0, 0, 0, 0, 0, 0},
-   {0, 0, 0, 0, 0, 0, 0, 0, 0, 0},
-   {1, 1, 1, 1, 1, 1, 1, 1, 1, 1},
-   {2, 2, 2, 2, 2, 2, 2, 2, 2, 2},
-   {3, 3, 3, 3, 3, 3, 3, 3, 3, 3},
-   {0, 0, 0, 0, 0, 0, 0, 0, 0, 0},
-   {0, 0, 0, 0, 0, 0, 0, 0, 0, 0},
-   {0, 0, 0, 0, 0, 0, 0, 0, 0, 0},
+return {
+   name = "second",
+   bricks = {
+      {0, 0, 0, 0, 0, 0, 0, 0, 0, 0},
+      {0, 0, 0, 0, 0, 0, 0, 0, 0, 0},
+      {0, 0, 0, 0, 0, 0, 0, 0, 0, 0},
+      {0, 0, 0, 0, 0, 0, 0, 0, 0, 0},
+      {1, 1, 1, 1, 1, 1, 1, 1, 1, 1},
+      {2, 2, 2, 2, 2, 2, 2, 2, 2, 2},
+      {3, 3, 3, 3, 3, 3, 3, 3, 3, 3},
+      {0, 0, 0, 0, 0, 0, 0, 0, 0, 0},
+      {0, 0, 0, 0, 0, 0, 0, 0, 0, 0},
+      {0, 0, 0, 0, 0, 0, 0, 0, 0, 0},
+   }
 }
-
-return level
 ```
 
-We switch to the next level when there are no more bricks. 
-So, we need a function inside the BricsContainer that is going to check, how many bricks are left.
-But what should it do?
-To switch to the next level, we should load it from file, reposition the ball and the platform and update level counter.
-Those actions involve interaction with different objects, that bricks_container doesn't have access to.
-Those objects are defined in the scope of mail.lua and that is the place where they should be manipulated. 
-Therefore, an idea is following: during update phase, bricks_container checks number of remaining blocks.
-If there are none, it raises a flag. Then, this flag is checked at the end of love.update callback at the main.lua.
+Levels are switched when there are no more bricks. 
+So, we need a function inside the `BricksContainer` that is going to check, how many bricks are left.
+To switch to the next level, it is necessary to read the level from file, create corresponding brick arrangement, reposition the ball and the platform, and update the level counter.
+These actions involve interaction with different objects, that `bricks_container` doesn't have access to.
+Those objects are defined in the `main.lua` and that is the place where they should be manipulated. 
+Therefore, an idea is following: during the update phase, `bricks_container` checks the number of remaining blocks.
+If there are none, it raises a flag. This flag is checked at the end of `love.update` callback at the `main.lua`.
 
 ```lua
 function love.update( dt )
-   ...
+   .....
+   bricks_container:update( dt )
+   .....
    resolve_collisions( dt )
    switch_to_next_level()
 end
 
+function BricksContainer:update( dt )
+   .....
+   self:check_if_no_more_bricks()
+end
 
 function BricksContainer:check_if_no_more_bricks()
+   local empty_row = true
    for _, brick_row in pairs( self.bricks ) do
-	  for _, brick in pairs( brick_row ) do
-	 if brick == nil then
-		self.no_more_bricks = true
-	 end
-	  end
-   end   	   
+      if next( brick_row ) == nil then
+         empty_row = empty_row and true 
+      else
+         empty_row = empty_row and false 
+      end
+   end
+   self.no_more_bricks = empty_row
 end
 ```
 
-Just for consistency I also add no_more_bricks field to constructor.
-
+Just for consistency I also add the `no_more_bricks` field to the constructor.
 ```lua
 function BricksContainer:new( o )
    ...
