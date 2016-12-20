@@ -57,11 +57,11 @@ end
 Just for consistency I also add the `no_more_bricks` field to the constructor.
 ```lua
 function BricksContainer:new( o )
-   ...
+   .....
    if not o.level then
-	  o:default_level_construction_procedure()
+      o:default_level_construction_procedure()
    else
-	  o:construct_from_level()
+      o:construct_from_level()
    end
    o.no_more_bricks = o.no_more_bricks or false
    return o
