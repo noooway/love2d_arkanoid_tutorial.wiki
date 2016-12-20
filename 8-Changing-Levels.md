@@ -30,18 +30,18 @@ If there are none, it raises a flag. This flag is checked at the end of `love.up
 ```lua
 function love.update( dt )
    .....
-   bricks_container:update( dt )
+   bricks_container:update( dt ) --(*1)
    .....
    resolve_collisions( dt )
-   switch_to_next_level()
+   switch_to_next_level()        --(*2)
 end
 
 function BricksContainer:update( dt )
    .....
-   self:check_if_no_more_bricks()
+   self:check_if_no_more_bricks()  --(*3)
 end
 
-function BricksContainer:check_if_no_more_bricks()
+function BricksContainer:check_if_no_more_bricks()   --(*4)
    local empty_row = true
    for _, brick_row in pairs( self.bricks ) do
       if next( brick_row ) == nil then
@@ -53,6 +53,9 @@ function BricksContainer:check_if_no_more_bricks()
    self.no_more_bricks = empty_row
 end
 ```
+(\*1): Number of remaining bricks is checked inside the `bricks_container:update()`.  
+(\*2): If there are none, switch to the next level (see below).  
+(\*3), (\*4): Actual function that performs remaining bricks check.  
 
 Just for consistency I also add the `no_more_bricks` field to the constructor.
 ```lua
