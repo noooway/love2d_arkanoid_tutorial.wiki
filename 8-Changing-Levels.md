@@ -125,13 +125,23 @@ end
 To facilitate the process of bricks destruction, it is possible to add `brick:mousepressed()` callback: on mouseclick it's going to raise the `brick.to_destroy` flag.
 
 ```lua
-love:mousepressed()
-  bricks_container:mousepressed()
+function love.mousepressed( x, y, button, istouch )
+   bricks_container:mousepressed( x, y, button, istouch )
 end
 
-bricks_container:mousepressed
+function BricksContainer:mousepressed( x, y, button, istouch )   
+   for _, brick_row in pairs( self.bricks ) do
+      for _, brick in pairs( brick_row ) do
+         brick:mousepressed( x, y, button, istouch )
+      end
+   end      
 end
 
-brick:mousepressed
+function Brick:mousepressed( x, y, button, istouch )
+   if button == 'l' and 
+      self.position.x < x and x < ( self.position.x + self.width ) and
+      self.position.y < y and y < ( self.position.y + self.height ) then      
+         self.to_destroy = true
+   end
 end
 ```
