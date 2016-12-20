@@ -122,8 +122,8 @@ end
 ```
  
 **Optional:**
-To facilitate the process of bricks destruction, it is possible to add `brick:mousepressed()` callback: on mouseclick it's going to raise the `brick.to_destroy` flag.
-
+To facilitate the process of bricks destruction, it is possible to add `brick:mousepressed()` callback: 
+if you click inside the area of any of the bricks, the `brick.to_destroy` flag is raised.
 ```lua
 function love.mousepressed( x, y, button, istouch )
    bricks_container:mousepressed( x, y, button, istouch )
