@@ -22,3 +22,4 @@ Meanwhile: add an explanation to the class constructor idiom.
 **Propagating changes:**  
 1) After pt.6: add calls to Brick:destroy  
 2) After pt.7: change the level file format.
+3) After pt.8: changes in `switch_to_next_level`. 
