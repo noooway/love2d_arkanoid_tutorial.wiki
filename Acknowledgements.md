@@ -6,6 +6,16 @@
 **Visuals:**
 * [Bungee Inline font by David Jonathan Ross](https://fonts.google.com/specimen/Bungee)
 
-**Sound:**
+**Sound:**  
+Samples derived from works by:
+* [bart](http://opengameart.org/content/33-metal-clang-sounds-cast-iron-pans)
+* [ngruber](https://www.freesound.org/people/ngruber/sounds/204777/#)
+* [TinyWorlds](http://opengameart.org/content/break-pumpkin)
+* [EdgardEdition](https://www.freesound.org/people/EdgardEdition/sounds/114201/)
+* [cmusounddesign](https://www.freesound.org/people/cmusounddesign/sounds/84536/)
+* [Iwan 'qubodup' Gabovitch](http://opengameart.org/users/qubodup)
+
+Music by:
+* [Section 31 -Tech](http://opengameart.org/content/night-prowler)
 
 **Discussion:**
