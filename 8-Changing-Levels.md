@@ -98,7 +98,8 @@ end
 ```
 
 The one last thing we need is some machinery to handle order of the levels.
-This is done by creating `levels/sequence.lua` file, which is going to store level files in needed order.
+This is done by creating `levels/sequence.lua` file, which is going to store level files in the 
+needed order.
 ```lua
 return {
    name = "level_sequence" ,
