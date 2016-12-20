@@ -23,7 +23,7 @@ Using these parameters, we produce the 2d array of bricks stored in the `.bricks
 of the BricksContainer object. We didn't have a type of the brick since we have assumed 
 they were similar. But we obviously need to add the type now. 
 
-We could have set all the necessary parameters individually for each brick -- but that would be an 
+We could have set all the necessary parameters individually for each brick -- but that would be
 overkill. Instead, I'm going to place them as default values in the constructor. 
 The only thing that is going to be stored in the level file is a 2d table, telling us, 
 whether or not to create a brick on a certain position, and which type it should have. 
@@ -51,11 +51,10 @@ return {
 }
 ```
 
-0 zero in this table means that there is no brick,
-and 1 - that we should place a brick of type 1 here,
-2 and 3 are also different types of the brick.
+Brick are created only at nonzero positions, with values indicating
+the brick type. 
 
-We need to add `bricktype` as the field to the Brick class.
+We need to add `bricktype` as the field to the `Brick` class.
 ```lua
 function Brick:new( o )
    .....
@@ -66,9 +65,9 @@ function Brick:new( o )
 end
 ```
 
-We need to load the level file somewhere.
+The level file has to be loaded somewhere.
 A natural place is `love.load` callback.
-After loading, we need to pass it to the `bricks_container` constructor.
+After loading, we need to pass it to the `bricks_container` constructor
 
 ```lua
 function love.load()
@@ -93,7 +92,7 @@ function BricksContainer:new( o )
 end
 ```
 
-Now, if the level-file was not specified, we use the default level-construction
+If the level-file was not specified, we use the default level-construction
 procedure. In the opposite case, we construct from the level file.
 
 ```lua
