@@ -121,10 +121,8 @@ function love.load()
 end
 ```
  
-**TODO:**
-As a final touch, we can add `brick:mousepressed()` callback 
-to facilitate the process of bricks destruction: on mouseclick it's going
-to raise `brick.to_destroy` flag.
+**Optional:**
+To facilitate the process of bricks destruction, it is possible to add `brick:mousepressed()` callback: on mouseclick it's going to raise the `brick.to_destroy` flag.
 
 ```lua
 love:mousepressed()
