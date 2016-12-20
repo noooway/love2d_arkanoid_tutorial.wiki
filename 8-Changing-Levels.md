@@ -57,7 +57,7 @@ end
 (\*2): If there are none, switch to the next level (see below).  
 (\*3), (\*4): Actual function that performs remaining bricks check.  
 
-Just for consistency I also add the `no_more_bricks` field to the constructor.
+Just for consistency I also add the `no_more_bricks` field to the `BricksContainer` constructor.
 ```lua
 function BricksContainer:new( o )
    .....
