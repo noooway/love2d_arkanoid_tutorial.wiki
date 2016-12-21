@@ -1,38 +1,36 @@
-Now the core game mechanics is in place and we can think about some additional features.
-Most games start from the main menu.
-This chapter describes how to implement it.
+The core game mechanics is in place, and it is possible to think about some additional features.
+Most games start from the main menu. This chapter describes some preliminary preparations necessary to implement it.
 
-At the menu screen we typically show buttons.
-While I have not yet described how to implement them, at this point you should be able to guess
-that buttons are just another game objects.
-It fact, buttons class is quite similar to the brick class.
+Typically, at the menu screen some buttons are displayed.
+While I have not yet described how to implement them, at this point it is not hard to guess
+that buttons are going to be just another game objects.
+It fact, `Button` class is quite similar to the `Brick` class.
 
-That means, that we would need call contstructor in love.load 
-and place appropriate callbacks in love.update and love.draw.
-However, if we simply put them here, menu elements and game elements
-will be updated and displayed simultaneously, overlapping, which we certanly do not want.
+That means, that we would need call the buttons' constructor in `love.load` 
+and place appropriate callbacks in the `love.update` and `love.draw`.
+However, if we simply put them there, menu elements and game elements
+will be updated and displayed simultaneously, overlapping, which we certainly do not want.
 We need some kind of if-else system to select which objects to display right now.
-It can be put at the top level, directly to love.draw and love.update, or we can
-add some flags inside objects.
+It can be put at the top level, directly to `love.draw` and `love.update`, or we can
+add some flags inside the objects.
 
-There is a neater way to hande this — gamestates.
-Gamestate holds an information on what objects we should update and dispaly at the current game moment.
-It is possible to switch between them to select different set of objects. 
+There is a neater way to handle this — gamestates.
+Gamestate holds information on what objects to update and display at the current moment of the game.
+It is possible to transition between them to select different sets of objects. 
 The whole game therefore is viewed as a sequence of gamestates.
 
-We start from 2 gamestates - the menu, and the game.
-And in the next part another two will be added - gamepaused and gamefinished.
-First is the main menu state, displaying a wellcome screen.
-Second is actual game state, with bricks, ball, and platform.
-Also we need a pause game state, when the player hit an 'Esc' button.
-And finally we need the end-game state, displaying a congratulation on finishing the game.
+I'm going to start from two gamestates - the menu, and the game; in the next part two more will be added - gamepaused and gamefinished.
+The 'menu' state is the first one to appear, displaying a welcome screen.
+The 'game' is where the actual game happens, with bricks, ball, platform, and the rest.
+'Gamepaused' state is entered, when the player hits an 'Esc' button.
+And finally there is also the end-game state, displaying a congratulation on finishing the game.
 
-To implement the gamestates, I'm going to use hump gamestates library.http://hump.readthedocs.io/en/latest/gamestate.html
-It's principle of operation is following: for each gamestate we define
-a number callback similar to love.load, love.update and love.draw,
+To implement the gamestates, I'm going to use [hump.gamestate](https://github.com/vrld/hump) library.
+Its principle of operation is following: for each gamestate it is necessary to define
+a number of callbacks similar to `love.load`, `love.update` and `love.draw`,
 which are called when the gamestate is active.
-We use Gamestate.switch function to switch between gamestates. 
-The first gamestate is activated from the love.load() callback.
+We use `Gamestate.switch` function to switch between the gamestates. 
+The first gamestate is activated from the `love.load()` callback.
 Here is an example from the documentation:
 
 ```lua
@@ -40,35 +38,35 @@ local menu = {} --(*1)
 local game = {}
 
 function menu:draw()  --(*2)
-	love.graphics.print("Press Enter to continue", 10, 10)
+   love.graphics.print("Press Enter to continue", 10, 10)
 end
 
-...
+.....
 
 function game:enter() --(*3)
-	Entities.clear()
-	-- setup entities here
+   Entities.clear()
+   -- setup entities here
 end
 
 function game:update(dt) --(*4)
-	Entities.update(dt)
+   Entities.update(dt)
 end
 
 function game:draw() --(*4)
-	Entities.draw()
+   Entities.draw()
 end
 
-function love.load() --(*5)
-	Gamestate.registerEvents()
-	Gamestate.switch(menu)
+function love.load() 
+   Gamestate.registerEvents()
+   Gamestate.switch(menu) --(*5)
 end
 ```
 
-(*1) - declare two gamestates: menu and game
-(*2) - draw call back for the menu gamestate
-(*3) - enter callback is called after switch to the gamestate is made
-(*4) - draw and update callbacks for the game gamestate
-(*5) - from the love.load, we switch to the first gamestate (menu).
+(\*1) - Two gamestates are declared: `menu` and `game`.  
+(\*2) - `draw` callback for the `menu` gamestate.  
+(\*3) - `enter` callback is called each time when gamestate is entered.  
+(\*4) - `draw` and `update` callbacks for the `game` gamestate.  
+(\*5) - from the `love.load`, we switch to the first gamestate (`menu`).  
 
 Ok, let's create a menu gamestate according to the example suggestion.
 In menu.lua:
