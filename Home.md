@@ -6,9 +6,18 @@ An Arkanoid, while simple, contains many elements found in more elaborate games.
 My aim is to introduce a typical code structure,
 and to provide a starting point for further modifications.
 
-The ideas discussed in parts from 1 to 11 and the 26
-can be applied to a wide range of games.
-The rest is mostly specific for this project.
+Chapter 1 -- which is not written yet :) -- is going to describe how to 
+build a prototype for an Arkanoid-type game in the most straightforward way,
+without relying on any external libraries or advanced language features. 
+
+Chapter 2 starts all over, and shows how to make the 
+code maintainable. It introduces basic classes, collision detection
+and gamestate libraries. 
+
+Chapter 3 -- which is currently in a draft stage -- proceeds to add details 
+to achieve a full-featured game. I'm deliberately going to try to make 
+parts in this chapter short, only sketching a general idea of what is going on.
+
 I realize that the length of the tutorial - almost 30 parts -
 is probably a bit too much. On the other hand,
 the amount of work necessary to write a game is
