@@ -2,6 +2,11 @@
 &nbsp;&nbsp;&nbsp; [Acknowledgements](https://github.com/noooway/love2d_arkanoid_tutorial/wiki/Acknowledgements)  
 &nbsp;&nbsp;&nbsp; [Todo](https://github.com/noooway/love2d_arkanoid_tutorial/wiki/Todo)
 
+**Chapter 1: Building The Prototype**  
+&nbsp;&nbsp;&nbsp; TBA
+
+**Chapter 2: The Civilized Way**
+
 1. [The Ball, The Brick, The Platform](https://github.com/noooway/love2d_arkanoid_tutorial/wiki/1-The-Ball,-The-Brick,-The-Platform)
 2. [Splitting Code into Several Files (Lua Modules)](https://github.com/noooway/love2d_arkanoid_tutorial/wiki/2-Modules)
 3. [Classes](https://github.com/noooway/love2d_arkanoid_tutorial/wiki/3-Classes)
@@ -13,7 +18,12 @@
 9. [Basic Gamestates: Game and Menu](https://github.com/noooway/love2d_arkanoid_tutorial/wiki/9-Basic-Gamestates:-Game-and-Menu)
 10. [More Gamestates: Gamepaused and Gamefinished](https://github.com/noooway/love2d_arkanoid_tutorial/wiki/10-More-Gamestates:-Gamepaused-and-Gamefinished)
 11. [Basic Tiles](https://github.com/noooway/love2d_arkanoid_tutorial/wiki/Basic-Tiles)
-12. [Different Brick Types](https://github.com/noooway/love2d_arkanoid_tutorial/wiki/Different-Brick-Types)
+12. [Different Brick Types](https://github.com/noooway/love2d_arkanoid_tutorial/wiki/Different-Brick-Types)  
+  *13. Basic Sound -- TBA*  
+  *14. Game Over-- TBA*
+
+ **Chapter 3: Getting to the Finish Line**
+
 13. [Spawning Bonuses](https://github.com/noooway/love2d_arkanoid_tutorial/wiki/Spawning-Bonuses)
 14. [Bonus Effects](https://github.com/noooway/love2d_arkanoid_tutorial/wiki/Bonus-effects)
 15. [Details: Add-New-Ball Bonus](https://github.com/noooway/love2d_arkanoid_tutorial/wiki/Details:-Add-New-Ball-Bonus)
