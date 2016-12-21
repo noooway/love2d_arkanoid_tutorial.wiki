@@ -68,8 +68,8 @@ end
 (\*4) - `draw` and `update` callbacks for the `game` gamestate.  
 (\*5) - from the `love.load`, we switch to the first gamestate (`menu`).  
 
-Ok, let's create a menu gamestate according to the example suggestion.
-In menu.lua:
+Ok, let's create the "menu" gamestate according to the example suggestion.
+In `menu.lua`:
 
 ```lua
 local Gamestate = require "gamestate" --(*1)
@@ -110,14 +110,13 @@ end
 return menu
 ```
 
-(*1) A gamestate is just an ordianly Lua module. And we need to load other modules it depends
-on. "gamestate" is obviously one of them. The second line is necessary to load "game" gamestate module
-and I'll explain it a bit later.
-(*2) Right now we do not need any actions on entering or leaving menu gamestate, so 
-appropriate callbacks are empty.
-(*3) The draw and update are similar to the example from the documentation.
-(*4) The last defined callback is menu:keyreleased, which switches to
-'game' gamestate if Enter is pressed (released, actually), or exits if Esc is pressed.
+(\*1) A gamestate is just an ordinary Lua module; it is necessary to load other modules it depends
+on. `"gamestate"` is obviously one of them. The second line is necessary to load "game" gamestate module. I'll explain it a bit later.  
+(\*2) Right now we do not need any actions on entering or leaving "menu" gamestate, so 
+appropriate callbacks are empty.  
+(\*3) The `draw` and `update` are similar to the example from the documentation.  
+(\*4) The last defined callback is `menu:keyreleased`, which switches to
+"game" gamestate if "Enter" key is pressed (released, actually), or exits if "Esc" is pressed.
 
 Next is the 'game' state.
 Basically, it contains all the code we had in main.lua previously.
