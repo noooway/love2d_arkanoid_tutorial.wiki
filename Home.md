@@ -8,7 +8,7 @@ and to provide a starting point for further modifications.
 
 **Chapter 1** -- which is not written yet :) -- is going to describe how to 
 build a prototype for an Arkanoid-type game in the most straightforward way,
-without relying too much on external libraries or advanced language features. 
+without relying too much on any external libraries or advanced language features. 
 
 **Chapter 2** starts all over, and shows how to make the 
 code maintainable. It introduces basic classes, collision detection
