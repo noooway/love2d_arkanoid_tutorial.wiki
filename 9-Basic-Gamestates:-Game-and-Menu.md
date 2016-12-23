@@ -1,6 +1,10 @@
 The core game mechanics is in place, and it is possible to think about some additional features.
 Most games start from the main menu screen. This chapter describes some preliminary preparations necessary to implement it.
 
+<p align="center">
+<img src="https://github.com/noooway/love2d_arkanoid_tutorial/blob/master/doc/img/09.png" width="500"/>
+</p>
+
 Typically, at the menu screen some buttons are displayed.
 While I have not yet described how to implement them, at this point it is not hard to guess
 that buttons are going to be just another game objects.
