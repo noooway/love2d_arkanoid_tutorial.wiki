@@ -5,7 +5,7 @@
 **Chapter 1: Building The Prototype**  
 &nbsp;&nbsp;&nbsp; TBA
 
-**Chapter 2: The Civilized Way**
+**Chapter 2: The Maintainable Way**
 
 1. [The Ball, The Brick, The Platform](https://github.com/noooway/love2d_arkanoid_tutorial/wiki/1-The-Ball,-The-Brick,-The-Platform)
 2. [Splitting Code into Several Files (Lua Modules)](https://github.com/noooway/love2d_arkanoid_tutorial/wiki/2-Modules)
