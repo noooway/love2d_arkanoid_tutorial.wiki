@@ -235,3 +235,10 @@ function menu:keyreleased( key, code )
    end    
 end
 ```
+
+**TODO**  
+Move this to the next part   
+*Another non-obvious thing is that we have to
+declare and preferably load tables for all gamestates in advance, since they can depend on one another. 
+This is the reason for `local game = game or require "game"` line in `menu.lua` : 
+We either use preloaded 'game' module or if it has not been loaded for some reason we load it manually.*
