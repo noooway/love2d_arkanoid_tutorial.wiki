@@ -162,8 +162,8 @@ function love.quit()
   print("Thanks for playing! Come back soon!")
 end
 ```
-(\*1): Gamestates are declared in advance. It is not necessary , but in general gamestates can circularly require one another and it is necessary to declare them in advance. 
-(\*2): All the gamestates are registered. 
-(\*3): The game is switched into the "menu" gamestate. 
+(\*1): Gamestates are declared in advance. It is not necessary , but in general gamestates can circularly require one another and it is necessary to declare them in advance.    
+(\*2): All the gamestates are registered.  
+(\*3): The game is switched into the "menu" gamestate.  
 
 **TODO** Убрать из этой части сложно про круговые зависимости геймстейтов. 
