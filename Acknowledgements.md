@@ -18,4 +18,5 @@ Samples derived from works by:
 Music by:
 * [Section 31 -Tech](http://opengameart.org/content/night-prowler)
 
-**Discussion:**
+**Discussion:**  
+[Ivan, zorg, pgimeno, airstruck, Positive07 from LÖVE forums](https://love2d.org/forums/viewtopic.php?f=14&t=83240) for early critique and discussion.
