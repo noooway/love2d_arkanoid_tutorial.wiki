@@ -73,7 +73,7 @@ In `menu.lua`:
 
 ```lua
 local Gamestate = require "gamestate" --(*1)
-local game = game or require "game"
+local game = require "game"
 local love = love
 
 local menu = menu or {}
@@ -98,9 +98,9 @@ end
 
 function menu:keyreleased( key, code ) --(*4)
    if key == 'return' then      
-	  Gamestate.switch( game )
+      Gamestate.switch( game ) --(*5)
    elseif  key == 'escape' then
-	  love.event.quit()
+      love.event.quit()
    end    
 end
 
@@ -110,8 +110,9 @@ end
 return menu
 ```
 
-(\*1) A gamestate is just an ordinary Lua module; it is necessary to load other modules it depends
-on. `"gamestate"` is obviously one of them. The second loads `"game"` gamestate module. I'll explain it a bit later.  
+(\*1) A `menu` gamestate is just an ordinary Lua module; it is necessary to load other modules it depends
+on, and `"gamestate"` is one of them. It is also necessary to load the `"game"` gamestate module, 
+since at (\*5) transition to this gamestate is performed.   
 (\*2) Right now we do not need any actions on entering or leaving "menu" gamestate, so 
 appropriate callbacks are empty.  
 (\*3) The `update` function is currently emtpy; `draw` displays an introductory message.  
@@ -140,18 +141,11 @@ end
 ```
 
 The last thing is changes in the `main.lua`.
-First, it is necessary to initialize gamestates according to the example.
-Another non-obvious thing is that we have to
-declare and preferably load tables for all gamestates in advance, since they can depend on one another. 
-This is the reason for `local game = game or require "game"` line in `menu.lua` : 
-We either use preloaded 'game' module or if it has not been loaded for some reason we load it manually.
+It is necessary to load the `menu` gamestate and initialize the library according to the example.
 
 ```lua
 local Gamestate = require "gamestate"
-menu = {}   --(*1)
-game = {}
-local menu = require "menu"
-local game = require "game"
+local menu = require "menu"    --(*1)
 
 function love.load()	
    Gamestate.registerEvents()  --(*2)
@@ -162,8 +156,14 @@ function love.quit()
   print("Thanks for playing! Come back soon!")
 end
 ```
-(\*1): Gamestates are declared in advance. It is not necessary , but in general gamestates can circularly require one another and it is necessary to declare them in advance.    
+(\*1): `menu` gamestate is required.      
 (\*2): All the gamestates are registered.  
 (\*3): The game is switched into the "menu" gamestate.  
 
-**TODO** Убрать из этой части сложно про круговые зависимости геймстейтов. 
+**TODO**  
+Move this to the next part   
+*Another non-obvious thing is that we have to
+declare and preferably load tables for all gamestates in advance, since they can depend on one another. 
+This is the reason for `local game = game or require "game"` line in `menu.lua` : 
+We either use preloaded 'game' module or if it has not been loaded for some reason we load it manually.*
+
