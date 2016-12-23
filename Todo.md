@@ -1,25 +1,33 @@
-1) Split the tutorial in two major parts:  
-Part I: Building Prototype  
+1) Split the tutorial in three major parts:  
+Chapter I: Building Prototype  
+&nbsp;&nbsp; Basic arkanoid game like here: https://love2d.org/forums/viewtopic.php?f=14&t=82999  
+Chapter II: Maintainable Code  
 &nbsp;&nbsp; Current  parts 1-11 + 12 Sound + 13 Gameover  
-Part II: Adding Details  
+Part III: Adding Details  
 &nbsp;&nbsp; Everything else.  
 &nbsp;&nbsp; Make articles in this part short.  
 
-Getting Part I into readable state is the top priority.
+Getting Part II into readable state is the top priority.
 
-2) Replace HC with either bump or a manually written collision detection system.
+2) Rewrite modules without setenv. 
+Consider to discuss setenv in optional section. 
 
-3) Do something with OOP:  
+3) Replace HC with either bump or a manually written collision detection system.
+
+4) Do something with OOP:  
+Add some corrections to class constructor idiom suggested in
+https://love2d.org/forums/viewtopic.php?f=14&t=83240  
+Alternatively:    
 Replace the current raw Lua approach with an external class library.  
 Take a look at different libraries, choose one.   
 Alternatively:  
 Consider to avoid OOP altogether: https://love2d.org/forums/viewtopic.php?p=207046#p207075
 
-Meanwhile: add an explanation to the class constructor idiom. 
+5) Clearly mark OOP and Collision detection system as unnecessary for such a simple game. 
 
-4) Clearly mark OOP and Collision detection system as unnecessary for such a simple game. 
+
 
 **Propagating changes:**  
 1) After pt.6: add calls to Brick:destroy  
-2) After pt.7: change the level file format.
+2) After pt.7: change the level file format.  
 3) After pt.8: changes in `switch_to_next_level`. 
