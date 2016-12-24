@@ -31,8 +31,8 @@ end
 ```
 (\*1): I'll comment on how to implement reaction on "Esc" or "Enter" keys later. 
 
-Transition to the "gamefinished" stated happens from the "game" state, when there are no more levels.  
-We need to change `love.event.quit()`, which previously was called in such a case, to the transition to "gamefinished":
+Transition to the "gamefinished" stated happens from the "game" state, when there are no more levels.
+In previous parts, `love.event.quit()` was called in such cases. Now we need to change it to the transition to "gamefinished":
 ```lua
 function game:enter()
    .....
