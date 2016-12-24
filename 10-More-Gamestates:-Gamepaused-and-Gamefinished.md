@@ -137,7 +137,7 @@ return gamepaused
 (\*4) There is also some darkening effect.  
 (\*5) FInally, we need to return received objects back to the 'game'   
 
-We also need to update game:enter to make sure states of the game objects are restored.
+We also need to update `game:enter` to make sure states of the game objects are restored.
 
 ```lua
 function game:enter( previous_state, ... )
