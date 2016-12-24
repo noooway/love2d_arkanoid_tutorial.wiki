@@ -31,7 +31,7 @@ whether or not to create a brick on a certain position, and which type it should
 It is possible to write each level-file as a separate Lua module.
 However, it is considered a good practice to avoid any code in level files, preferably making them data-only.
 Therefore, the only thing that remains from the Lua module structure is the `return` statement. 
-Here is an example of 01.lua file:
+Here is an example of `01.lua` file:
 
 ```lua
 return {
