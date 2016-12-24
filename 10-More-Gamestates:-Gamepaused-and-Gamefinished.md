@@ -161,17 +161,6 @@ function game:enter( previous_state, ... )
 end
 ```
 
-We need update in "menu"
-```lua
-function menu:keyreleased( key, code )
-   if key == 'return' then      
-      Gamestate.switch( game, {} )
-   elseif  key == 'escape' then
-      love.event.quit()
-   end    
-end
-```
-
 Finally, gamestates are convenient to manage level switches. 
 In `switch_to_next_level` function we need to replace destruction and creation of objects
 with `Gamestate.switch ( game, ... )`. We also have to pass new level number and
