@@ -52,31 +52,34 @@ function switch_to_next_level()
 end
 ```
 
-For transition to the "gamepause" state we need to define `keyreleased` callback in the "game" state. 
+For the transition to the "gamepaused" state, we need to define `keyreleased` callback in the "game" state. 
 There is a trick, however. 
-We want to restore the state of the `bricks_container`, `ball`, and `platform` position after resuming 
-from the pause. 
-However, currently all these objects are first deleted on leaving the "game" state and then reconstructed on entering.
-Solution is to pass all objects which state we want to save to the "gamepaused" state, and then pass them back to "game" state.
-We can pass an arbitrary table as a second argument to the `Gamestate.switch`.
+We want to restore the state of the game objects -- `bricks_container`, `ball`, and `platform` position -- after resuming from the pause. 
+If we simply use `Gamestate.switch( gamepaused )` call, the game objects will be deleted on leaving the "game" state and then reconstructed on entering, effectively restarting the level.
+The solution is to pass all the objects, which we want to save, to the "gamepaused" state, and then pass them back to "game" state.
+The `Gamestate.switch` accepts an arbitrary table as a second argument.
+We can pack all the necessary objects into this table.
 
 ```lua
-function game:keyreleased( key, code )
-   if key == 'escape' then      
-	  Gamestate.switch( gamepaused,
-			{ level_sequence = level_sequence,
-			  level_counter = level_counter,
-			  level = level,
-			  collider = collider,
-			  ball = ball,
-			  platform = platform,
-			  walls_container = walls_container,
-			  bricks_container = bricks_container } )
+function game:keyreleased( key, code )      --(*1)
+   if key == 'escape' then                  --(*2)
+          Gamestate.switch( gamepaused,     --(*3) 
+                        { level_sequence = level_sequence,  --(*4)
+                          level_counter = level_counter,
+                          level = level,
+                          collider = collider,
+                          ball = ball,
+                          platform = platform,
+                          walls_container = walls_container,
+                          bricks_container = bricks_container } )
    end
 end
 ```
-
-
+(\*1): In the "game" gamestate, we define `keyreleased` callback.  
+(\*2): When "Esc" is pressed( released, actually ), we pause the game.  
+(\*3): The first argument to the Gamestate.switch is the `gamepaused` state.  
+(\*4): The second argument is a table packed with gameobjects, which state we don't want to loose 
+on transition to another gamestate.  
 
 The `gamepaused` module is generally similar to the `menu`.
 However, it has to deal with those game objects:
