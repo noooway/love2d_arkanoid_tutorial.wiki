@@ -45,9 +45,9 @@ end
 
 function switch_to_next_level()
    .....
-      if level_counter > #level_sequence.sequence then
-         Gamestate.switch( gamefinished )
-      else
+   if level_counter > #level_sequence.sequence then
+      Gamestate.switch( gamefinished )
+   else
    .....
 end
 ```
