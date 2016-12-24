@@ -23,12 +23,14 @@ end
 function gamefinished:draw()
    love.graphics.print(
       "Congratulations, you have finished the game.\n" ..
-      "Press Enter to restart or Esc to quit",
+      "Press Enter to restart or Esc to quit",              --(*1)
       10, 10)
 end
 
 .....
 ```
+(\*1): I'll comment on how to implement reaction on "Esc" or "Enter" keys later. 
+
 Transition to the "gamefinished" stated happens from the "game" state, when there are no more levels.  
 We need to change `love.event.quit()`, which previously was called in such a case, to the transition to "gamefinished":
 ```lua
