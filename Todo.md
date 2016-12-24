@@ -31,3 +31,4 @@ Consider to avoid OOP altogether: https://love2d.org/forums/viewtopic.php?p=2070
 1) After pt.6: add calls to Brick:destroy  
 2) After pt.7: change the level file format.  
 3) After pt.8: changes in `switch_to_next_level`. 
+4) After pt.8 in mousereleased callback: button == 'l' or button == 1  ( for love.0.10.* )
