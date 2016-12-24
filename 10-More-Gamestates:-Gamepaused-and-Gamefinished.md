@@ -6,17 +6,11 @@ The "gamefinished" state is mostly similar to the current "menu" except for
 some changes in the `love.graphics.print` text:
 
 ```lua
-local Gamestate = require "gamestate"
-local game = game or require "game"
-local love = love
+.....
 
 local gamefinished = gamefinished or {}
 
-if setfenv then
-   setfenv(1, gamefinished)
-else
-   _ENV = gamefinished
-end
+.....
 
 state_name = "gamefinished"
 
@@ -33,18 +27,7 @@ function gamefinished:draw()
       10, 10)
 end
 
-function gamefinished:keyreleased( key, code )
-   if key == 'return' then      
-      Gamestate.switch( game )
-   elseif  key == 'escape' then
-      love.event.quit()
-   end    
-end
-
-function gamefinished:leave()
-end
-
-return gamefinished
+.....
 ```
 Transition to the "gamefinished" stated happens from the "game" state, when there are no more levels.  
 We need to change `love.event.quit()`, which previously was called in such a case, to the transition to "gamefinished":
