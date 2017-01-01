@@ -81,9 +81,8 @@ end
 on transition to another gamestate.  
 
 In the pause regime, the game objects are in the frozen state, that is, they are not updated.
-However, it is possible to 
-The `gamepaused` module is generally similar to the `menu`.
-However, it has to deal with those game objects:
+However, it is possible to display them in the `gamepaused:draw` callback. 
+Apart from that, the `gamepaused` module is similar to the `menu`.
 ```lua
 .....
 
@@ -132,14 +131,14 @@ end
 
 return gamepaused
 ```
-(\*1) It is necessary to store received game objects somewhere.  
+(\*1) The received game objects are stored in the `game_objects` table.
 (\*2) We do not need to update those objects.  
-(\*3) However, we need to draw them. We draw each object, that is a table and has a draw method.  
+(\*3) However, we need to draw them. We draw each object, that is of a table type and has a `draw` method.  
 (\*4) There is also some darkening effect.  
-(\*5) FInally, we need to return received objects back to the 'game'   
+(\*5) Finally, we need to return received objects back to the 'game'   
+
 
 We also need to update `game:enter` to make sure states of the game objects are restored.
-
 ```lua
 function game:enter( previous_state, ... )
    args = ...
