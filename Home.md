@@ -26,7 +26,7 @@ clearly shows what it actually takes to develop a game.
 
 Lua programming language and [LÖVE](https://love2d.org/) framework are used.
 Basic programming experience is assumed.
-Familiarity with Lua and Love2D is beneficial but not necessary.
+Familiarity with Lua and LÖVE is beneficial but not necessary.
 Some non-obvious Lua idioms are briefly explained.
 
 Each step can be run with the LÖVE interpreter by issuing a `love` 
