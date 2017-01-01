@@ -53,8 +53,7 @@ end
 ```
 
 For the transition to the "gamepaused" state, we need to define `keyreleased` callback in the "game" state. 
-There is a trick, however. 
-We want to restore the state of the game objects -- bricks in the `bricks_container`, the position and the speed of the `ball`, and the `platform` -- after resuming from the pause. 
+After resuming from the pause, we want to restore the state of the game objects -- bricks in the `bricks_container`, the position and the speed of the `ball`, and the `platform`. 
 If we simply use `Gamestate.switch( gamepaused )` call, the game objects will be deleted on leaving the "game" state and then reconstructed on entering, effectively restarting the level.
 The solution is to pass all the objects, which we want to save, to the "gamepaused" state, and then pass them back to "game" state.
 The `Gamestate.switch` accepts an arbitrary table as a second argument.
