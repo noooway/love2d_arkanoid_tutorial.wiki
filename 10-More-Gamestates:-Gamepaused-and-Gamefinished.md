@@ -80,6 +80,8 @@ end
 (\*4): The second argument is a table packed with gameobjects, which state we don't want to loose 
 on transition to another gamestate.  
 
+In the pause regime, the game objects are in the frozen state, that is, they are not updated.
+However, it is possible to 
 The `gamepaused` module is generally similar to the `menu`.
 However, it has to deal with those game objects:
 ```lua
