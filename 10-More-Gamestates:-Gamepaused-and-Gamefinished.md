@@ -131,7 +131,7 @@ end
 
 return gamepaused
 ```
-(\*1) The received game objects are stored in the `game_objects` table.
+(\*1) The received game objects are stored in the `game_objects` table.  
 (\*2) We do not need to update those objects.  
 (\*3) However, we need to draw them. We draw each object, that is of a table type and has a `draw` method.  
 (\*4) There is also some darkening effect.  
