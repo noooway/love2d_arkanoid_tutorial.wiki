@@ -137,8 +137,8 @@ return gamepaused
 (\*4) There is also some darkening effect.  
 (\*5) Finally, we need to return received objects back to the 'game'   
 
-
-We also need to update `game:enter` to make sure states of the game objects are restored.
+On leaving the "gamepaused" state and entering the "game" state, it is necessary to restore the game objects. 
+This requires changes in the `game:enter` function:
 ```lua
 function game:enter( previous_state, ... )
    args = ...
@@ -161,40 +161,29 @@ function game:enter( previous_state, ... )
 end
 ```
 
-Finally, gamestates are convenient to manage level switches. 
-In `switch_to_next_level` function we need to replace destruction and creation of objects
-with `Gamestate.switch ( game, ... )`. We also have to pass new level number and
-other objects we need not reconstruct.
+Gamestates are convenient for managing level switches. 
+In the `switch_to_next_level` function we need to insert the `Gamestate.switch( game, ..... )` 
+call with the appropriate arguments.
+Destruction of the objects is moved into the `game:leave`.
 
 ```lua
 function switch_to_next_level()
    if bricks_container.no_more_bricks then
-	  level_counter = level_counter + 1
-	  if level_counter > #level_sequence.sequence then
-	 Gamestate.switch( gamefinished )
-	  else
-	 Gamestate.switch( game, { level_sequence = level_sequence,
-	  		   level_counter = level_counter,
-			   collider = collider,
-			   walls_container = walls_container } )
-	  end
+      level_counter = level_counter + 1
+      if level_counter > #level_sequence.sequence then
+         Gamestate.switch( gamefinished )
+      else
+         Gamestate.switch( game, { level_sequence = level_sequence,
+                                   level_counter = level_counter } )
+      end
    end
 end
 ```
 
-We can also update `Gamestate.switch( game )` in the "menu" and "gamefinished",
+To start the game from the first level, it is necessary to update 
+the `Gamestate.switch( game )` in the "menu" and "gamefinished",
 manually setting `level_counter` argument to 1.
-
 ```lua
-function gamefinished:keyreleased( key, code )
-   if key == 'return' then      
-      Gamestate.switch( game, { level_counter = 1 } )
-   elseif  key == 'escape' then
-      love.event.quit()
-   end    
-end
-
-
 function menu:keyreleased( key, code )
    if key == 'return' then      
       Gamestate.switch( game, { level_counter = 1 } )
@@ -202,11 +191,43 @@ function menu:keyreleased( key, code )
       love.event.quit()
    end    
 end
+
+function gamefinished:keyreleased( key, code )
+   if key == 'return' then      
+      Gamestate.switch( game, { level_counter = 1 } )
+   elseif  key == 'escape' then
+      love.event.quit()
+   end    
+end
 ```
 
-**TODO**  
-Move this to the next part   
-*Another non-obvious thing is that we have to
-declare and preferably load tables for all gamestates in advance, since they can depend on one another. 
-This is the reason for `local game = game or require "game"` line in `menu.lua` : 
-We either use preloaded 'game' module or if it has not been loaded for some reason we load it manually.*
+Finally, we need to require the new gamestates in the `main.lua`.
+A non-obvious thing is that we have to declare and preferably load tables for all gamestates in advance, since they can circularly depend on one another. 
+```lua
+local Gamestate = require "gamestate"
+menu = {}
+game = {}
+gamepaused = {}
+gamefinished = {}
+local menu = require "menu"
+local game = require "game"
+local gamepaused = require "gamepaused"
+local gamefinished = require "gamefinished"
+
+function love.load()	
+   Gamestate.registerEvents()
+   Gamestate.switch( menu )
+end
+
+.....
+```
+
+This is the reason for `local gamepaused = gamepaused or require "gamepaused"` line in the `game.lua`.
+We either use preloaded 'gamepaused' module or if it has not been loaded for some reason we load it manually.
+```
+local Gamestate = require "gamestate"
+local gamepaused = gamepaused or require "gamepaused"
+local gamefinished = gamefinished or require "gamefinished"
+local Platform = require "Platform"
+.....
+```
