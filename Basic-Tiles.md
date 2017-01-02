@@ -67,7 +67,7 @@ local tileset_height = 18
 
 function Ball:new()
    .....
-   o.quad = o.quad or love.graphics.newQuad( x_tile_pos, y_tile_pos,             --(*3)
+   o.quad = o.quad or love.graphics.newQuad( x_tile_pos, y_tile_pos,        --(*3)
                                              ball_tile_width, ball_tile_height,
                                              tileset_width, tileset_height )
    .....
@@ -87,10 +87,10 @@ end
 
 The code for the platform is essentially similar, so I won't go over it.
 
-With bricks a situation is a bit more complicated. 
+With bricks, a situation is a bit more complicated. 
 Bricks can be of different type (brick type is encoded in the level description). 
 From this type we need to determine quad position in the tileset. 
-It is reasonable to define a function for such task: it would accept a brick type and return an appropriate quad. 
+It is reasonable to define a function for such task: it should accept a brick type and return an appropriate quad. 
 We have bricks of different hardness and color, arranged in a table-like structure in our tileset. 
 Basically, let's agree to decode brick types by two-digit number, where the first digit is a row in the tileset, and the second one is a column (indexing starts from 1 in both cases).
 The function to convert brick type to quad has the following form: 
@@ -117,6 +117,7 @@ function Brick:new( o )
    return o
 end
 ```
+The changes in the `draw` method are similar to the Ball. 
 
 Due to the change in sizes of the bricks, it is necessary to change map dimension to 8x11. 
 and make some adjustments in the bricks placement in BricksContainer:
@@ -134,8 +135,8 @@ function BricksContainer:new( o )
 end
 ```
 
-I don't want to deal with wall tiles by now, but it is nice to adjust walls position
-to get a better representation of the final version of the game screen 
+I don't want to deal with the wall tiles now, but I adjust walls position
+to get a better representation of the final version of the game screen:
 
 ```lua
 local defaultThickness = 34
@@ -143,41 +144,39 @@ local top_wall_thickness = 26
 local right_border_x_pos = 576
 
 function WallsContainer:new( o )
-   ...
+   .....
    o.wall_thickness = o.wall_thickness or defaultThickness
    local left_wall = Wall:new{
-	  position = vector( 0, 0 ),
-	  width = o.wall_thickness,
-	  height = love.window.getHeight(),
-	  collider = o.collider
+      position = vector( 0, 0 ),
+      width = o.wall_thickness,
+      height = love.graphics.getHeight(),
+      .....
    }
    local right_wall = Wall:new{
-	  position = vector( right_border_x_pos, 0 ),
-	  width = o.wall_thickness,
-	  height = love.window.getHeight(),
-	  collider = o.collider
+      position = vector( right_border_x_pos, 0 ),
+      width = o.wall_thickness,
+      height = love.graphics.getHeight(),
+      .....
    }
    local top_wall = Wall:new{
-	  position = vector( 0, 0 ),
-	  width = right_border_x_pos,
-	  height = top_wall_thickness,
-	  collider = o.collider
+      position = vector( 0, 0 ),
+      width = right_border_x_pos,
+      height = top_wall_thickness,
+      .....
    }
    local bottom_wall = Wall:new{
-	  position = vector( 0, love.window.getHeight() ),
-	  width = love.window.getWidth(),
-	  height = o.wall_thickness,
-	  collider = o.collider
-   }
-   ...
-end 
-```
-
-(*1) This size and position adjustments are back-and-forth boune process.
+      position = vector( 0, love.graphics.getHeight() ),
+      width = love.graphics.getWidth(),
+      height = o.wall_thickness,
+      .....
+   }   
+   .....
+end
+(\*1) This size and position adjustments are back-and-forth bounce process.
 Do not expect to get everything right on the first pass. 
 
 To demonstrate that everything works as expected, here is a test map with bricks of all type. 
-Don't forget to change sequence.lua accordingly. 
+Don't forget to change the `sequence.lua` accordingly. 
 
 ```lua
 local level = {}
