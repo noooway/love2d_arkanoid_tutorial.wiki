@@ -11,7 +11,7 @@ In particular, we are interested in [love.graphics.newImage](https://love2d.org/
 LÖVE operates only with raster formats, such as png or jpg.
 This immediately forces us to choose a resolution for the game. 
 I use 800x600 (which probably is not optimal these days). 
-To fix these parameters, `love.window.setMode` function is called at the start of the game, in the `love.load` in the `main.lua`: 
+It is set with `love.window.setMode` function at the start of the game, in the `love.load` in the `main.lua`: 
 
 ```lua
 function love.load()
@@ -25,7 +25,7 @@ function love.load()
 end
 ```
 
-It is common to draw the graphics in the high resolution first, and then scale down accordingly. 
+It is common to draw the graphics in the high resolution first, and then scale down as needed. 
 In my case, I've drawn all the game images in a vector svg format (using [Inkscape](https://inkscape.org/en/) vector graphics editor), which LÖVE doesn't support, and it was necessary to export them into raster.
 
 <insert couple of figs: whole game screen, one object - one file, single file, compromise>
