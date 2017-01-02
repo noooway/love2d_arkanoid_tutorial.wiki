@@ -50,20 +50,13 @@ The graphics is stored in the `img/800x600/` folder.
 Now it is necessary to work with it in the code.
 
 The first step is to load and store the images somewhere.
-A natural place for this is the corresponding class definition.
-We want each instance of the class to have access to the appropriate image and we do not want to copy the image into each object. 
-This is an ideal case for a class variable. 
-
-That way, each object of the class can access it and with appropriate quad definition drawn on a screen. 
-Class variables are defined in appropriate modules. 
-
-Along with the image loading, there is also information necessary to define quads.
-Quads are defined in the constructors.
+Each instance of the class should have access to the appropriate image and it is undesirable to copy the image into each instance. On the other hand, each instance should store a quad, that selects an appropriate tile from the whole image. The whole image, therefore, is convenient to store as a class variable, and quads should be individual 
+for each object and should be defined in the constructor.
 For the Ball:
 
 ```lua
-image = love.graphics.newImage( "img/800x600/ball.png" )
-local x_tile_pos = 0
+image = love.graphics.newImage( "img/800x600/ball.png" )  --(*1)
+local x_tile_pos = 0                --(*2)
 local y_tile_pos = 0
 local ball_tile_width = 18
 local ball_tile_height = 18
@@ -74,26 +67,15 @@ local tileset_height = 18
 
 function Ball:new()
    .....
-   o.quad = o.quad or love.graphics.newQuad( x_tile_pos, y_tile_pos,
+   o.quad = o.quad or love.graphics.newQuad( x_tile_pos, y_tile_pos,             --(*3)
                                              ball_tile_width, ball_tile_height,
                                              tileset_width, tileset_height )
    .....
 end
 ```
+The ball radius should be changed in accordance with the width of the tile: `o.radius = o.radius or 9`.
 
-While we are here, change the ball radius also:
-
-```lua
-   o.radius = o.radius or 9
-```
-
-I set default values for quad, but comonly you would need to pass quads as arguments to constructor. 
-So I'll also do it in game.enter() 
-(Code) 
-
-Finally, we need to change draw methods to display quads instead of rectangles. 
-For the ball: 
-
+Finally, it is necessary to change the `draw` method to display quad instead of the circle. 
 ```lua
 function Ball:draw()
    love.graphics.draw( self.image,
@@ -103,16 +85,14 @@ function Ball:draw()
 end
 ```
 
-After test, delete all the other functions. 
+The code for the platform is essentially similar, so I won't go over it.
 
-Code for the platform is essentially similar, so I won't go over it.
-
-With bricks situation a bit more complicated. 
-Bricks can be of different type (Brick type is encoded in the level description). From this type we need to determine quad position in a tileset. 
+With bricks a situation is a bit more complicated. 
+Bricks can be of different type (brick type is encoded in the level description). 
+From this type we need to determine quad position in the tileset. 
 It is reasonable to define a function for such task: it would accept a brick type and return an appropriate quad. 
-We have bricks of diffetent density and color, arranged in a table-like structure in our tileset. 
-Basically, lets agree to decode brick types by two-digit number, where first digit is a row In a tileset and the second is a column
-( indexing starts from 1 in both cases ).
+We have bricks of different hardness and color, arranged in a table-like structure in our tileset. 
+Basically, let's agree to decode brick types by two-digit number, where the first digit is a row in the tileset, and the second one is a column (indexing starts from 1 in both cases).
 The function to convert brick type to quad has the following form: 
 
 ```lua
@@ -122,36 +102,35 @@ function Brick:bricktype_to_quad( bricktype )
    local x_pos = single_tile_width * ( col - 1 )
    local y_pos = single_tile_height * ( row - 1 )
    return love.graphics.newQuad( x_pos, y_pos,
-				 brick_tile_width, brick_tile_height,
-				 tileset_width, tileset_height )
+                                 brick_tile_width, brick_tile_height,
+                                 tileset_width, tileset_height )
 end
 ```
 
 We need to call it when constructing bricks: 
-
 ```lua
 function Brick:new( o )
-   ...
+   .....
    o.bricktype = o.bricktype or 11
-   ...
+   .....
    o.quad = bricktype_to_quad( o.bricktype )
    return o
 end
 ```
 
-Due to change in brick size, we need to change map dimension to 8x11. 
-Also we need some adjustments in blocks placement in BlockContainer:
+Due to the change in sizes of the bricks, it is necessary to change map dimension to 8x11. 
+and make some adjustments in the bricks placement in BricksContainer:
 
 ```lua
 function BricksContainer:new( o )
    o = o or {}
-   ...
+   .....
    o.rows = 11
    o.columns = 8
    o.top_left_position = vector( 47, 34 )
    o.horizontal_distance = o.horizontal_distance or 0
    o.vertical_distance = o.vertical_distance or 0
-   ...
+   .....
 end
 ```
 
