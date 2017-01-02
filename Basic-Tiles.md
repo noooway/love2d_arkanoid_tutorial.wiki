@@ -172,6 +172,7 @@ function WallsContainer:new( o )
    }   
    .....
 end
+```
 (\*1) This size and position adjustments are back-and-forth bounce process.
 Do not expect to get everything right on the first pass. 
 
