@@ -1,11 +1,10 @@
-Now it is time to deal with graphical representation of our objects. 
-Love has several functions in love.graphics[link] module, that allow to load and display images on a screen. 
-In particular we are interested in love.image.load[link], which loads image from hard drive, 
-love.graphics.draw, which displays it, 
-and love.image.quad which allows to select a rectangular piece from the whole image and 
-display only it, instead of whole. 
+In this part, I want to improve the graphical representation of the game objects.
+An idea is to associate each game object with a certain image and use it instead of circles and rectangles.
 
-Typically you associate a certain image with each of your game objects and draw in love.draw. 
+LÖVE has several functions in the [love.graphics](https://love2d.org/wiki/love.graphics) module, that allow to load and display images on the screen. 
+In particular, we are interested in [love.graphics.newImage](https://love2d.org/wiki/love.graphics.newImage), which loads an image from the hard drive, [love.graphics.draw](https://love2d.org/wiki/love.graphics.draw), which displays it, and [love.graphics.newQuad](https://love2d.org/wiki/love.graphics.newQuad) which allows to select a rectangular piece from the image and display only this piece, instead of the whole image.
+
+
 
 I start from dealing with image for the ball.
 Love operates only with raster format, such as png or jpg.
