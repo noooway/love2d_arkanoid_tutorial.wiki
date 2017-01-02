@@ -1,6 +1,10 @@
 In this part, I want to improve the graphical representation of the game objects.
 An idea is to associate each game object with a certain image and use it instead of the circles and rectangles.
 
+<p align="center">
+<img src="https://github.com/noooway/love2d_arkanoid_tutorial/blob/master/doc/img/11.png" width="500"/>
+</p>
+
 LÖVE has several functions in the [love.graphics](https://love2d.org/wiki/love.graphics) module, which allow to load and display images on the screen. 
 In particular, we are interested in [love.graphics.newImage](https://love2d.org/wiki/love.graphics.newImage), which loads an image from the hard drive, [love.graphics.draw](https://love2d.org/wiki/love.graphics.draw), which displays it, and [love.graphics.newQuad](https://love2d.org/wiki/love.graphics.newQuad) which allows to select a rectangular piece from the image and display only this piece, instead of the whole image.
 
