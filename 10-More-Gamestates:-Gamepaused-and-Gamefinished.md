@@ -2,6 +2,10 @@ Apart from the "menu" and the "game" gamestates it is also common to have "gamep
 The first one is activated, when, say, an "Esc" key is pressed, and the second one displays a congratulations screen at the end of the game. This chapter shows how to implement them.
 Besides, I also want introduce certain modifications to the already defined "game" and "menu" states.
 
+<p align="center">
+<img src="https://github.com/noooway/love2d_arkanoid_tutorial/blob/master/doc/img/10.png" width="500"/>
+</p>
+
 The "gamefinished" state is mostly similar to the current "menu" except for 
 some changes in the `love.graphics.print` text:
 
