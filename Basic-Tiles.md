@@ -1,53 +1,44 @@
 In this part, I want to improve the graphical representation of the game objects.
-An idea is to associate each game object with a certain image and use it instead of circles and rectangles.
+An idea is to associate each game object with a certain image and use it instead of the circles and rectangles.
 
-LÖVE has several functions in the [love.graphics](https://love2d.org/wiki/love.graphics) module, that allow to load and display images on the screen. 
+LÖVE has several functions in the [love.graphics](https://love2d.org/wiki/love.graphics) module, which allow to load and display images on the screen. 
 In particular, we are interested in [love.graphics.newImage](https://love2d.org/wiki/love.graphics.newImage), which loads an image from the hard drive, [love.graphics.draw](https://love2d.org/wiki/love.graphics.draw), which displays it, and [love.graphics.newQuad](https://love2d.org/wiki/love.graphics.newQuad) which allows to select a rectangular piece from the image and display only this piece, instead of the whole image.
 
-
-
-I start from dealing with image for the ball.
-Love operates only with raster format, such as png or jpg.
-I've drawn all game images in the vector svg format (inkscape), which Love doesn't support. 
-It is necessary to export them into raster format.
-At this point, we have to define resolution for our game. 
+LÖVE operates only with raster formats, such as png or jpg.
+This immediately forces us to choose a resolution for the game. 
 I use 800x600 (which probably is not optimal these days). 
-We have to tell love to run our game in window with such resolution. 
-This is done at the start of our game, in love.load in the main.lua 
+To fix these parameters, `love.window.setMode` function is called at the start of the game, in the `love.load` in the `main.lua`: 
 
 ```lua
 function love.load()
    local love_window_width = 800
    local love_window_height = 600
    love.window.setMode( love_window_width,
-						love_window_height,
-						{ fullscreen = false } )
+                        love_window_height,
+                        { fullscreen = false } )
    Gamestate.registerEvents()
    Gamestate.switch( menu )
 end
 ```
 
+It is common to draw the graphics in the high resolution first, and then scale down accordingly. 
+In my case, I've drawn all the game images in a vector svg format (using [Inkscape](https://inkscape.org/en/) vector graphics editor), which LÖVE doesn't support, and it was necessary to export them into raster.
 
-In practice, you typically draw a more of less comlete game screen to correctly get sizes and proportions and colors of diffetent game objects. 
-To obtain a complete imression of how everything looks together. 
-Typically this is done in high resolution. 
-When this is done, you have to somehow organise your elements to simplify work with them. 
+It is common to draw a more-or-less complete game screen to correctly get sizes, and proportions, and colors of the different game objects; to obtain a complete impression of how everything looks together.
+When this is done, it is necessary to somehow organize the game elements to simplify a further work with them.
 There is no right or wrong way of how to do it, as long as your game works. 
-However, there are several considerations that you should probably take into account.
-One of them is ease of maintaning of these separate parts of your graphics. 
-Another is a format your map editor of choise supports. 
+However, there are several considerations that you should probably take into account, such as the ease of maintenance of the separate parts of the graphics, and the format, your map editor of choice supports.
 
-At first, it seems logical to create a separate image file for each object. 
-A certain drawback of such approach is that it is hard to update your graphics if you don't have any support for automation of export. 
-On the other hand, it allows to fine tune, which images to load, thus providing some control over memory consumption ( for small games memory is not an issue, but modern games are tens of GB in size, most of this size is occupied by graphical contents, you just can't load it all into memory ). 
+At first, it seems logical to create a separate image file for each game object. A certain drawback of such approach is that it is hard to update the graphics, unless you have a support for automation of export.
+On the other hand, it allows to fine tune, which images to load, providing some control over memory consumption (for the small games memory is not an issue, but modern AAA-blockbusters are tens of GB in size, most of it is graphical contents, you just can't load it all at once into memory). 
 
 Another approach is to put everything into a single file. 
 This is fine and used commonly. 
-However, selecting appropriare quads becomes a bit messy. 
+However, when the number of different game objects becomes significant, selecting appropriate quads can become a bit messy. 
 
-I'll use a compromise between the two previous approaches and adapt a convention 
+I'll use a compromise between the two mentioned approaches and adapt a convention 
 that there is a separate file with graphics for each class of objects in the game. 
-That is, a separate image file for bricks, separate for platform and so on.
+That is, a separate image file for the bricks, separate for the platform, and so on.
 
 I export all the graphics from svg to png format into img/800x600/* folder. 
 Now we need to work with them in the code. 
