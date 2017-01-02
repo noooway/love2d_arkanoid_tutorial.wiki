@@ -42,7 +42,7 @@ Another approach is to put everything into a single file.
 This is fine and used commonly. 
 However, when the number of different game objects becomes significant, selecting appropriate quads can become a bit messy. 
 
-I'll use a compromise between the two mentioned approaches and adapt a convention 
+I'll use a compromise between the two methods and adapt a convention 
 that there is a separate file with graphics for each class of objects in the game. 
 That is, a separate image file for the bricks, separate for the platform, and so on.
 
@@ -57,35 +57,28 @@ This is an ideal case for a class variable.
 That way, each object of the class can access it and with appropriate quad definition drawn on a screen. 
 Class variables are defined in appropriate modules. 
 
-Along with image definition there is some information necessary to define quad.
-For the Ball. 
+Along with the image loading, there is also information necessary to define quads.
+Quads are defined in the constructors.
+For the Ball:
 
 ```lua
- image = love.graphics.newImage( "img/800x600/ball.png" )
+image = love.graphics.newImage( "img/800x600/ball.png" )
 local x_tile_pos = 0
 local y_tile_pos = 0
 local ball_tile_width = 18
 local ball_tile_height = 18
 local tileset_width = 18
 local tileset_height = 18
-```
 
-Quad itself is defined in the constructor 
-For each class object we need to define quad field. 
-This is done in constructor. 
+.....
 
-```lua
-...
+function Ball:new()
+   .....
    o.quad = o.quad or love.graphics.newQuad( x_tile_pos, y_tile_pos,
-		               		 ball_tile_width, ball_tile_height,
-				         tileset_width, tileset_height )
-...
-local x_tile_pos = 0
-local y_tile_pos = 0
-local ball_tile_width = 18
-local ball_tile_height = 18
-local tileset_width = 18
-local tileset_height = 18
+                                             ball_tile_width, ball_tile_height,
+                                             tileset_width, tileset_height )
+   .....
+end
 ```
 
 While we are here, change the ball radius also:
