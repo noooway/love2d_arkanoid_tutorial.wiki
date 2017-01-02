@@ -45,9 +45,9 @@ That is, a separate image file for the bricks, separate for the platform, and so
 The graphics is stored in the `img/800x600/` folder. 
 Now it is necessary to work with it in the code.
 
-A first step is to load the images somewhere. 
-A natural place to do so is in corresponding class definition. 
-We want each instatce of a class to have access to the appropriate image and we do not want to copy it into each object. 
+The first step is to load and store the images somewhere.
+A natural place for this is the corresponding class definition.
+We want each instance of the class to have access to the appropriate image and we do not want to copy the image into each object. 
 This is an ideal case for a class variable. 
 
 That way, each object of the class can access it and with appropriate quad definition drawn on a screen. 
