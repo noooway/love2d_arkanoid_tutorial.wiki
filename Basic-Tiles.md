@@ -24,13 +24,15 @@ end
 It is common to draw the graphics in the high resolution first, and then scale down accordingly. 
 In my case, I've drawn all the game images in a vector svg format (using [Inkscape](https://inkscape.org/en/) vector graphics editor), which LÖVE doesn't support, and it was necessary to export them into raster.
 
-It is common to draw a more-or-less complete game screen to correctly get sizes, and proportions, and colors of the different game objects; to obtain a complete impression of how everything looks together.
+<insert couple of figs: whole game screen, one object - one file, single file, compromise>
+
+It is common to draw a more-or-less complete game screen to correctly get sizes, proportions, and colors of the different game objects; to obtain a complete impression of how everything looks together.
 When this is done, it is necessary to somehow organize the game elements to simplify a further work with them.
 There is no right or wrong way of how to do it, as long as your game works. 
 However, there are several considerations that you should probably take into account, such as the ease of maintenance of the separate parts of the graphics, and the format, your map editor of choice supports.
 
 At first, it seems logical to create a separate image file for each game object. A certain drawback of such approach is that it is hard to update the graphics, unless you have a support for automation of export.
-On the other hand, it allows to fine tune, which images to load, providing some control over memory consumption (for the small games memory is not an issue, but modern AAA-blockbusters are tens of GB in size, most of it is graphical contents, you just can't load it all at once into memory). 
+On the other hand, it allows to fine tune, which images to load, providing some control over memory consumption (for the small games memory is not an issue, but modern AAA-blockbusters are tens of GB in size, mostly due to graphical content, you just can't load it into memory all at once).
 
 Another approach is to put everything into a single file. 
 This is fine and used commonly. 
@@ -40,8 +42,8 @@ I'll use a compromise between the two mentioned approaches and adapt a conventio
 that there is a separate file with graphics for each class of objects in the game. 
 That is, a separate image file for the bricks, separate for the platform, and so on.
 
-I export all the graphics from svg to png format into img/800x600/* folder. 
-Now we need to work with them in the code. 
+The graphics is stored in the `img/800x600/` folder. 
+Now it is necessary to work with it in the code.
 
 A first step is to load the images somewhere. 
 A natural place to do so is in corresponding class definition. 
