@@ -143,10 +143,11 @@ function BricksContainer:mousepressed( x, y, button, istouch )
 end
 
 function Brick:mousepressed( x, y, button, istouch )
-   if button == 'l' and 
-      self.position.x < x and x < ( self.position.x + self.width ) and
-      self.position.y < y and y < ( self.position.y + self.height ) then      
-         self.to_destroy = true
+   if button == 'l' or button == 1 then
+      if self.position.x < x and x < ( self.position.x + self.width ) and
+         self.position.y < y and y < ( self.position.y + self.height ) then
+            self.to_destroy = true
+      end
    end
 end
 ```
