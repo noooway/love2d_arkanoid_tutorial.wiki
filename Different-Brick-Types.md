@@ -1,27 +1,22 @@
 So far all of the bricks react on the ball collision similarly - they disappear on the first hit. 
 In this part I'm going to add bricks, that can take several hits. 
 
-To implement different reactions, it is necessary to change the response on collision with the ball.
+To implement different reactions, it is necessary to change the brick response on collision with the ball.
 The idea is simple: we know the type of each brick, and we need to check it in collision.
 That is, most of the changes will concern the `Brick:react_on_ball_collision` function.
 
 Currently, the brick type is encoded by a two-digit number.
 We can continue to work with that, however, it helps code readability to define human readable types. 
-It is possible to create a table, that maps a correspondence between two-digit types and human readable types. 
+It is possible to create a table, that maps two-digit types to human readable. 
 Instead, I'll use a simpler approach and just define several methods that determine brick properties based on it's type number. 
 
 <insert fig.>
 
-I'll use a type composed of brick color and brick density. 
-Colors are red, orange, yellow, green, blue and purple. 
-In the first row bricks are 'simple'.
-In the second 'armored' 
-Third 'scrathed' 
-Fourth 'cracked'.
-Fifth is 'heavyarmored'
+Brick colors are red, orange, yellow, green, blue and purple.
+In the first row bricks are 'simple', in the second -- 'armored', third -- 'scrathed', fourth -- 'cracked'.
+Fifth row is 'heavyarmored'.
 
-Appropriate methods are following: 
-
+Appropriate methods are the following: 
 ```lua
 function Brick:is_simple()
    local row = math.floor( self.bricktype / 10 )
@@ -49,32 +44,29 @@ function Brick:is_heavyarmored()
 end
 ```
 
-If it is simple, we destroybrick on collision. 
-If it is armored, we change it to scratched 
-If it is scratched we change it to cracked 
-Cracked is destroid on collision. 
-Heavyarmored is unaffected by collisions.
+If the brick is 'simple', it is destroyed on the collision with the ball.
+If it is 'armored', after collision it's type is changed to 'scratched'. 
+'Scratched' becomes 'cracked'. 'Cracked' is destroyed on collision. 
+'Heavyarmored' bricks are unaffected by collisions.
 
-Ok, let's modify on-ball-collision accordibgly: 
-Lets put a template for case analisis there 
-
+Here is a template for case analysis in the `Brick:react_on_ball_collision`:
 ```lua
-function Brick:react_on_ball_collision(	another_shape, separating_vector )
+function Brick:react_on_ball_collision( another_shape, separating_vector )
    local big_enough_overlap = 0.5
    local dx, dy = separating_vector.x, separating_vector.y
    if ( math.abs( dx ) > big_enough_overlap ) or
-	  ( math.abs( dy ) > big_enough_overlap ) then
-	 if self:is_simple() then
-		self.to_destroy = true
-	 elseif self:is_armored() then
-			...
-	 elseif self:is_scratched() then
-		...
-	 elseif self:is_cracked() then
-			...
-	 elseif self:is_heavyarmored() then
-			...
-	 end
+      ( math.abs( dy ) > big_enough_overlap ) then
+         if self:is_simple() then
+            .....
+         elseif self:is_armored() then
+            .....
+         elseif self:is_scratched() then
+            .....
+         elseif self:is_cracked() then
+            .....
+         elseif self:is_heavyarmored() then
+            .....
+         end
    end
 end
 ```
