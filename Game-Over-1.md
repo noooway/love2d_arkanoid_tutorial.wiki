@@ -5,7 +5,39 @@ We need to remove one life if all the ball escape through the bottom part of the
 Then we need to make changes in our life-keeping variable. 
 If the amount of lives becomes less than zero, we show the game over screen.
 
-Lets start from decreasing lives condition.
+The first thing is variable to store lives.
+Normally, I would define a separate class for such purpose.
+This will be done later, and for now I don't want to bother with it.
+Simple variable in the `game` gamestate is suffice.
+
+It is defined in the `game:enter`.
+```lua
+function game:enter( previous_state, ... )
+   args = ...
+   .....
+   level_filename = "levels/" .. level_sequence.sequence[ level_counter ]
+   level = args.level or require( level_filename )
+   lives = args.lives or 5
+   collider = args.collider or HC.new()
+   .....
+end
+```
+We also need to display the lives counter:
+```lua
+function game:draw()
+   ball:draw()
+   platform:draw()
+   bricks_container:draw()
+   walls_container:draw()
+   draw_lives()
+end
+
+function draw_lives()
+   love.graphics.print( "Lives: " .. lives, 400, 400)
+end
+```
+
+Next thing is decreasing lives condition.
 We can implement it using existing setup with bottom wall and monitor ball collision with this wall. 
 Alternatively we can just monitor ball y coordinate. 
 If it becomes greater than screen height, we remove the ball. 
@@ -14,9 +46,6 @@ I'll use the second method and remove the bottom wall.
 ```lua
 function Ball:update( dt, platform )
    self.position = self.position + self.speed * dt
-   if self.stuck_to_platform then
-	  self:follow_platform( platform )
-   end
    self.collider_shape:moveTo( self.position:unpack() )
    self:check_escape_from_screen()
 end
@@ -25,12 +54,12 @@ function Ball:check_escape_from_screen()
    local x, y = self.position:unpack()
    local ball_top = y - self.radius
    if ball_top > love.window.getHeight() then
-	  self.to_destroy = true
+      self.to_destroy = true
    end
 end
 ```
 
-If there are no more balls in the ballcontainer, we decrease the lives counter.
+If the ball left the screen, we decrease the lives counter.
 If the amount of remaining lives drops below zero, we switch to gameover screen.
 
 ```lua
@@ -80,12 +109,6 @@ function reposition_the_ball( platform )
    balls_container:balls_follow_platform( platform )
 end
 
-function BallsContainer:balls_follow_platform( platform )
-   for i, ball in pairs( self.balls ) do
-	  ball:follow_platform( platform )
-   end
-end
-
 function SidePanel:lose_life()
    self.life_display:lose_life()
 end
@@ -98,7 +121,6 @@ function gameover:enter( previous_state, ... )
    game_objects = ...
 end
 
-
 function gameover:update( dt )
 end
 
@@ -110,11 +132,8 @@ function gameover:draw()
    end
    self:cast_shadow()
    
-   local oldfont = love.graphics.getFont()
-   love.graphics.setFont( bungee_font )
    love.graphics.printf( "Game Over!",
 			 158, 110, 300, "center" )
-   love.graphics.setFont( oldfont )
 end
 ```
 
