@@ -7,7 +7,7 @@ A couple of cites to look for samples are [OpenGameArt](http://opengameart.org/)
 
 In dealing with samples, [Audacity](http://www.audacityteam.org/) is immensely helpful tool. It allows to extract a part of the track, normalize volume, suppress certain frequencies, and so on. The number of available editing options is more than enough.
 
-Of course, instead of using someone else's samples, you can record your own. It is possible to get a decent result (enough to convey the idea) with minimal effort, such possibility should not be completely discarded. Audacity makes recording process simple enough. For example, one of the sounds for this game is a tea cup hit by a pen, recorded on the internal microphone of my computer.
+Of course, instead of using someone else's samples, you can record your own. Such possibility should not be completely discarded: it is possible to get a decent result (enough to convey the idea) with minimal effort. For example, one of the sounds for this game is a tea cup hit by a pen, recorded on the internal microphone of my computer. Audacity makes the recording process simple enough.
 
 If you are looking for chiptune effects, [bfxr](http://www.bfxr.net/)/[sfxr](http://www.drpetter.se/project_sfxr.html) programs can be helpful (a Lua port of [sfxr exists](https://love2d.org/wiki/sfxr.lua) ).
 
