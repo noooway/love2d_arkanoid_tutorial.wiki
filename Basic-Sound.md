@@ -1,10 +1,7 @@
 In a typical game, there is a music, playing in the background and sound effects, produced on certain events in the game. In this part, I'm going to add some basic sound effects. 
 
-In LÖVE the sounds are stored and played by audio [sources](https://love2d.org/wiki/Source), which are 
-a part of the [`love.audio`](https://love2d.org/wiki/love.audio) module. Each source stores a single sound, which is commonly specified on source creation. When needed, the sound can be played with the [`play`](https://love2d.org/wiki/Source:play) method of the source.
-
-Typically, you use a prerecorded samples. Or synthetise from scratch.
-A couple of cites to look for samples are: OGA[link], Freesound[link]. Another possibility is to look for instrument samples pack, which are often bundled with music-making software (such as LMMS or Hydrogen).
+Sound effects are either synthesized from scratch, or prerecorded samples are used.
+A couple of cites to look for samples are [OpenGameArt](http://opengameart.org/) and [Freesound](https://www.freesound.org/). Another possibility is to look for instrument samples pack, which are often bundled with music-making software (such as [LMMS](https://lmms.io/) or [Hydrogen](http://hydrogen-music.org/hcms/)).
 
 To deal with samples, is Audacity[link] immensively helpful tool. It allows to extract a part of a track, normalize volume, suppress certain frequencies, and so on. Number of available effects is more than enough.
 
@@ -13,6 +10,9 @@ Of course, instead of using someone else's samples, you can record your own. You
 If you are looking for chiptune effects, bfxr[link]/sfxr[link] programs can be helpful.
 
 When dealing with samples, my advice is to keep track of all file renames. They would be necessary to compile proper credits list.
+
+In LÖVE the sounds are stored and played by audio [sources](https://love2d.org/wiki/Source), which are 
+a part of the [`love.audio`](https://love2d.org/wiki/love.audio) module. Each source stores a single sound, which is commonly specified on source creation. When needed, the sound can be played with the [`play`](https://love2d.org/wiki/Source:play) method of the source.
 
 In our game, sound effects are produced only on collisions. I'll desribe only ball collision with brick of simple type. The rest is similar.
 
