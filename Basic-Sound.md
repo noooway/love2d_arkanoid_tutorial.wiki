@@ -1,13 +1,10 @@
-In this part, I'm going to add some basic sound effects. 
+In a typical game, there is a music, playing in the background and sound effects, produced on certain events in the game. In this part, I'm going to add some basic sound effects. 
 
-The sound is managed by the [`love.audio`](https://love2d.org/wiki/love.audio) module. 
-From the coding point of view, it works like this: you create a new audio source with `love.audio.newSource` function. On creation you specify a sound file you want to play. Then you call play method of this source, which starts playing the sound.
+In LÖVE the sounds are stored and played by audio [sources](https://love2d.org/wiki/Source), which are 
+a part of the [`love.audio`](https://love2d.org/wiki/love.audio) module. Each source stores a single sound, which is commonly specified on source creation. When needed, the sound can be played with the [`play`](https://love2d.org/wiki/Source:play) method of the source.
 
-There is a music, playing in the background and sound effects, produced on certain events in the game.
-
-Let's start from the effects. Typically, you use a prerecorded samples. Or synthetise from scratch.
-
-A couple of cites to look for samples are: OGA[link], Freesound[link]. Another possibility is to look for instrument samples pack, which are often boundled with music-making software (such as LMMS or Hydrogen).
+Typically, you use a prerecorded samples. Or synthetise from scratch.
+A couple of cites to look for samples are: OGA[link], Freesound[link]. Another possibility is to look for instrument samples pack, which are often bundled with music-making software (such as LMMS or Hydrogen).
 
 To deal with samples, is Audacity[link] immensively helpful tool. It allows to extract a part of a track, normalize volume, suppress certain frequencies, and so on. Number of available effects is more than enough.
 
