@@ -119,7 +119,7 @@ end
 ```
 The changes in the `draw` method are similar to the Ball. 
 
-Due to the change in sizes of the bricks, it is necessary to change map dimension to 8x11. 
+Due to the change in sizes of the bricks, it is necessary to change map dimension to 8x11,
 and make some adjustments in the bricks placement in BricksContainer:
 
 ```lua
@@ -141,7 +141,7 @@ to get a better representation of the final version of the game screen:
 ```lua
 local defaultThickness = 34
 local top_wall_thickness = 26
-local right_border_x_pos = 576
+local right_border_x_pos = 576   --(*1)
 
 function WallsContainer:new( o )
    .....
