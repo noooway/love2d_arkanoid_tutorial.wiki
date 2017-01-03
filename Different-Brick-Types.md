@@ -1,14 +1,18 @@
-So far all of our bricks react on ball collision similarly - they disappear on the first hit. 
-We want to add bricks that can take several hits. 
-Fot this we obviously need to change our collision system. 
-The idea is simle: we know the type of each brick, and we need to check it in collision. 
-Currently we encode each brick by twodigit number. 
-We can continue to work with that. 
-However, it helps code readability to define human readable types. 
-It is possible to create a table, that maps a correspondence between twodigit types and human readable types. 
-However I'll use a simpler approach and just define several methods that determine brick properties based on it's type. 
-I'll use a type composed of brick color and brick density. 
+So far all of the bricks react on the ball collision similarly - they disappear on the first hit. 
+In this part I'm going to add bricks, that can take several hits. 
 
+To implement different reactions, it is necessary to change the response on collision with the ball.
+The idea is simple: we know the type of each brick, and we need to check it in collision.
+That is, most of the changes will concern the `Brick:react_on_ball_collision` function.
+
+Currently, the brick type is encoded by a two-digit number.
+We can continue to work with that, however, it helps code readability to define human readable types. 
+It is possible to create a table, that maps a correspondence between two-digit types and human readable types. 
+Instead, I'll use a simpler approach and just define several methods that determine brick properties based on it's type number. 
+
+<insert fig.>
+
+I'll use a type composed of brick color and brick density. 
 Colors are red, orange, yellow, green, blue and purple. 
 In the first row bricks are 'simple'.
 In the second 'armored' 
