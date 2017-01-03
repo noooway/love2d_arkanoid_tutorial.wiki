@@ -130,5 +130,5 @@ function BricksContainer:check_if_no_more_bricks()
    self.no_more_bricks = empty_row
 end
 ```
-(\*1): If there are no more bricks in the row, the row is empty.
+(\*1): If there are no more bricks in the row, the row is empty.   
 (\*2): If there are bricks, but their type is 'heavyarmored', we ignore them.      
