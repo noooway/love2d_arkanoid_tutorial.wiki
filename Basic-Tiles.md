@@ -73,7 +73,7 @@ function Ball:new()
    .....
 end
 ```
-The ball radius should be changed in accordance with the width of the tile: `o.radius = o.radius or 9`.
+The ball radius should be changed in accordance with the width of the tile: `o.radius = o.radius or ball_tile_width / 2`.
 
 Finally, it is necessary to change the `draw` method to display quad instead of the circle. 
 ```lua
