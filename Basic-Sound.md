@@ -1,13 +1,15 @@
 In a typical game, there is a music, playing in the background and sound effects, produced on certain events in the game. In this part, I'm going to add some basic sound effects. 
 
 Sound effects are either synthesized from scratch, or prerecorded samples are used.
+
+
 A couple of cites to look for samples are [OpenGameArt](http://opengameart.org/) and [Freesound](https://www.freesound.org/). Another possibility is to look for instrument samples pack, which are often bundled with music-making software (such as [LMMS](https://lmms.io/) or [Hydrogen](http://hydrogen-music.org/hcms/)).
 
-To deal with samples, is Audacity[link] immensively helpful tool. It allows to extract a part of a track, normalize volume, suppress certain frequencies, and so on. Number of available effects is more than enough.
+In dealing with samples, [Audacity](http://www.audacityteam.org/) is immensely helpful tool. It allows to extract a part of the track, normalize volume, suppress certain frequencies, and so on. The number of available editing options is more than enough.
 
-Of course, instead of using someone else's samples, you can record your own. You can get a decent result (enought to convey your idea) with minimal effort, so do not completely discard such possibility. Audacity makes recording simple enough. For example, one of the sounds for this game is a tea cup hit by a pen, recordered on internal microphone of my computer.
+Of course, instead of using someone else's samples, you can record your own. It is possible to get a decent result (enough to convey the idea) with minimal effort, such possibility should not be completely discarded. Audacity makes recording process simple enough. For example, one of the sounds for this game is a tea cup hit by a pen, recorded on the internal microphone of my computer.
 
-If you are looking for chiptune effects, bfxr[link]/sfxr[link] programs can be helpful.
+If you are looking for chiptune effects, [bfxr](http://www.bfxr.net/)/[sfxr](http://www.drpetter.se/project_sfxr.html) programs can be helpful (a Lua port of [sfxr exists](https://love2d.org/wiki/sfxr.lua) ).
 
 When dealing with samples, my advice is to keep track of all file renames. They would be necessary to compile proper credits list.
 
