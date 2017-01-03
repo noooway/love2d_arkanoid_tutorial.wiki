@@ -10,10 +10,12 @@ We can continue to work with that, however, it helps code readability to define 
 It is possible to create a table, that maps two-digit types to human readable. 
 Instead, I'll use a simpler approach and just define several methods that determine brick properties based on it's type number. 
 
-<insert fig.>
+<p align="center">
+<img src="https://github.com/noooway/love2d_arkanoid_tutorial/blob/master/12_DifferentBrickTypes/img/800x600/bricks.png" width="300"/>
+</p>
 
-Brick colors are red, orange, yellow, green, blue and purple.
-In the first row bricks are 'simple', in the second -- 'armored', third -- 'scrathed', fourth -- 'cracked'.
+Brick colors are blue, green, orange, orange, purple, red and yellow.
+In the first row bricks are 'simple', in the second -- 'armored', third -- 'scratched', fourth -- 'cracked'.
 Fifth row is 'heavyarmored'.
 
 Appropriate methods are the following: 
@@ -71,29 +73,24 @@ function Brick:react_on_ball_collision( another_shape, separating_vector )
 end
 ```
 
-Now we need a series of funcyions that are going to change types of the brick. 
-Armored-to-scratched, 
-Scratched-to-cracked. 
-We can make them simply by adding 10 to the brick type. 
-
-After brick type is changed we also have to redefine it's quad. 
-This is done by calling bricktype-to-quad function. 
+If the brick should be destroyed, it is enough to simply raise the `to_destroy` flag. 
+To change brick type, it is convenient to have a special functions: `armored_to_scratched` and `scratched_to_cracked`. We can implement them simply by adding 10 to the brick type. 
+After brick type is changed we also have to redefine it's quad; this is done by calling the 
+`bricktype_to_quad` method.
 
 ```lua
-function Brick:armored_to_scrathed()
+function Brick:armored_to_scratched()
    self.bricktype = self.bricktype + 10
    self.quad = self:bricktype_to_quad()
 end
 
-function Brick:scrathed_to_cracked()
+function Brick:scratched_to_cracked()
    self.bricktype = self.bricktype + 10
    self.quad = self:bricktype_to_quad()
 end
 ```
 
-
-Finally, our collision resolution code looks like this: 
-
+With these functions, the collision resolution code looks like this: 
 ```lua
 function Brick:react_on_ball_collision(	another_shape, separating_vector )
    local big_enough_overlap = 0.5
@@ -104,8 +101,8 @@ function Brick:react_on_ball_collision(	another_shape, separating_vector )
 		self.to_destroy = true
 	 elseif self:is_armored() then
 		self:armored_to_scratched()
-	 elseif self:is_scrathed() then
-		self:scrathed_to_cracked()
+	 elseif self:is_scratched() then
+		self:scratched_to_cracked()
 	 elseif self:is_cracked() then
 		self.to_destroy = true
 	 elseif self:is_heavyarmored() then
@@ -114,9 +111,7 @@ function Brick:react_on_ball_collision(	another_shape, separating_vector )
 end
 ```
 
-
 Don't forget to remove heavyarmored bricks from check to next level switch. 
-
 ```lua
 function BricksContainer:check_if_no_more_bricks()
    local empty_row = true
