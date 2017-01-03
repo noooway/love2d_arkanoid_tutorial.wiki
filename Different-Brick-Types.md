@@ -111,22 +111,24 @@ function Brick:react_on_ball_collision(	another_shape, separating_vector )
 end
 ```
 
-Don't forget to remove heavyarmored bricks from check to next level switch. 
+It is also necessary not to forget to remove 'heavyarmored' bricks from check for next level switch:
 ```lua
 function BricksContainer:check_if_no_more_bricks()
    local empty_row = true
    for _, brick_row in pairs( self.bricks ) do
-	  local brick = next( brick_row )
-	  if brick == nil then
-	 empty_row = empty_row and true
-	  else
-	 if brick:is_heavyarmored() then
-		empty_row = empty_row and true
-	 else
-		empty_row = empty_row and false
-	 end
-	  end
+      local __, brick = next( brick_row )
+      if brick == nil then                  --(*1)
+         empty_row = empty_row and true
+      else
+         if brick:is_heavyarmored() then    --(*2)
+            empty_row = empty_row and true
+         else
+            empty_row = empty_row and false 
+         end
+      end
    end
    self.no_more_bricks = empty_row
 end
 ```
+(\*1): If there are no more bricks in the row, the row is empty.
+(\*2): If there are bricks, but their type is 'heavyarmored', we ignore them.      
