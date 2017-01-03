@@ -18,7 +18,7 @@ Brick colors are blue, green, orange, orange, purple, red and yellow.
 In the first row bricks are 'simple', in the second -- 'armored', third -- 'scratched', fourth -- 'cracked'.
 Fifth row is 'heavyarmored'.
 
-Appropriate methods are the following: 
+The appropriate methods are following: 
 ```lua
 function Brick:is_simple()
    local row = math.floor( self.bricktype / 10 )
