@@ -6,11 +6,8 @@ I don't have any experience with sound synthesis, so the only thing I can recomm
 [sfxr](http://www.drpetter.se/project_sfxr.html)/[bfxr](http://www.bfxr.net/) programs, which are excellent chiptune effects generators (a Lua port of [sfxr exists](https://love2d.org/wiki/sfxr.lua)).
 
 Speaking of sound samples, a couple of cites to look for them are [OpenGameArt](http://opengameart.org/) and [Freesound](https://www.freesound.org/). Another possibility is to look for instrument samples pack, bundled with music-making software (such as [LMMS](https://lmms.io/) or [Hydrogen](http://hydrogen-music.org/hcms/)).
-
 In dealing with samples, [Audacity](http://www.audacityteam.org/) is immensely helpful tool. It allows to extract a part of the track, normalize volume, suppress certain frequencies, and so on. The number of available editing options is more than enough.
-
 Of course, instead of using someone else's samples, you can record your own. Such possibility should not be completely discarded: it is possible to get a decent result (enough to convey the idea) with minimal effort. For example, one of the sounds for this game is a tea cup hit by a pen, recorded on the internal microphone of my computer. Audacity makes the recording process simple enough.
-
 When dealing with samples, my advice to keep track of all file renames.
 They would be necessary to compile the proper credits list.
 
