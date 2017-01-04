@@ -17,6 +17,8 @@ and gamestate libraries.
 **Chapter 3** -- which is currently in a draft stage -- proceeds to add details 
 to achieve a full-featured game. I'm deliberately going to try to make 
 articles in this chapter short, only sketching a general idea of what is going on.
+*Currently, the code for this chapter is working, but requires an update to be in sync
+with recent changes in chapter 2*.
 
 I realize that the length of the tutorial - almost 30 parts -
 is probably a bit too much. On the other hand,
