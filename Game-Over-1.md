@@ -33,7 +33,7 @@ function game:draw()
 end
 
 function draw_lives()
-   love.graphics.print( "Lives: " .. lives, 400, 400)
+   love.graphics.print( "Lives: " .. lives, 680, 500)
 end
 ```
 
@@ -53,7 +53,7 @@ end
 function Ball:check_escape_from_screen()
    local x, y = self.position:unpack()
    local ball_top = y - self.radius
-   if ball_top > love.window.getHeight() then
+   if ball_top > love.graphics.getHeight() then
       self.to_destroy = true
    end
 end
