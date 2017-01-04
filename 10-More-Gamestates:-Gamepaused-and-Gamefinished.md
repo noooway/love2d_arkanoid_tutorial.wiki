@@ -90,8 +90,8 @@ Apart from that, the `gamepaused` module is similar to the `menu`.
 ```lua
 .....
 
-function gamepaused:enter( previous_state, ... )  --(*1)
-   game_objects = ...  
+function gamepaused:enter( previous_state, ... )  
+   game_objects = ...                            --(*1)
 end
 
 function gamepaused:update( dt ) --(*2)
@@ -135,7 +135,10 @@ end
 
 return gamepaused
 ```
-(\*1) The received game objects are stored in the `game_objects` table.  
+(\*1) The received game objects are stored in the `game_objects` table.
+In Lua, `...` is called a vararg expression. In the argument list of a function,
+it indicates, that the function accepts arbitrary number of arguments. In the body of 
+the function, `...` act like a multivalued function, returning all the collected arguments.  
 (\*2) We do not need to update those objects.  
 (\*3) However, we need to draw them. We draw each object, that is of a table type and has a `draw` method.  
 (\*4) There is also some darkening effect.  
@@ -228,7 +231,7 @@ end
 
 This is the reason for `local gamepaused = gamepaused or require "gamepaused"` line in the `game.lua`.
 We either use preloaded 'gamepaused' module or if it has not been loaded for some reason we load it manually.
-```
+```lua
 local Gamestate = require "gamestate"
 local gamepaused = gamepaused or require "gamepaused"
 local gamefinished = gamefinished or require "gamefinished"
