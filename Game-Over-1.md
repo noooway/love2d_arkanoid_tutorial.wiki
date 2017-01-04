@@ -5,23 +5,44 @@ We need to remove one life if all the ball escape through the bottom part of the
 Then we need to make changes in our life-keeping variable. 
 If the amount of lives becomes less than zero, we show the game over screen.
 
-The first thing is variable to store lives.
-Normally, I would define a separate class for such purpose.
-This will be done later, and for now I don't want to bother with it.
-Simple variable in the `game` gamestate is suffice.
+The first thing is a place to store lives.
+I define a separate class for such purpose.
+The remaining lives are stored in the `lives` field, on start there are 5 lives.
+`update` callback is empty.
+The `draw` method displays remaining lives in the bottom-right corner of the screen.
+```lua
+function LivesDisplay:new( o )
+   .....
+   o.name = o.name or "lives_display"
+   o.position = o.position or vector( 680, 500 )
+   o.lives = o.lives or 5
+   return o
+end
 
-It is defined in the `game:enter`.
+function LivesDisplay:update( dt )
+end
+
+function LivesDisplay:draw()
+   love.graphics.print( "Lives: " .. tostring( self.lives ),
+                        self.position.x,
+                        self.position.y )
+end
+```
+
+The new LiveDisplay instance is created in the `game:enter`.
+Don't forget to require the new class. 
 ```lua
 function game:enter( previous_state, ... )
    args = ...
    .....
    level_filename = "levels/" .. level_sequence.sequence[ level_counter ]
    level = args.level or require( level_filename )
-   lives = args.lives or 5
+   lives_display = args.lives_display or LivesDisplay:new()
    collider = args.collider or HC.new()
    .....
 end
 ```
+
 We also need to display the lives counter:
 ```lua
 function game:draw()
@@ -29,11 +50,7 @@ function game:draw()
    platform:draw()
    bricks_container:draw()
    walls_container:draw()
-   draw_lives()
-end
-
-function draw_lives()
-   love.graphics.print( "Lives: " .. lives, 680, 500)
+   lives_display:draw()
 end
 ```
 
@@ -87,20 +104,29 @@ end
 function check_no_more_balls()
    if ball.to_destroy then
       ball:destroy()
-      lose_life()
+      lives_display:lose_life()
       if lives < 0 then
          platform:destroy()
          bricks_container:destroy()
          walls_container:destroy()
-         Gamestate.switch( gamefinished )
+         Gamestate.switch( gameover,
+                           { level_sequence = level_sequence,
+                             level_counter = level_counter,
+                             level = level,
+                             collider = collider,
+                             lives_display = lives_display,
+                             ball = ball,
+                             platform = platform,
+                             walls_container = walls_container,
+                             bricks_container = bricks_container } )
       else
          ball = Ball:new( { collider = collider } )      
       end
    end
 end
 
-function lose_life()
-   lives = lives - 1
+function LivesDisplay:lose_life()
+   self.lives = self.lives - 1
 end
 ```
 
