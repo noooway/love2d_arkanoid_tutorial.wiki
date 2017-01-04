@@ -1,5 +1,9 @@
 So far, one important part has been missing - the game over condition.
 
+<p align="center">
+<img src="https://github.com/noooway/love2d_arkanoid_tutorial/blob/master/doc/img/2-14.png" width="500"/>
+</p>
+
 The mechanics is simple.
 We need to remove one life if all the ball escape through the bottom part of the screen. 
 Then we need to make changes in our life-keeping variable. 
