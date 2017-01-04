@@ -104,7 +104,9 @@ function lose_life()
 end
 ```
 
-The draw method of GameOver gamestate just prints 'Game Over!' message.
+The GameOver gamestate is similar to the "Game Paused" state, except the 'Game Over!' message
+and reaction on 'Enter' key: the game is restarted from the first level and there is no need 
+to pass back the `game_objects` table.
 
 ```lua
 function gameover:enter( previous_state, ... )
@@ -116,37 +118,21 @@ end
 
 function gameover:draw()
    for _,obj in pairs( game_objects ) do
-	  if type(obj) == "table" and obj.draw then
-	 obj:draw()
-	  end
+      if type(obj) == "table" and obj.draw then
+         obj:draw()
+      end
    end
    self:cast_shadow()
-   
-   love.graphics.printf( "Game Over!",
-			 158, 110, 300, "center" )
+   love.graphics.print(
+      "Game over. Press Enter to continue or Esc to quit",
+      50, 50)
 end
-```
 
-On left mouse button press or enter, game restarts from level 1. 
-On RMB or Esc - quits. 
-
-```lua
 function gameover:keyreleased( key, code )
-   if key == 'return' then
-	  Gamestate.switch( game, { level_counter = 1 } )
+   if key == 'return' then      
+      Gamestate.switch( game, { level_counter = 1 } )
    elseif  key == 'escape' then
-	  love.event.quit()
+      love.event.quit()
    end    
 end
-
-function gameover:mousereleased( x, y, button )
-   if button == 'l' then
-	  Gamestate.switch( game, { level_counter = 1 } )
-   elseif button == 'r' then
-	  love.event.quit()
-   end   
-end
 ```
-
-There are no buttons in this gamestate. 
-And I have also removed buttons from the Gamepaused gamestate to match the style. 
