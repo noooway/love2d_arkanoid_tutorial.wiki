@@ -1,5 +1,9 @@
 In a typical game, there is a music, playing in the background and sound effects, produced on certain events in the game. In this part, I'm going to add some basic sound effects. 
 
+<p align="center">
+<img src="https://github.com/noooway/love2d_arkanoid_tutorial/blob/master/doc/img/2-13.png" width="500"/>
+</p>
+
 Sound effects are either synthesized from scratch, or some prerecorded samples are used.
 
 I don't have any experience with sound synthesis, so the only thing I can recommend are
