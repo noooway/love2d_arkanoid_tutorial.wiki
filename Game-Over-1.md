@@ -57,6 +57,20 @@ function Ball:check_escape_from_screen()
       self.to_destroy = true
    end
 end
+
+function WallsContainer:new( o )
+   .....
+   local top_wall = Wall:new{
+      position = vector( 0, 0 ),
+      width = right_border_x_pos,
+      height = top_wall_thickness,
+      collider = o.collider
+   }
+   o.walls.left = left_wall
+   o.walls.right = right_wall
+   o.walls.top = top_wall
+   return o
+end
 ```
 
 If the ball left the screen, we decrease the lives counter.
@@ -70,47 +84,23 @@ function game:update( dt )
    .....
 end
 
-function check_no_more_balls( platform )
-   if balls_container then
-	  if #balls_container.balls == 0 then
-	 side_panel:lose_life()
-	 if side_panel.life_display.life < 0 then
-		Gamestate.switch( gameover,
-				  { level_sequence = level_sequence,
-				level_counter = level_counter,
-				level = level,
-				collider = collider,
-				balls_container = balls_container,
-				platform = platform,
-				walls_container = walls_container,
-				bricks_container = bricks_container,
-				bonuses_container = bonuses_container,
-				side_panel = side_panel } )
-	 else	 
-		reposition_the_ball( platform )
-	 end
-	  end
-   end
-end
-
 function check_no_more_balls()
-   if #balls_container.balls == 0 then
-	  side_panel:lose_life()
-	  if side_panel.life_display.life < 0 then
-	 Gamestate.switch( game, { level_counter = 1 } )
-	  else	 
-	 reposition_the_ball()
-	  end
+   if ball.to_destroy then
+      ball:destroy()
+      lose_life()
+      if lives < 0 then
+         platform:destroy()
+         bricks_container:destroy()
+         walls_container:destroy()
+         Gamestate.switch( gamefinished )
+      else
+         ball = Ball:new( { collider = collider } )      
+      end
    end
 end
 
-function reposition_the_ball( platform )
-   balls_container = BallsContainer:new( { collider = collider } )
-   balls_container:balls_follow_platform( platform )
-end
-
-function SidePanel:lose_life()
-   self.life_display:lose_life()
+function lose_life()
+   lives = lives - 1
 end
 ```
 
