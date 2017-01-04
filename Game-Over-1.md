@@ -77,12 +77,6 @@ end
 
 function WallsContainer:new( o )
    .....
-   local top_wall = Wall:new{
-      position = vector( 0, 0 ),
-      width = right_border_x_pos,
-      height = top_wall_thickness,
-      collider = o.collider
-   }
    o.walls.left = left_wall
    o.walls.right = right_wall
    o.walls.top = top_wall
