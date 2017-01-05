@@ -28,8 +28,8 @@ local Brick = {}
 .....
 simple_break_sound = love.audio.newSource(
    "sounds/recordered_glass_norm.ogg",
-   "static")   
-armored_hit_sound = love.audlocal Brick = {}io.newSource(
+   "static")                                   --(*1)
+armored_hit_sound = love.audio.newSource(
    "sounds/qubodupImpactMetal_short_norm.ogg",
    "static")
 armored_break_sound = love.audio.newSource(
@@ -39,6 +39,8 @@ ball_heavyarmored_sound = love.audio.newSource(
    "sounds/cast_iron_clangs_11_short_norm.ogg",
    "static")
 ```
+(\*1): "static" means that the sound is decompressed and stored in the memory, instead of being streamed
+from the file. This is the preferred method for the small sounds, that are played frequently. 
 
 A good place to play the sound is `react_on_ball_collision` method. 
 The sound is chosen according to the brick type.
