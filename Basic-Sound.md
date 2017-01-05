@@ -1,4 +1,4 @@
-In a typical game, there is a music, playing in the background and sound effects, produced on certain events in the game. In this part, I'm going to add some basic sound effects. 
+In this part, I'm going to add some basic sound effects to the game.
 
 <p align="center">
 <img src="https://github.com/noooway/love2d_arkanoid_tutorial/blob/master/doc/img/2-13.png" width="500"/>
@@ -6,24 +6,23 @@ In a typical game, there is a music, playing in the background and sound effects
 
 Sound effects are either synthesized from scratch, or some prerecorded samples are used.
 
-I don't have any experience with sound synthesis, so the only thing I can recommend are
-[sfxr](http://www.drpetter.se/project_sfxr.html)/[bfxr](http://www.bfxr.net/) programs, which are excellent chiptune effects generators (a Lua port of [sfxr exists](https://love2d.org/wiki/sfxr.lua)).
+I don't have any experience with sound synthesis, and the only thing I can recommend in this aspect is
+[sfxr](http://www.drpetter.se/project_sfxr.html)/[bfxr](http://www.bfxr.net/) programs, which are excellent chiptune effects generators (a Lua port of sfxr [exists](https://love2d.org/wiki/sfxr.lua)).
 
 Speaking of sound samples, a couple of cites to look for them are [OpenGameArt](http://opengameart.org/) and [Freesound](https://www.freesound.org/). Another possibility is to look for instrument samples pack, bundled with music-making software (such as [LMMS](https://lmms.io/) or [Hydrogen](http://hydrogen-music.org/hcms/)).
 In dealing with samples, [Audacity](http://www.audacityteam.org/) is immensely helpful tool. It allows to extract a part of the track, normalize volume, suppress certain frequencies, and so on. The number of available editing options is more than enough.
 Of course, instead of using someone else's samples, you can record your own. Such possibility should not be completely discarded: it is possible to get a decent result (enough to convey the idea) with minimal effort. For example, one of the sounds for this game is a tea cup hit by a pen, recorded on the internal microphone of my computer. Audacity makes the recording process simple enough.
 When dealing with samples, my advice to keep track of all file renames.
-They would be necessary to compile the proper credits list.
+They will be necessary to compile a proper credits list.
 
 In LÖVE the sounds are stored and played by audio [sources](https://love2d.org/wiki/Source), which are 
-a part of the [`love.audio`](https://love2d.org/wiki/love.audio) module. Each source stores a single sound, which is commonly specified on source creation. When needed, the sound can be played with the [`play`](https://love2d.org/wiki/Source:play) method of the source.
+a part of the [`love.audio`](https://love2d.org/wiki/love.audio) module. Each source stores a single sound, which is usually specified on source creation. When needed, the sound can be played with the [`play`](https://love2d.org/wiki/Source:play) method of the source.
 
-*In our game, sound effects are produced only on collisions. I'll describe only ball collision with brick of simple type. The rest is similar.
-Typically first you load sound. This is a class variable. ( code )
-Then in collision response you play 
+For now, I'm going to add sound effects only on ball-bricks collisions and I'll use 
+different sounds for collisions with different brick types.
 
-First, we need to load the sounds from the HDD. It is good to make them class variables, just like tileset image. I have more than one sound for ball-brick collision and I want to randomly play one of them. *
-
+First, we need to load the sounds from a disk and initialize the audio sources.
+It is convenient to make the sources class variables, just like the tileset image.
 ```lua
 local Brick = {}
 .....
@@ -42,7 +41,7 @@ ball_heavyarmored_sound = love.audio.newSource(
 ```
 
 A good place to play the sound is `react_on_ball_collision` method. 
-The sound is chosen according to brick type.
+The sound is chosen according to the brick type.
 ```lua
 function Brick:react_on_ball_collision( another_shape, separating_vector )
    local big_enough_overlap = 0.5
@@ -67,7 +66,5 @@ function Brick:react_on_ball_collision( another_shape, separating_vector )
    end
 end
 ```
- 
-Same for collision of the ball with other brick types and platform-ball, ball-wall, and platform-bonus collisions.
 
-The game is simple, so I've used `love.audio` functions directly instead of any external sound management libraries. But in more complex cases it might be a good idea to use TEsound [link] library, which could simplify sound management.
+Sounds on other collisions: ball-wall, ball-platform and platform-wall -- can be coded in a similar way.
