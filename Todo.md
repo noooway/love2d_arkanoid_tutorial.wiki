@@ -1,8 +1,8 @@
-**Current Goals**
-1. Write the Chapter 1.
-2. Make logical transition from Ch.1 to Ch.2
-3. In Ch.2 change modules to use locals instead of setenv.
-4. In Classes, change class definition template. 
+**Current Goals**  
+1. Write Chapter 1.  
+2. Make logical transition from Ch.1 to Ch.2  
+3. In Ch.2 change modules to use locals instead of setenv.  
+4. In Classes, change class definition template.   
 5. Replace HC with Bump.
 
 **Ideas**
