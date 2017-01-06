@@ -6,7 +6,7 @@
 
 1. The Ball, The Brick, The Platform ([draft](https://github.com/noooway/love2d_arkanoid_tutorial/wiki/1-The-Ball,-The-Brick,-The-Platform))
 2. Bricks and Walls ([draft](https://github.com/noooway/love2d_arkanoid_tutorial/wiki/Bricks-and-Walls))
-3. Detecting Collisions
+3. Detecting Collisions ([draft](https://github.com/noooway/love2d_arkanoid_tutorial/wiki/Collision-Detection))
 4. Resolving Collisions
 5. Levels
 
