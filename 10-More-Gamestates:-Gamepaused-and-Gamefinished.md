@@ -138,11 +138,11 @@ return gamepaused
 (\*1) The received game objects are stored in the `game_objects` table.
 In Lua, `...` is called a vararg expression. In the argument list of a function,
 it indicates, that the function accepts arbitrary number of arguments. In the body of 
-the function, `...` act like a multivalued function, returning all the collected arguments.  
+the function, `...` acts like a multivalued function, returning all the collected arguments.  
 (\*2) We do not need to update those objects.  
-(\*3) However, we need to draw them. We draw each object, that is of a table type and has a `draw` method.  
+(\*3) However, we need to draw them. We draw each object of a table type that has a `draw` method.  
 (\*4) There is also some darkening effect.  
-(\*5) Finally, we need to return received objects back to the 'game'   
+(\*5) Finally, we need to return the received objects back to the 'game' state.   
 
 On leaving the "gamepaused" state and entering the "game" state, it is necessary to restore the game objects. 
 This requires changes in the `game:enter` function:
@@ -171,12 +171,15 @@ end
 Gamestates are convenient for managing level switches. 
 In the `switch_to_next_level` function we need to insert the `Gamestate.switch( game, ..... )` 
 call with the appropriate arguments.
-Destruction of the objects is moved into the `game:leave`.
 
 ```lua
 function switch_to_next_level()
    if bricks_container.no_more_bricks then
       level_counter = level_counter + 1
+      ball:destroy()
+      platform:destroy()
+      bricks_container:destroy()
+      walls_container:destroy()
       if level_counter > #level_sequence.sequence then
          Gamestate.switch( gamefinished )
       else
