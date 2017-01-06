@@ -6,8 +6,8 @@ The idea is simple: we know the type of each brick, and we need to check it in c
 That is, most of the changes will concern the `Brick:react_on_ball_collision` function.
 
 Currently, the brick type is encoded by a two-digit number.
-We can continue to work with that, however, it helps code readability to define human readable types. 
-It is possible to create a table, that maps two-digit types to human readable. 
+We can continue to work with that, however, it helps the code readability to define human readable types. 
+It is possible to create a table, that maps two-digit types to human readable descriptions. 
 Instead, I'll use a simpler approach and just define several methods that determine brick properties based on it's type number. 
 
 <p align="center">
