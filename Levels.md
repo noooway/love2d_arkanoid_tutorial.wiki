@@ -1,0 +1,143 @@
+Next thing is to implement different levels.
+
+I'm going to use a separate table to store levels.
+Each level is a table with rows. 
+```lua
+local levels = {}
+.....
+levels[1] = {
+   { 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 },
+   { 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 },
+   { 1, 0, 1, 0, 1, 1, 1, 0, 1, 0, 1 },
+   { 1, 0, 1, 0, 1, 0, 0, 0, 1, 0, 1 },
+   { 1, 1, 1, 0, 1, 1, 0, 0, 0, 1, 0 },
+   { 1, 0, 1, 0, 1, 0, 0, 0, 0, 1, 0 },
+   { 1, 0, 1, 0, 1, 1, 1, 0, 0, 1, 0 },
+   { 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 },
+}
+levels[2] = {
+   { 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 },
+   { 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 },
+   { 1, 1, 0, 0, 1, 0, 1, 0, 1, 1, 1 },
+   { 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 0 },
+   { 1, 1, 1, 0, 0, 1, 0, 0, 1, 1, 1 },
+   { 1, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0 },
+   { 1, 1, 1, 0, 0, 1, 0, 0, 1, 1, 1 },
+   { 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 },
+}
+```
+
+Since there are several levels, it is necessary to maintain the current level indicator
+```lua
+levels.current_level = 1
+```
+
+Changes are necessary in `bricks.construct_level` function, to make it read the table 
+with blocks arrangement. The brick is created if it's type is nonzero.
+```lua
+function bricks.construct_level( levels )
+   bricks.no_more_bricks = false
+   for row_index, row in pairs( levels[ levels.current_level ] ) do
+      for col_index, bricktype in pairs( row ) do
+	 if bricktype ~= 0 then
+	    local new_brick_position_x = bricks.top_left_position_x +
+	       ( col_index - 1 ) *
+	       ( bricks.brick_width + bricks.horizontal_distance )
+	    local new_brick_position_y = bricks.top_left_position_y +
+	       ( row_index - 1 ) *
+	       ( bricks.brick_height + bricks.vertical_distance )
+	    local new_brick = bricks.new_brick( new_brick_position_x,
+						new_brick_position_y )
+	    table.insert( bricks.current_level_bricks, new_brick )
+	 end
+      end
+   end
+end
+```
+
+The switch to the next level happens when there are no more bricks left.
+The amount of remaining bricks is monitored by `bricks.update` function.
+If there are none, the flag is raised.
+```lua
+function bricks.update( dt )
+   if #bricks.current_level_bricks == 0 then
+      bricks.no_more_bricks = true
+   end
+end
+```
+
+This flag is checked in each update cycle. 
+```lua
+function love.update( dt )
+   .....
+   levels.switch_to_next_level( bricks )
+end
+```
+
+If it is on, then the `current_level` is updated,
+the new set of bricks is constructed and the ball is repositioned.
+```lua
+function levels.switch_to_next_level( bricks )
+   if bricks.no_more_bricks then
+       .....
+	 levels.current_level = levels.current_level + 1
+         ball.reposition()
+	 bricks.construct_level( levels )
+       .....
+      end
+   end
+end
+
+function ball.reposition()
+   ball.position_x = 200
+   ball.position_y = 500   
+end
+```
+
+We also need to make something when there are no more levels, i.e. when the game is finished.
+First, we need the `levels.max_level` counter. 
+```lua
+levels.max_level = 2
+```
+
+I want to display a congratulations message. 
+To signal, that there are no more levels left, `switch_to_next_level` function raises the 
+appropriate flag.
+```lua
+function levels.switch_to_next_level( bricks )
+   if bricks.no_more_bricks then
+      if levels.current_level < levels.max_level then
+	 levels.current_level = levels.current_level + 1
+	 ball.reposition()
+	 bricks.construct_level( levels )	 
+      elseif levels.current_level >= levels.max_level then
+	 levels.gamefinished = true
+      end
+   end
+end
+```
+
+When it is on, the message is displayed
+```lua
+function love.draw()
+   .....
+   walls.draw()
+   if levels.gamefinished then
+      love.graphics.printf( "Congratulations!\n" ..
+			       "You have finished the game!",
+			    300, 250, 200, "center" )
+   end
+end
+```
+
+I also want to stop the ball movement when the game is over.
+This behavior is also controlled by this flag.
+```lua
+function love.update( dt )
+   if not levels.gamefinished then
+      ball.update( dt )
+   end
+   platform.update( dt )
+   .....
+end
+```
