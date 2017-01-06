@@ -5,15 +5,12 @@ So far, one important part has been missing - the game over condition.
 </p>
 
 The mechanics is simple.
-We need to remove one life if all the ball escape through the bottom part of the screen. 
-Then we need to make changes in our life-keeping variable. 
+We need to add a lives counter and remove one life if the ball escapes through the bottom part of the screen. 
 If the amount of lives becomes less than zero, we show the game over screen.
 
-The first thing is a place to store lives.
-I define a separate class for such purpose.
-The remaining lives are stored in the `lives` field, on start there are 5 lives.
-`update` callback is empty.
-The `draw` method displays remaining lives in the bottom-right corner of the screen.
+The first thing is a how to store the lives.
+I define a separate class for this.
+The lives are stored in the `lives` field; on start there are 5 of them.
 ```lua
 function LivesDisplay:new( o )
    .....
@@ -22,7 +19,10 @@ function LivesDisplay:new( o )
    o.lives = o.lives or 5
    return o
 end
-
+```
+The `update` method is empty, the `draw` method displays 
+remaining lives in the bottom-right corner of the screen.
+```lua
 function LivesDisplay:update( dt )
 end
 
@@ -33,8 +33,8 @@ function LivesDisplay:draw()
 end
 ```
 
-The new LiveDisplay instance is created in the `game:enter`.
-Don't forget to require the new class. 
+The new `LivesDisplay` instance is created in the `game:enter`.
+(don't forget to require the new class).
 ```lua
 function game:enter( previous_state, ... )
    args = ...
@@ -47,7 +47,7 @@ function game:enter( previous_state, ... )
 end
 ```
 
-We also need to display the lives counter:
+It is also necessary to make changes in the `game:draw()` callback to display the lives counter:
 ```lua
 function game:draw()
    ball:draw()
@@ -58,10 +58,9 @@ function game:draw()
 end
 ```
 
-Next thing is decreasing lives condition.
-We can implement it using existing setup with bottom wall and monitor ball collision with this wall. 
-Alternatively we can just monitor ball y coordinate. 
-If it becomes greater than screen height, we remove the ball. 
+Now to the lives decreasing.
+It is possible to implement it by monitoring the ball collision with the existing bottom wall. 
+Alternatively we can just monitor ball y-coordinate: if it becomes greater than screen height, we remove the ball. 
 I'll use the second method and remove the bottom wall.
 
 ```lua
@@ -88,15 +87,14 @@ function WallsContainer:new( o )
 end
 ```
 
-If the ball left the screen, we decrease the lives counter.
+If the ball leaves the screen, we decrease the lives counter.
 If the amount of remaining lives drops below zero, we switch to gameover screen.
-
 ```lua
 function game:update( dt )
-   platform:update( dt )
    ball:update( dt )
-   check_no_more_balls()
    .....
+   check_no_more_balls()
+   switch_to_next_level()
 end
 
 function check_no_more_balls()
@@ -131,7 +129,6 @@ end
 The GameOver gamestate is similar to the "Game Paused" state, except the 'Game Over!' message
 and reaction on 'Enter' key: the game is restarted from the first level and there is no need 
 to pass back the `game_objects` table.
-
 ```lua
 function gameover:enter( previous_state, ... )
    game_objects = ...
