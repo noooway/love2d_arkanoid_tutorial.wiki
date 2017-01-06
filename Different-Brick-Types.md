@@ -11,7 +11,7 @@ It is possible to create a table, that maps two-digit types to human readable.
 Instead, I'll use a simpler approach and just define several methods that determine brick properties based on it's type number. 
 
 <p align="center">
-<img src="https://github.com/noooway/love2d_arkanoid_tutorial/blob/master/12_DifferentBrickTypes/img/800x600/bricks.png" width="300"/>
+<img src="https://github.com/noooway/love2d_arkanoid_tutorial/blob/master/2-12_DifferentBrickTypes/img/800x600/bricks.png" width="300"/>
 </p>
 
 Brick colors are blue, green, orange, orange, purple, red and yellow.
