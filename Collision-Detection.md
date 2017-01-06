@@ -88,3 +88,12 @@ function collisions.ball_bricks_collision( ball, bricks )
    end
 end
 ```
+
+I've also added the `love.keyreleased` callback to exit on `Esc` key.
+```lua
+function love.keyreleased( key, code )
+   if  key == 'escape' then
+      love.event.quit()
+   end    
+end
+```
