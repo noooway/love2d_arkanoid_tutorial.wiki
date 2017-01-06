@@ -118,7 +118,7 @@ function Brick:bricktype_to_quad( bricktype )
 end
 ```
 
-We need to call it when constructing bricks: 
+We need to call it when constructing the bricks: 
 ```lua
 function Brick:new( o )
    .....
@@ -128,7 +128,7 @@ function Brick:new( o )
    return o
 end
 ```
-The changes in the `draw` method are similar to the Ball. 
+The changes in the `draw` method are similar to the `Ball`-case. 
 
 Due to the change in sizes of the bricks, it is necessary to change map dimension to 8x11,
 and make some adjustments in the bricks placement in BricksContainer:
