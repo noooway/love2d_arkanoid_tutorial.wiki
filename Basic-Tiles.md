@@ -73,15 +73,21 @@ function Ball:new()
    .....
 end
 ```
+(\*1): The image file is loaded from the hard drive.   
+(\*2): [`love.graphics.newQuad`](https://love2d.org/wiki/love.graphics.newQuad) requires
+several parameters to specify a part of the image to display: the top-left corner of the part,
+it's width and height, and the width and height of the whole image.  
+(\*3): The new quad is created in the constructor.
+
 The ball radius should be changed in accordance with the width of the tile: `o.radius = o.radius or ball_tile_width / 2`.
 
 Finally, it is necessary to change the `draw` method to display quad instead of the circle. 
 ```lua
 function Ball:draw()
    love.graphics.draw( self.image,
-   		       self.quad, 
-   		       self.position.x - self.radius,
-   		       self.position.y - self.radius )
+                       self.quad, 
+                       self.position.x - self.radius,
+                       self.position.y - self.radius )
 end
 ```
 
