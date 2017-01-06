@@ -3,7 +3,13 @@
 &nbsp;&nbsp;&nbsp; [Todo](https://github.com/noooway/love2d_arkanoid_tutorial/wiki/Todo)
 
 **Chapter 1: Building The Prototype**  
-&nbsp;&nbsp;&nbsp; TBA
+
+1. [The Ball, The Brick, The Platform](https://github.com/noooway/love2d_arkanoid_tutorial/wiki/1-The-Ball,-The-Brick,-The-Platform)
+2. Bricks and Walls
+3. Detecting Collisions
+4. Resolving Collisions
+5. Levels
+
 <!-- -->
 
 **Chapter 2: Maintainable Code**
