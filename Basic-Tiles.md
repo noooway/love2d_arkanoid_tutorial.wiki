@@ -99,7 +99,7 @@ From this type we need to determine quad position in the tileset.
 It is reasonable to define a function for such task: it should accept a brick type and return an appropriate quad.
 
 <p align="center">
-<img src="https://github.com/noooway/love2d_arkanoid_tutorial/blob/master/2-11_DifferentBrickTypes/img/800x600/bricks.png" width="300"/>
+<img src="https://github.com/noooway/love2d_arkanoid_tutorial/blob/master/2-11_BasicTiles/img/800x600/bricks.png" width="300"/>
 </p>
 
 We have bricks of different hardness and color, arranged in a table-like structure in our tileset. 
