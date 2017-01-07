@@ -18,7 +18,7 @@ without relying too much on any external libraries or advanced language features
 
 **Chapter 2** shows how to make the code maintainable. 
 It introduces basic classes, collision detection
-and gamestate libraries. 
+and gamestate libraries. Also it adds basic graphics and sound. 
 
 **Chapter 3** proceeds to add details to achieve a full-featured game. 
 I'm deliberately going to try to make 
