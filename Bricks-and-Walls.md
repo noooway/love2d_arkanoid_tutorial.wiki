@@ -1,8 +1,25 @@
-In this part I'm going to ... *several bricks and walls*.
+In this part I'm going to add an array of the bricks and walls on the sides of the screen.
 
 *fig*.
 
-First thing to notice:
+First thing to notice, is that `love.update` and `love.draw` functions from the previous
+part can be split into several functions, corresponding to update and draw of independent 
+game objects:
+```lua
+function love.update( dt )
+   ball.update( dt )
+   platform.update( dt )
+   .....
+end
+ 
+function love.draw()
+   ball.draw()
+   platform.draw()
+   .....
+end
+```
+
+The `ball.update` and `ball.draw` are defined as
 ```lua
 function ball.update( dt )
    ball.position_x = ball.position_x + ball.speed_x * dt
@@ -12,18 +29,18 @@ end
 function ball.draw()
    local segments_in_circle = 16
    love.graphics.circle( 'line',
-			 ball.position_x,
-			 ball.position_y,
-			 ball.radius,
-			 segments_in_circle )   
+                         ball.position_x,
+                         ball.position_y,
+                         ball.radius,
+                         segments_in_circle )   
 end
 ```
-Same with the platform.
+And similarly for the platform.
 
-With bricks situation is more complicated. 
-First of all, there are going to be several of them.
-I remove `brick` table from the previous part and replace it with `bricks`, where I'm going to store all
-the relevant information.
+With bricks the situation is more complicated. 
+First of all, there are going to be several of them, each with it's own characteristics.
+I replace the `brick` table from the previous part with a different one - `bricks`, 
+where I'm going to store all the relevant information.
 ```lua
 local bricks = {}
 .....
@@ -34,33 +51,36 @@ bricks.current_level_bricks = {}
 ```
 
 I'm going to represent each single brick as a table with `position_x`, `position_y`, `width` and `height` fields.
-The constructor for such an object:
+Such an object can be constructed with `bricks.new_brick` function:
 ```lua
 function bricks.new_brick( position_x, position_y, width, height )
    return( { position_x = position_x,
-	     position_y = position_y,
-	     width = width or bricks.brick_width,
-	     height = height or bricks.brick_height } )
+             position_y = position_y,
+             width = width or bricks.brick_width,        --(*1)
+             height = height or bricks.brick_height } )
 end
 ```
+(\*1): if `width` is supplied as an argument to the `bricks.new_brick` call, that value is used; otherwise 
+the default one `bricks.brick_width` is used.
 
 Each single brick can be drawn with the following function:
 ```lua
 function bricks.draw_brick( single_brick )
    love.graphics.rectangle( 'line',
-			    single_brick.position_x,
-			    single_brick.position_y,
-			    single_brick.width,
-			    single_brick.height )   
+                            single_brick.position_x,
+                            single_brick.position_y,
+                            single_brick.width,
+                            single_brick.height )   
 end
 ```
-The `update` is still empty
+
+As before, there is nothing to `update` in brick:
 ```lua
 function bricks.update_brick( single_brick )   
 end
 ```
 
-In ark. bricks are arranged in 2d-pattern.
+In Arkanoid bricks are arranged in 2d-pattern.
 We need rows and columns.
 ```lua
 bricks.rows = 8
@@ -87,15 +107,22 @@ function bricks.construct_level()
 end
 ```
 
-We display each brick by iterating over `.....` and calling the drawing function for each single brick.
-```
+We update and draw each brick by iterating over `bricks.current_level_bricks` and 
+calling the corresponding function for each single brick:
+
+```lua
 function bricks.draw()
    for _, brick in pairs( bricks.current_level_bricks ) do
       bricks.draw_brick( brick )
    end
 end
+
+function bricks.update( dt )
+   for _, brick in pairs( bricks.current_level_bricks ) do
+      bricks.update_brick( brick )
+   end
+end
 ```
-The `update` is empty.
 
 Same with `walls`.
 Except for single-wall-new and walls-constructor:
@@ -141,7 +168,7 @@ function walls.construct_walls()
 end
 ```
 
-We need to place constructors in `love.load`:
+Constructors for the walls and the bricks have to be placed in `love.load`:
 ```lua
 function love.load()
    bricks.construct_level()
