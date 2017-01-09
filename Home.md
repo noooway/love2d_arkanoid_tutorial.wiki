@@ -28,7 +28,7 @@ I realize that the length of the tutorial - almost 30 parts -
 is probably a bit too much. On the other hand,
 the amount of work necessary to write a game is
 commonly underestimated and this tutorial 
-clearly shows what it actually takes to develop a game.
+clearly shows what it actually takes to develop even a simple one.
 
 Lua programming language and [LÖVE](https://love2d.org/) framework are used.
 Basic programming experience is assumed.
