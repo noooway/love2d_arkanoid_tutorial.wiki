@@ -1,5 +1,9 @@
 Next thing is to implement different levels.
 
+<p align="center">
+<img src="https://github.com/noooway/love2d_arkanoid_tutorial/blob/master/doc/img/1-05.png" width="500"/>
+</p>
+
 I'm going to use a separate table to store levels.
 Each level is a table with rows. 
 ```lua
