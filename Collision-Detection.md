@@ -3,6 +3,10 @@ Collision happens when two objects overlap.
 First it necessary to detect an overlap, then to react on it, i.e. to resolve the collision.
 In this part - detection.
 
+<p align="center">
+<img src="https://github.com/noooway/love2d_arkanoid_tutorial/blob/master/doc/img/1-03.png" width="500"/>
+</p>
+
 I'm going to store all collision-related functions in a special table:
 ```lua
 local collisions = {}
