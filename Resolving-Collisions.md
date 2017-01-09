@@ -1,6 +1,8 @@
 In this part collision detections.
 
-*fig*
+<p align="center">
+<img src="https://github.com/noooway/love2d_arkanoid_tutorial/blob/master/doc/img/1-04.png" width="500"/>
+</p>
 
 We detect an overlap and then react somehow.
 It turns out convenient to return not only the fact of overlap but also
