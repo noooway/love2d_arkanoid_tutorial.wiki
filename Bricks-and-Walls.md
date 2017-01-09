@@ -1,6 +1,8 @@
 In this part I'm going to add an array of the bricks and walls on the sides of the screen.
 
-*fig*.
+<p align="center">
+<img src="https://github.com/noooway/love2d_arkanoid_tutorial/blob/master/doc/img/1-02.png" width="500"/>
+</p>
 
 First thing to notice, is that `love.update` and `love.draw` functions from the previous
 part can be split into several functions, corresponding to update and draw of independent 
