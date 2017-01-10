@@ -1,0 +1,86 @@
+While we are splitting the code, let's also move levels into separate files.
+This is not immediately necessary, but will become convenient later, when the amount of levels grow.
+
+The idea is to move each level definition in it's own file.
+They are kept in the `levels` folder. 
+```lua
+return {
+   { 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 },
+   { 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 },
+   { 1, 0, 1, 0, 2, 2, 2, 0, 3, 0, 3 },
+   { 1, 0, 1, 0, 2, 0, 0, 0, 3, 0, 3 },
+   { 1, 1, 1, 0, 2, 2, 0, 0, 0, 3, 0 },
+   { 1, 0, 1, 0, 2, 0, 0, 0, 0, 3, 0 },
+   { 1, 0, 1, 0, 2, 2, 2, 0, 0, 3, 0 },
+   { 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 }
+}
+```
+
+To maintain the order of the levels, the `levels.sequence` also has to be move into separate file:
+```lua
+return {
+   "hey",
+   "bye"
+}
+```
+
+The `levels.sequence` has to be `required` `levels.sequence = require "levels/sequence"`.
+Also the level files:
+```lua
+function levels.require_current_level()
+   local level_filename = "levels/" ..
+      levels.sequence[ levels.current_level ]
+   local level = require( level_filename )
+   return level
+end
+```
+
+Corresponding chages in `love.load` and `levels.switch_to_next_level( bricks, ball )`.
+```lua
+function love.load()
+   level = levels.require_current_level()
+   bricks.construct_level( level )
+   walls.construct_walls()
+end
+```
+
+There are couple of other things I want to introduce in this part.
+To facilitate the process of destroying bricks and moving to next level quickly: 
+```lua
+function love.keyreleased( key, code )
+   if key == 'c' then
+      bricks.clear_current_level_bricks()
+   .....   
+end
+
+function bricks.clear_current_level_bricks()
+   for i in pairs( bricks.current_level_bricks ) do
+      bricks.current_level_bricks[i] = nil
+   end
+end
+```
+
+The second one is brick coloring depending on the brick`s type:
+```lua
+function bricks.draw_brick( single_brick )
+   love.graphics.rectangle( 'line',
+			    single_brick.position.x,
+			    single_brick.position.y,
+			    single_brick.width,
+			    single_brick.height )
+   local r, g, b, a = love.graphics.getColor( )
+   if single_brick.bricktype == 1 then
+      love.graphics.setColor( 255, 0, 0, 100 )
+   elseif single_brick.bricktype == 2 then
+      love.graphics.setColor( 0, 255, 0, 100 )
+   elseif single_brick.bricktype == 3 then
+      love.graphics.setColor( 0, 0, 255, 100 )
+   end
+   love.graphics.rectangle( 'fill',
+			    single_brick.position.x,
+			    single_brick.position.y,
+			    single_brick.width,
+			    single_brick.height )
+   love.graphics.setColor( r, g, b, a )
+end
+```
