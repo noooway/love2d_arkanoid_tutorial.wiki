@@ -46,8 +46,6 @@ where I'm going to store all the relevant information.
 ```lua
 local bricks = {}
 .....
-bricks.brick_width = 50
-bricks.brick_height = 30
 ```
 
 The bricks themselves are going to be stored in the `bricks.current_level_bricks` table, which will be populated on level construction.
