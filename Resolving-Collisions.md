@@ -4,8 +4,7 @@ Ok, we can detect collisions. Now it's time to deal with how our objects react o
 <img src="https://github.com/noooway/love2d_arkanoid_tutorial/blob/master/doc/img/1-04.png" width="500"/>
 </p>
 
-Collision happens when two objects overlap.
-It turns out convenient to return from the `collisions.check_rectangles_overlap` not only the fact of the overlap but also a displacement necessary to resolve the overlap.
+When two objects overlap, it turns out convenient to return from the `collisions.check_rectangles_overlap` not only the fact of the overlap but also a displacement necessary to resolve the overlap.
 I suppose that the shape `b` is the one that has to be displaced, and the `a` should remain 
 in place. If the center of the `b` is to the right from the center of the `a`, the `b` is shifted right to resolve the overlap, in the other case - left ( shift is negative ). Same for y-axis.
 ```lua
