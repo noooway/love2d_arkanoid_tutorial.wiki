@@ -36,7 +36,7 @@ It significantly simplifies collision detection and collision resolution and it 
 It is convenient to have a helper function that detects an overlap of
 two rectangles. Suppose the rectangles - `a` and `b` - represented 
 by tables with the fields `x`,`y`,`width` and `height`. 
-We can detect an overlap with (*add explanation*)
+We can detect an overlap with ([*see the second answer*](http://gamedev.stackexchange.com/questions/586/what-is-the-fastest-way-to-work-out-2d-bounding-box-intersection); *add an explanation here*)
 ```lua
 function collisions.check_rectangles_overlap( a, b )
    local overlap = false
