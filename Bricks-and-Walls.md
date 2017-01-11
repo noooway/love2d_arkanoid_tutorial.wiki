@@ -92,7 +92,7 @@ bricks.columns = 11
 
 Actual bricks construction happens during level creation.
 For each brick we have to provide at least it's top left corner position. 
-To calculate this quantity for each brick, we need to know a number of rows and number of columns, 
+To calculate it, we need to know a number of rows and number of columns, 
 position of the top left corner of the top left brick, width and height of individual bricks, and, finally, horizontal and vertical distances between them. With such information, it is possible to populate 
 `bricks.current_level_bricks`:
 ```lua
