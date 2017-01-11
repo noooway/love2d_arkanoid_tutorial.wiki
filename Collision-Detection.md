@@ -1,19 +1,17 @@
-Next step is to deal with collisions.
-Collision happens when two objects overlap.
-First it necessary to detect an overlap, then to react on it, i.e. to resolve the collision.
-In this part - detection.
+The next step is to deal with collisions. A collision happens when two objects overlap. First we need to detect an overlap, then to react on it (i.e. resolve collision). Collisions are the part of the game, where a good piece of it's logic resigns. In this part I implement basic collision detection. 
 
 <p align="center">
 <img src="https://github.com/noooway/love2d_arkanoid_tutorial/blob/master/doc/img/1-03.png" width="500"/>
 </p>
 
-I'm going to store all collision-related functions in a special table:
+It is convenient to store all collision-related functions in a special table:
 ```lua
 local collisions = {}
 ```
 
-Collision have to be detected each frame.
-In the `update`:
+Collisions have to be detected each update cycle -- 
+`collisions.resolve_collisions` function is added into `love.update` 
+( the function is called `resolve_collisions`, but currently it will be doing only detection ).
 ```lua
 function love.update( dt )
    .....
@@ -21,7 +19,8 @@ function love.update( dt )
 end
 ```
 
-There are 4 types of collisions:
+There are 4 types of collisions: ball-platform, ball-walls, ball-bricks and platform-walls.
+Each of them is checked separately:
 ```lua
 function collisions.resolve_collisions()
    collisions.ball_platform_collision( ball, platform )
@@ -31,16 +30,13 @@ function collisions.resolve_collisions()
 end
 ```
 
-I'm going to describe only ball-platform collision.
-The rest is mostly similar.
 For simplicity, I'm going to approximate the ball by an axis-aligned square.
-This significantly simplifies collision detection and collision resolution. 
-All 4 types of collisions can be treated as collisions of rectangles.
+It significantly simplifies collision detection and collision resolution and it turns out to be sufficient for the current prototype. After that, all 4 types of collisions can be treated as collisions of rectangles.
 
 It is convenient to have a helper function that detects an overlap of
-2 rectangles. Suppose there are two rectangles - `a` and `b` - represented 
-by tables with fields `x`,`y`,`width` and `height`. 
-We can detect an overlap with
+two rectangles. Suppose there are two of them - `a` and `b` - represented 
+by tables with the fields `x`,`y`,`width` and `height`. 
+We can detect an overlap with (*add explanation*)
 ```lua
 function collisions.check_rectangles_overlap( a, b )
    local overlap = false
