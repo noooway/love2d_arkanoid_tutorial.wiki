@@ -85,37 +85,54 @@ function bricks.update_brick( single_brick )
 end
 ```
 
-In Arkanoid bricks are arranged in 2d-pattern.
-To reproduce it, we need rows and columns.
+In Arkanoid the bricks are arranged in a 2d-pattern.
+The simplest way to create such a pattern is to define several rows and columns with bricks. 
 ```lua
 bricks.rows = 8
 bricks.columns = 11
 ```
 
-All the bricks are going to be stored in the `bricks.current_level_bricks` table, which is initially empty.
-
-To construct the level:
+Actual bricks construction happens during level creation.
+For each brick we have to provide at least it's top left corner position. 
+To calculate this quantity for each brick, we need to know a number of rows and number of columns, 
+position of the top left corner of the top left brick, width and height of individual bricks, and, finally, horizontal and vertical distances between them. With such information, it is possible to populate 
+`bricks.current_level_bricks`:
 ```lua
+local bricks = {}
+bricks.rows = 8                    --(*1a)
+bricks.columns = 11
+bricks.top_left_position_x = 70
+bricks.top_left_position_y = 50
+bricks.brick_width = 50
+bricks.brick_height = 30
+bricks.horizontal_distance = 10
+bricks.vertical_distance = 15      --(*1b)
+bricks.current_level_bricks = {}
+.....
 function bricks.construct_level()
    for row = 1, bricks.rows do
       for col = 1, bricks.columns do
-	 local new_brick_position_x = bricks.top_left_position_x +
-	    ( col - 1 ) *
-	    ( bricks.brick_width + bricks.horizontal_distance )
-	 local new_brick_position_y = bricks.top_left_position_y +
-	    ( row - 1 ) *
-	    ( bricks.brick_height + bricks.vertical_distance )
-	 local new_brick = bricks.new_brick( new_brick_position_x,
-					     new_brick_position_y )
-	 table.insert( bricks.current_level_bricks, new_brick )
+         local new_brick_position_x = bricks.top_left_position_x +   --(*2)
+            ( col - 1 ) *
+            ( bricks.brick_width + bricks.horizontal_distance )
+         local new_brick_position_y = bricks.top_left_position_y +   --(*2)
+            ( row - 1 ) *
+            ( bricks.brick_height + bricks.vertical_distance )     
+         local new_brick = bricks.new_brick( new_brick_position_x,   --(*3)
+                                             new_brick_position_y )
+         table.insert( bricks.current_level_bricks, new_brick )      --(*4)
       end      
    end   
 end
 ```
+(*1a)-(*1b): definition of the properties necessary to compute top left corner position for each brick.
+(*2): top left position is computed.
+(*3): a new brick is created.
+(*4): the new brick is inserted into the bricks table
+
 
 We update and draw each brick by iterating over `bricks.current_level_bricks` and 
 calling the corresponding function for each single brick:
-
 ```lua
 function bricks.draw()
    for _, brick in pairs( bricks.current_level_bricks ) do   --(*1)
