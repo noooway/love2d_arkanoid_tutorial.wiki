@@ -4,10 +4,10 @@ Ok, we can detect collisions. Now it's time to deal with how our objects react o
 <img src="https://github.com/noooway/love2d_arkanoid_tutorial/blob/master/doc/img/1-04.png" width="500"/>
 </p>
 
-We detect an overlap and then react somehow.
+Collision happens when two objects overlap.
 It turns out convenient to return from the `collisions.check_rectangles_overlap` not only the fact of the overlap but also a displacement necessary to resolve the overlap.
 I suppose that the shape `b` is the one that has to be displaced, and the `a` should remain 
-in place. If the center of the `a` is to the left from the center of `b`, the `b` is shifted right to resolve the overlap, in the other case - left ( shift is negative ). Same for y-axis.
+in place. If the center of the `b` is to the right from the center of the `a`, the `b` is shifted right to resolve the overlap, in the other case - left ( shift is negative ). Same for y-axis.
 ```lua
 function collisions.check_rectangles_overlap( a, b )
    local overlap = false
@@ -35,20 +35,20 @@ end
 (\*3): shift is returned along with the fact of the overlap  
 
 Now, in collision-resolution functions we need to check for overlap, 
-and if it happes - react on in.
+and if it happens - react on in.
 For platform-ball collision, there is no need to modify the platform,
 but it is necessary to change the ball direction. 
 ```lua
 function collisions.ball_platform_collision( ball, platform )
    local overlap, shift_ball_x, shift_ball_y
    local a = { x = platform.position_x,
-	       y = platform.position_y,
-	       width = platform.width,
-	       height = platform.height }
+               y = platform.position_y,
+               width = platform.width,
+               height = platform.height }
    local b = { x = ball.position_x - ball.radius,
-	       y = ball.position_y - ball.radius,
-	       width = 2 * ball.radius,
-	       height = 2 * ball.radius }
+               y = ball.position_y - ball.radius,
+               width = 2 * ball.radius,
+               height = 2 * ball.radius }
    overlap, shift_ball_x, shift_ball_y =
       collisions.check_rectangles_overlap( a, b )   
    if overlap then
