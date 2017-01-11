@@ -125,13 +125,13 @@ function bricks.construct_level()
    end   
 end
 ```
-(*1a)-(*1b): definition of the properties necessary to compute top left corner position for each brick.
-(*2): top left position is computed.
-(*3): a new brick is created.
-(*4): the new brick is inserted into the bricks table
+(*1a)-(*1b): definition of the properties necessary to compute top left corner position for each brick.   
+(*2): top left position is computed.  
+(*3): a new brick is created.  
+(*4): the new brick is inserted into the bricks table.  
 
 
-We update and draw each brick by iterating over `bricks.current_level_bricks` and 
+It is possible to update and draw each brick by iterating over `bricks.current_level_bricks` and 
 calling the corresponding function for each single brick:
 ```lua
 function bricks.draw()
