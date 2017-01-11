@@ -71,27 +71,32 @@ end
 (\*2): the overlap between `a` and `b` is checked.  
 (\*3): if they overlap, a message to the console is printed.  
 
-The ball-walls and ball-bricks collision are dealt with in a same fashion.
+The ball-bricks, ball-walls, and platform-walls collisions are dealt with in a same fashion.
 The only difference is that it is necessary to iterate over all bricks and all walls.
+For example, for the ball-bricks case:
 ```lua
 function collisions.ball_bricks_collision( ball, bricks )
-   local b = { x = ball.position_x - ball.radius,
+   local b = { x = ball.position_x - ball.radius,           --(*1)
                y = ball.position_y - ball.radius,
                width = 2 * ball.radius,
                height = 2 * ball.radius }
-   for i, brick in pairs( bricks.current_level_bricks ) do   
-      local a = { x = brick.position_x,
+   for i, brick in pairs( bricks.current_level_bricks ) do  --(*2)
+      local a = { x = brick.position_x,                     --(*3)
                   y = brick.position_y,
                   width = brick.width,
                   height = brick.height }
-      if collisions.check_rectangles_overlap( a, b ) then
+      if collisions.check_rectangles_overlap( a, b ) then   --(*4)
          print( "ball-brick collision" )
       end
    end
 end
 ```
+(\*1): rectangle for the ball is constructed.  
+(\*2): iteration over bricks starts.  
+(\*3),(\*4): for each brick, the rectangle is constructed and the overlap with the ball is checked
 
-I've also added the `love.keyreleased` callback to exit on `Esc` key.
+
+The last thing for this part is unrelated to collisions: the `love.keyreleased` callback is added, so the game exits when `Esc` key is pressed (released, actually).
 ```lua
 function love.keyreleased( key, code )
    if  key == 'escape' then
