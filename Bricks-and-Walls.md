@@ -1,4 +1,4 @@
-In this part I'm going to add an array of the bricks and walls on the sides of the screen.
+In this part I'm going to add an array of the bricks and the walls on the sides of the screen.
 
 <p align="center">
 <img src="https://github.com/noooway/love2d_arkanoid_tutorial/blob/master/doc/img/1-02.png" width="500"/>
@@ -37,7 +37,7 @@ function ball.draw()
                          segments_in_circle )   
 end
 ```
-And similarly for the platform.
+The functions for the platform are similar.
 
 With bricks the situation is more complicated. 
 First of all, there are going to be several of them, each with it's own characteristics.
@@ -48,21 +48,24 @@ local bricks = {}
 .....
 bricks.brick_width = 50
 bricks.brick_height = 30
-.....
+```
+
+The bricks themselves are going to be stored in the `bricks.current_level_bricks` table, which will be populated on level construction.
+```lua
 bricks.current_level_bricks = {}
 ```
 
-I'm going to represent each single brick as a table with `position_x`, `position_y`, `width` and `height` fields.
-Such an object can be constructed with `bricks.new_brick` function:
+Each single brick is represented as a table with `position_x`, `position_y`, `width` and `height` fields.
+I define a special function `bricks.new_brick` to construct such objects:
 ```lua
 function bricks.new_brick( position_x, position_y, width, height )
    return( { position_x = position_x,
              position_y = position_y,
-             width = width or bricks.brick_width,        --(*1)
+             width = width or bricks.brick_width,
              height = height or bricks.brick_height } )
 end
 ```
-(\*1): if `width` is supplied as an argument to the `bricks.new_brick` call, that value is used; otherwise 
+(\*1): If `width` is supplied as an argument to the `bricks.new_brick` call, than that value is used; otherwise 
 the default one `bricks.brick_width` is used.
 
 Each single brick can be drawn with the following function:
@@ -83,11 +86,12 @@ end
 ```
 
 In Arkanoid bricks are arranged in 2d-pattern.
-We need rows and columns.
+To reproduce it, we need rows and columns.
 ```lua
 bricks.rows = 8
 bricks.columns = 11
 ```
+
 All the bricks are going to be stored in the `bricks.current_level_bricks` table, which is initially empty.
 
 To construct the level:
@@ -114,7 +118,7 @@ calling the corresponding function for each single brick:
 
 ```lua
 function bricks.draw()
-   for _, brick in pairs( bricks.current_level_bricks ) do
+   for _, brick in pairs( bricks.current_level_bricks ) do   --(*1)
       bricks.draw_brick( brick )
    end
 end
@@ -125,6 +129,8 @@ function bricks.update( dt )
    end
 end
 ```
+(*1): an underscore `_` is a valid Lua name, that is commonly used for dumb variables, 
+that are not necessary in the further code. 
 
 Same with `walls`.
 Except for single-wall-new and walls-constructor:
