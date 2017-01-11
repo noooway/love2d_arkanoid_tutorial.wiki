@@ -54,19 +54,22 @@ To detect an overlap, it is necessary to prepare the `a` and `b` rectangles firs
 After that it is possible to use `collisions.check_rectangles_overlap` and in the case of overlap print a message in the console.
 ```lua
 function collisions.ball_platform_collision( ball, platform )
-   local a = { x = platform.position_x,
+   local a = { x = platform.position_x,                  --(*1)
                y = platform.position_y,
                width = platform.width,
                height = platform.height }
-   local b = { x = ball.position_x - ball.radius,
+   local b = { x = ball.position_x - ball.radius,        --(*1)
                y = ball.position_y - ball.radius,
                width = 2 * ball.radius,
                height = 2 * ball.radius }
-   if collisions.check_rectangles_overlap( a, b ) then
-      print( "ball-platform collision" )
+   if collisions.check_rectangles_overlap( a, b ) then   --(*2)
+      print( "ball-platform collision" )                 --(*3)
    end      
 end
 ```
+(\*1): rectangles `a` and `b` are constructed from the properties of the game objects.  
+(\*2): the overlap between `a` and `b` is checked.  
+(\*3): if they overlap, a message to the console is printed.  
 
 The ball-walls and ball-bricks collision are dealt with in a same fashion.
 The only difference is that it is necessary to iterate over all bricks and all walls.
