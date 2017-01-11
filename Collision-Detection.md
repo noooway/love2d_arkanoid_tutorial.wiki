@@ -96,7 +96,7 @@ end
 (\*3),(\*4): for each brick, the rectangle is constructed and the overlap with the ball is checked
 
 
-The last thing for this part is unrelated to collisions: the `love.keyreleased` callback is added, so the game exits when `Esc` key is pressed (released, actually).
+The last change for this part is unrelated to collisions: the `love.keyreleased` callback is added, so the game exits when `Esc` key is pressed (released, actually).
 ```lua
 function love.keyreleased( key, code )
    if  key == 'escape' then
