@@ -41,7 +41,7 @@ We can detect an overlap with (*add explanation*)
 function collisions.check_rectangles_overlap( a, b )
    local overlap = false
    if not( a.x + a.width < b.x  or b.x + b.width < a.x  or
-	   a.y + a.height < b.y or b.y + b.height < a.y ) then
+           a.y + a.height < b.y or b.y + b.height < a.y ) then
       overlap = true
    end
    return overlap
@@ -54,15 +54,14 @@ To detect an overlap, it is necessary to prepare the `a` and `b` rectangles firs
 After that it is possible to use `collisions.check_rectangles_overlap` and in the case of overlap print a message in the console.
 ```lua
 function collisions.ball_platform_collision( ball, platform )
-   local overlap
    local a = { x = platform.position_x,
-	       y = platform.position_y,
-	       width = platform.width,
-	       height = platform.height }
+               y = platform.position_y,
+               width = platform.width,
+               height = platform.height }
    local b = { x = ball.position_x - ball.radius,
-	       y = ball.position_y - ball.radius,
-	       width = 2 * ball.radius,
-	       height = 2 * ball.radius }
+               y = ball.position_y - ball.radius,
+               width = 2 * ball.radius,
+               height = 2 * ball.radius }
    if collisions.check_rectangles_overlap( a, b ) then
       print( "ball-platform collision" )
    end      
@@ -74,16 +73,16 @@ The only difference is that it is necessary to iterate over all bricks and all w
 ```lua
 function collisions.ball_bricks_collision( ball, bricks )
    local b = { x = ball.position_x - ball.radius,
-	       y = ball.position_y - ball.radius,
-	       width = 2 * ball.radius,
-	       height = 2 * ball.radius }
+               y = ball.position_y - ball.radius,
+               width = 2 * ball.radius,
+               height = 2 * ball.radius }
    for i, brick in pairs( bricks.current_level_bricks ) do   
       local a = { x = brick.position_x,
-		  y = brick.position_y,
-		  width = brick.width,
-		  height = brick.height }
+                  y = brick.position_y,
+                  width = brick.width,
+                  height = brick.height }
       if collisions.check_rectangles_overlap( a, b ) then
-	 print( "ball-brick collision" )
+         print( "ball-brick collision" )
       end
    end
 end
