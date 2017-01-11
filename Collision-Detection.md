@@ -34,7 +34,7 @@ For simplicity, I'm going to approximate the ball by an axis-aligned square.
 It significantly simplifies collision detection and collision resolution and it turns out to be sufficient for the current prototype. After that, all 4 types of collisions can be treated as collisions of rectangles.
 
 It is convenient to have a helper function that detects an overlap of
-two rectangles. Suppose there are two of them - `a` and `b` - represented 
+two rectangles. Suppose the rectangles - `a` and `b` - represented 
 by tables with the fields `x`,`y`,`width` and `height`. 
 We can detect an overlap with (*add explanation*)
 ```lua
@@ -48,10 +48,10 @@ function collisions.check_rectangles_overlap( a, b )
 end
 ```
 
-`collisions.check_rectangles_overlap`  expects two tables with fields .... .
+This function expects two tables with fields `x`,`y`,`width` and `height`.
 However, our game objects have different representation.
-We need to prepare the `a` and `b` rectangles.
-Then we check an overlap and print a message in the console.
+To detect an overlap, it is necessary to prepare the `a` and `b` rectangles first. 
+After that it is possible to use `collisions.check_rectangles_overlap` and in the case of overlap print a message in the console.
 ```lua
 function collisions.ball_platform_collision( ball, platform )
    local overlap
