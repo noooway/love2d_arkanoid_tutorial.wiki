@@ -125,10 +125,10 @@ function bricks.construct_level()
    end   
 end
 ```
-(*1a)-(*1b): definition of the properties necessary to compute top left corner position for each brick.   
-(*2): top left position is computed.  
-(*3): a new brick is created.  
-(*4): the new brick is inserted into the bricks table.  
+(\*1a)-(\*1b): definition of the properties necessary to compute top left corner position for each brick.   
+(\*2): top left position is computed.  
+(\*3): a new brick is created.  
+(\*4): the new brick is inserted into the bricks table.  
 
 
 It is possible to update and draw each brick by iterating over `bricks.current_level_bricks` and 
@@ -146,20 +146,26 @@ function bricks.update( dt )
    end
 end
 ```
-(*1): an underscore `_` is a valid Lua name, that is commonly used for dumb variables, 
+(\*1): an underscore `_` is a valid Lua name, that is commonly used for dumb variables, 
 that are not necessary in the further code. 
 
-Same with `walls`.
-Except for single-wall-new and walls-constructor:
+In this part, I also want to add the walls on the borders of the screen.
+A wall is a rectangle, just as a brick is, so I use a `walls` table which is quite 
+similar to `bricks` in it's structure.  
+
+There is a minor difference in `walls.new_wall` constructor: I do not provide a 
+default width and height for the wall:
 ```lua
 function walls.new_wall( position_x, position_y, width, height )
    return( { position_x = position_x,
-	     position_y = position_y,
-	     width = width,
-	     height = height } )
+             position_y = position_y,
+             width = width,
+             height = height } )
 end
 ```
 
+In `walls.construct_walls` each wall is constructed and than placed into the 
+`walls.current_level_walls` table.
 ```lua
 function walls.construct_walls()
    local left_wall = walls.new_wall(
@@ -193,7 +199,8 @@ function walls.construct_walls()
 end
 ```
 
-Constructors for the walls and the bricks have to be placed in `love.load`:
+Constructors for the walls and the bricks have to be placed in `love.load`, so
+the walls and the bricks are created on the start of the game:
 ```lua
 function love.load()
    bricks.construct_level()
@@ -201,7 +208,7 @@ function love.load()
 end
 ```
 
-`love.update` and `love.draw` functions now look like:
+Finally, the `love.update` and `love.draw` functions now look like:
 ```lua
 function love.update( dt )
    ball.update( dt )
