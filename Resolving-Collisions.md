@@ -82,7 +82,11 @@ end
 Ball-wall collisions are resolved in a similar fashion.
 Platform-wall is the same, but there is no need to change the velocity of the platform.
 
-For the ball-brick collision it is necessary to delete the brick on collision:
+For the ball-brick collision it is necessary to delete the brick on collision.
+Brick reaction on the collision is described by `bricks.brick_hit_by_ball` function.
+For now, the only reaction is to remove the brick from the `bricks.current_level_bricks` table.
+This is done by executing `table.remove`. 
+To implement this, it is necessary to pass the index of the brick into `bricks.current_level_bricks`.
 ```lua
 function collisions.ball_bricks_collision( ball, bricks )
    local overlap, shift_ball_x, shift_ball_y
@@ -93,23 +97,15 @@ function collisions.ball_bricks_collision( ball, bricks )
          collisions.check_rectangles_overlap( a, b )
       if overlap then    
          ball.rebound( shift_ball_x, shift_ball_y )
-         bricks.brick_hit_by_ball( i, brick,
+         bricks.brick_hit_by_ball( i, brick,                     --(*1)
                                    shift_ball_x, shift_ball_y )
       end
    end
 end
-```
 
-The brick is removed on collision.
-This is done by `table.remove` function.
-It is also necessary to pass the index of the brick. 
-```lua
-function bricks.brick_hit_by_ball( i, brick,
-				   shift_ball_x, shift_ball_y )
-   local big_enough_overlap = 0.5
-   if math.abs( shift_ball_x ) > big_enough_overlap or
-      math.abs( shift_ball_y ) > big_enough_overlap then
-	 table.remove( bricks.current_level_bricks, i )
-   end
+function bricks.brick_hit_by_ball( i, brick, shift_ball_x, shift_ball_y )
+   table.remove( bricks.current_level_bricks, i )                --(*2)
 end
 ```
+(\*1): brick reaction on the collision is stored in the `bricks.brick_hit_by_ball` function.  
+(\*2): brick is removed from the `bricks.current_level_bricks`  
