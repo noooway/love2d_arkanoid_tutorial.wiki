@@ -162,7 +162,7 @@ function walls.new_wall( position_x, position_y, width, height )
 end
 ```
 
-In `walls.construct_walls` each wall is constructed and than placed into the 
+In `walls.construct_walls`, the left, right, top and bottom walls are constructed and than placed into the 
 `walls.current_level_walls` table.
 ```lua
 function walls.construct_walls()
