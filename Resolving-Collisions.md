@@ -37,6 +37,7 @@ Now, in collision-resolution functions we need to check for overlap,
 and if it happens - react on in.
 For platform-ball collision, there is no need to modify the platform,
 but it is necessary to change the ball direction. 
+`ball.rebound` is responsible for this.
 ```lua
 function collisions.ball_platform_collision( ball, platform )
    local overlap, shift_ball_x, shift_ball_y
@@ -51,47 +52,49 @@ function collisions.ball_platform_collision( ball, platform )
    overlap, shift_ball_x, shift_ball_y =
       collisions.check_rectangles_overlap( a, b )   
    if overlap then
-      ball.rebound( shift_ball_x, shift_ball_y )
+      ball.rebound( shift_ball_x, shift_ball_y )       --(*1)
    end      
 end
 ```
+(\*1): if there is an overlap between the ball and the platform, make ball rebound.
 
 In `ball.rebound` function the overlap values are passed.
 I determine the minimal one of them, zero the other one and shift the ball by that value.
 Besides, the speed direction along the shift axis is reversed. 
 ```lua
-function ball.rebound( shift_ball_x, shift_ball_y )
-   local big_enough_overlap = 0.5
-   local min_shift = math.min( math.abs( shift_ball_x ), math.abs( shift_ball_y ) )
-   if math.abs( shift_ball_x ) == min_shift then
-      shift_ball_y = 0
+function ball.rebound( shift_ball )
+   local min_shift = math.min( math.abs( shift_ball.x ),
+                               math.abs( shift_ball.y ) )
+   if math.abs( shift_ball.x ) == min_shift then
+      shift_ball.y = 0
    else
-      shift_ball_x = 0
+      shift_ball.x = 0
    end
-   ball.position_x = ball.position_x + shift_ball_x
-   ball.position_y = ball.position_y + shift_ball_y
-   if math.abs( shift_ball_x ) > big_enough_overlap then
-      ball.speed_x  = -ball.speed_x
+   ball.position = ball.position + shift_ball
+   if shift_ball.x ~= 0 then
+      ball.speed.x = -ball.speed.x
    end
-   if math.abs( shift_ball_y ) > big_enough_overlap then
-      ball.speed_y  = -ball.speed_y
+   if shift_ball.y ~= 0 then
+      ball.speed.y = -ball.speed.y
    end
 end
 ```
+Ball-wall collisions are resolved in a similar fashion.
+Platform-wall is the same, but there is no need to change the velocity of the platform.
 
-Other collisions are resolved in a similar fashion.
-I'll mention ball-brick collision.
+For the ball-brick collision it is necessary to delete the brick on collision:
 ```lua
 function collisions.ball_bricks_collision( ball, bricks )
+   local overlap, shift_ball_x, shift_ball_y
    .....
    for i, brick in pairs( bricks.current_level_bricks ) do   
       .....
       overlap, shift_ball_x, shift_ball_y =
-      	 collisions.check_rectangles_overlap( a, b )
-      if overlap then	 
-	 ball.rebound( shift_ball_x, shift_ball_y )
-	 bricks.brick_hit_by_ball( i, brick,
-				   shift_ball_x, shift_ball_y )
+         collisions.check_rectangles_overlap( a, b )
+      if overlap then    
+         ball.rebound( shift_ball_x, shift_ball_y )
+         bricks.brick_hit_by_ball( i, brick,
+                                   shift_ball_x, shift_ball_y )
       end
    end
 end
