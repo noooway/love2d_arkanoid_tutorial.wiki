@@ -60,7 +60,7 @@ end
 
 In `ball.rebound` function the overlap values are passed.
 I determine the minimal one of them, zero the other one and shift the ball by that value.
-Besides, the speed direction along the shift axis is reversed. 
+Besides, the speed direction along the shift axis is reversed (*add a picture to explain*).
 ```lua
 function ball.rebound( shift_ball )
    local min_shift = math.min( math.abs( shift_ball.x ),
