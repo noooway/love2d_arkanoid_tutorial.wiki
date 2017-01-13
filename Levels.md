@@ -14,6 +14,8 @@ levels.sequence = {}
 
 I represent each level as a 2d-table. 
 Inner tables correspond to the rows of the bricks.
+In the future, the numbers will indicate the brick types; 
+currently they only show whether the brick is present on certain position or not. 
 ```lua
 levels.sequence[1] = {
    { 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 },
@@ -38,7 +40,7 @@ levels.sequence[2] = {
 }
 ```
 
-Since there are several levels, it is necessary to maintain the current level number
+Since there are several levels, it is necessary to maintain the current level number:
 ```lua
 levels.current_level = 1
 ```
