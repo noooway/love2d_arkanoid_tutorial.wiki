@@ -73,7 +73,9 @@ over the elements of the `level_bricks_arrangement`.
 
 When there are no more bricks left, switch to the next level happens.
 The number of remaining bricks is monitored by `bricks.update` function.
-If there are none, the `bricks.no_more_bricks` flag is raised.
+If there are none, a function to switch to the next level could be called. 
+However, instead of that, I raise the `bricks.no_more_bricks` flag, which
+is checked each update cycle
 ```lua
 function bricks.update( dt )
    if #bricks.current_level_bricks == 0 then    --(*1)
@@ -84,16 +86,13 @@ function bricks.update( dt )
       end      
    end
 end
-```
-(\*1): The number of remaining bricks is equivalent to the length of the `bricks.current_level_bricks` table. 
 
-This flag is checked in each update cycle: 
-```lua
 function love.update( dt )
    .....
    levels.switch_to_next_level( bricks )
 end
 ```
+(\*1): The number of remaining bricks is equivalent to the length of the `bricks.current_level_bricks` table. 
 
 If it is on, then the `current_level` is updated,
 the new set of bricks is constructed and the ball is repositioned.
@@ -114,9 +113,9 @@ function ball.reposition()
    ball.position_y = 500   
 end
 ```
-At this stage, it is possible to directly call the `levels.switch_to_next_level` 
+It is possible to directly call the `levels.switch_to_next_level` 
 in the `bricks.update` instead of rising the `bricks.no_more_bricks` flag.
-However, the flag will be more convenient later.
+However, the flag will be more convenient later, when gamestates are introduced.
 
 
 It is also necessary to do something special when there are no more levels, i.e. when the game is finished.
