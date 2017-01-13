@@ -58,9 +58,13 @@ end
 ```
 (\*1): if there is an overlap between the ball and the platform, make ball rebound.
 
+<p align="center">
+<img src="https://github.com/noooway/love2d_arkanoid_tutorial/blob/master/doc/img/collision_resolution.png" width="500"/>
+</p>
+
 In `ball.rebound` function the overlap values are passed.
-I determine the minimal one of them, zero the other one and shift the ball by that value.
-Besides, the speed direction along the shift axis is reversed (*add a picture to explain*).
+I determine the minimal one of them, zero the other one and shift the ball by the nonzero value (see the figure; *todo: redraw it*).
+Besides, the speed direction along the shift axis is reversed.
 ```lua
 function ball.rebound( shift_ball )
    local min_shift = math.min( math.abs( shift_ball.x ),
