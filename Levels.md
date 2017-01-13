@@ -114,31 +114,36 @@ function ball.reposition()
    ball.position_y = 500   
 end
 ```
+At this stage, it is possible to directly call the `levels.switch_to_next_level` 
+in the `bricks.update` instead of rising the `bricks.no_more_bricks` flag.
+However, the flag will be more convenient later.
 
-We also need to make something when there are no more levels, i.e. when the game is finished.
-First, we need the `levels.max_level` counter. 
-```lua
-levels.max_level = 2
-```
 
-I want to display a congratulations message. 
-To signal, that there are no more levels left, `switch_to_next_level` function raises the 
-appropriate flag.
+It is also necessary to do something special when there are no more levels, i.e. when the game is finished.
+For now, displaying a simple congratulations message should be sufficient.
+
+The total number of levels equals to the length of the `levels.sequence` array.
+It is possible to check whether the `levels.current_level` is the last one by comparing
+it with the `#levels.sequence`. When there are no more levels left, 
+`switch_to_next_level` function raises the `levels.gamefinished` flag.
 ```lua
 function levels.switch_to_next_level( bricks )
    if bricks.no_more_bricks then
-      if levels.current_level < levels.max_level then
-	 levels.current_level = levels.current_level + 1
-	 ball.reposition()
-	 bricks.construct_level( levels )	 
-      elseif levels.current_level >= levels.max_level then
-	 levels.gamefinished = true
+      if levels.current_level < #levels.sequence then       --(*1)
+         levels.current_level = levels.current_level + 1                  --(*2)
+         bricks.construct_level( levels.sequence[levels.current_level] ) 
+         ball.reposition()                                                
+      else
+         levels.gamefinished = true                                       --(*3)
       end
    end
 end
 ```
+(\*1): checks, whether the `levels.current_level` is the last one.  
+(\*2): if not, update the level counter, construct new level and reposition the ball.  
+(\*3): otherwise signal that the game is finished. 
 
-When it is on, the message is displayed
+When `levels.gamefinished` is on, the message is displayed
 ```lua
 function love.draw()
    .....
