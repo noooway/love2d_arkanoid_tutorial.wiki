@@ -1,7 +1,8 @@
-Initial version of the first two chapters of the tutorial.  
+Initial version of the first two chapters of the tutorial.
+
 Classes are introduced early on, [HardonCollider (HC)](https://github.com/vrld/HC) is used for collision detection
 and [hump.gamestate](https://github.com/vrld/hump) for the gamestates.
-After some discussion I've been convinced that classes should be postponed for later chapters or avoided altogether in such a simple game. Besides, HC is overkill for collision detection.
+After some discussion I've been convinced that classes should be postponed for later chapters or avoided altogether in such a simple game. HC is overkill and should be replaced either with [Bump](https://github.com/kikito/bump.lua) or with manually written collision detection.
 
 **Chpater 1: Maintainable Code**
 
