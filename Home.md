@@ -6,21 +6,25 @@ An Arkanoid, while simple, contains many elements found in more elaborate games.
 My aim is to introduce a typical code structure,
 and to provide a starting point for further modifications.
 
-*The structure of the tutorial is undergoing changes.
-Recently it has been split in 3 chapters.
-Transitions between the chapters are not well thought out.*
+*Warning: the tutorial is work in progress. Some content may change in the future.*
 
 **Chapter 1** describes how to build a prototype for an Arkanoid-type 
 game in the most straightforward way,
 without relying too much on any external libraries or advanced language features. 
 
-**Chapter 2** shows how to make the code maintainable. 
-It introduces basic classes, collision detection
-and gamestate libraries. Also it adds basic graphics and sound. 
+**Chapter 2** expands the prototype, introducing simple gamestates, basic graphics and sound.
+
+**Deprecated Chapter 2** is the initial version of the first two chapters of the tutorial.  
+Classes are introduced early on, [HardonCollider (HC)](https://github.com/vrld/HC) is used for collision detection
+and [hump.gamestate](https://github.com/vrld/hump) for the gamestates.
+After some discussion I've been convinced that classes should be postponed for later chapters or avoided altogether in such a simple game. HC is overkill and should be replaced either with [Bump](https://github.com/kikito/bump.lua) or with a manually written collision detection.  
+After Chapter 2 is ready, this material will be accessible only from the [Archive page](https://github.com/noooway/love2d_arkanoid_tutorial/wiki/Archive).
 
 **Chapter 3** proceeds to add details to achieve a full-featured game. 
 I'm deliberately going to try to make 
 articles in this chapter short, only sketching a general idea of what is going on.
+
+**Appendix** demonstrates how to rewrite the code in the Chapter 2 using classes.
 
 I realize that the length of the tutorial - almost 30 parts -
 is probably a bit too much. On the other hand,
@@ -46,15 +50,30 @@ Contents:
 
 **Chapter 1: Building The Prototype**  
 
-1. The Ball, The Brick, The Platform ([draft](https://github.com/noooway/love2d_arkanoid_tutorial/wiki/1-The-Ball,-The-Brick,-The-Platform))
-2. Bricks and Walls ([draft](https://github.com/noooway/love2d_arkanoid_tutorial/wiki/Bricks-and-Walls))
-3. Detecting Collisions ([draft](https://github.com/noooway/love2d_arkanoid_tutorial/wiki/Collision-Detection))
-4. Resolving Collisions ([draft](https://github.com/noooway/love2d_arkanoid_tutorial/wiki/Resolving-Collisions))
-5. Levels ([draft](https://github.com/noooway/love2d_arkanoid_tutorial/wiki/Levels))
+1. [The Ball, The Brick, The Platform](https://github.com/noooway/love2d_arkanoid_tutorial/wiki/1-The-Ball,-The-Brick,-The-Platform)
+2. [Bricks and Walls](https://github.com/noooway/love2d_arkanoid_tutorial/wiki/Bricks-and-Walls)
+3. [Detecting Collisions](https://github.com/noooway/love2d_arkanoid_tutorial/wiki/Collision-Detection)
+4. [Resolving Collisions](https://github.com/noooway/love2d_arkanoid_tutorial/wiki/Resolving-Collisions)
+5. [Levels](https://github.com/noooway/love2d_arkanoid_tutorial/wiki/Levels)
 
 <!-- -->
 
-**Chapter 2: Maintainable Code**
+**Chapter 2: Common Features**  
+
+1. Splitting Code into Several Files ([draft](https://github.com/noooway/love2d_arkanoid_tutorial/wiki/2-01a:-Splitting-Code-Into-Different-Files))  
+2. Loading Levels from Files ([draft](https://github.com/noooway/love2d_arkanoid_tutorial/wiki/2-02a:-LoadingLevelsFromFiles))
+3. Straightforward Gamestates ([draft](https://github.com/noooway/love2d_arkanoid_tutorial/wiki/2-03a:-Straightforward-Gamestates))  
+4. Basic Tiles([draft](https://github.com/noooway/love2d_arkanoid_tutorial/wiki/Basic-Tiles))
+5. Different Brick Types([draft](https://github.com/noooway/love2d_arkanoid_tutorial/wiki/Different-Brick-Types))  
+6. Basic Sound([draft](https://github.com/noooway/love2d_arkanoid_tutorial/wiki/Basic-Sound))
+7. Game Over([draft](https://github.com/noooway/love2d_arkanoid_tutorial/wiki/Game-Over-1))
+
+<!-- -->
+
+**Deprecated** *Chapter 2: Maintainable Code*  
+Material in this chapter is considered deprecated.
+After the "Chapter 2: Common Features" is finished, it will be removed from the TOC and will be accessible 
+only from the [Archive page](https://github.com/noooway/love2d_arkanoid_tutorial/wiki/Archive).
 
 1. [The Ball, The Brick, The Platform](https://github.com/noooway/love2d_arkanoid_tutorial/wiki/1-The-Ball,-The-Brick,-The-Platform)
 2. [Splitting Code into Several Files](https://github.com/noooway/love2d_arkanoid_tutorial/wiki/2-Modules)
@@ -92,4 +111,10 @@ Contents:
 16. Game Over ([draft](https://github.com/noooway/love2d_arkanoid_tutorial/wiki/Game-Over))
 17. Packaging and Distribution ([draft](https://github.com/noooway/love2d_arkanoid_tutorial/wiki/Packaging-and-Distribution))
 
+<!-- -->
+ **Appendix: Classes**  
+TBA
+
+
 [Acknowledgements](https://github.com/noooway/love2d_arkanoid_tutorial/wiki/Acknowledgements)  
+[Archive](https://github.com/noooway/love2d_arkanoid_tutorial/wiki/Archive)  
