@@ -71,12 +71,12 @@ end
 over the elements of the `level_bricks_arrangement`.  
 (\*2): The brick is created if it's type is nonzero.  
 
-The switch to the next level happens when there are no more bricks left.
-The amount of remaining bricks is monitored by `bricks.update` function.
-If there are none, the flag is raised.
+When there are no more bricks left, switch to the next level happens.
+The number of remaining bricks is monitored by `bricks.update` function.
+If there are none, the `bricks.no_more_bricks` flag is raised.
 ```lua
 function bricks.update( dt )
-   if #bricks.current_level_bricks == 0 then
+   if #bricks.current_level_bricks == 0 then    --(*1)
       bricks.no_more_bricks = true
    else
       for _, brick in pairs( bricks.current_level_bricks ) do
@@ -85,8 +85,9 @@ function bricks.update( dt )
    end
 end
 ```
+(\*1): The number of remaining bricks is equivalent to the length of the `bricks.current_level_bricks` table. 
 
-This flag is checked in each update cycle. 
+This flag is checked in each update cycle: 
 ```lua
 function love.update( dt )
    .....
