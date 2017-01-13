@@ -8,9 +8,7 @@ and to provide a starting point for further modifications.
 
 *The structure of the tutorial is undergoing changes.
 Recently it has been split in 3 chapters.
-Readers are suggested to start from Chapter 2, which starts
-from basic things and proceeds to introduce classes, collision detection
-and gamestate libraries.*
+Transitions between the chapters are not well thought out.*
 
 **Chapter 1** describes how to build a prototype for an Arkanoid-type 
 game in the most straightforward way,
