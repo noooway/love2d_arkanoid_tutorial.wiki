@@ -46,13 +46,13 @@ levels.current_level = 1
 ```
 
 Changes are necessary in `bricks.construct_level` function, to make it read the table 
-with blocks arrangement. The brick is created if it's type is nonzero.
+with blocks arrangement. 
 ```lua
 function bricks.construct_level( level_bricks_arrangement )
    bricks.no_more_bricks = false
    for row_index, row in pairs( level_bricks_arrangement ) do
       for col_index, bricktype in pairs( row ) do
-         if bricktype ~= 0 then
+         if bricktype ~= 0 then                                    --(*1)
             local new_brick_position_x = bricks.top_left_position_x +
                ( col_index - 1 ) *
                ( bricks.brick_width + bricks.horizontal_distance )
@@ -67,6 +67,7 @@ function bricks.construct_level( level_bricks_arrangement )
    end
 end
 ```
+(\*1): The brick is created if it's type is nonzero.
 
 The switch to the next level happens when there are no more bricks left.
 The amount of remaining bricks is monitored by `bricks.update` function.
