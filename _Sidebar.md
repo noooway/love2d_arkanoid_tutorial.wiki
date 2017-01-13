@@ -12,7 +12,23 @@
 
 <!-- -->
 
-**Chapter 2: Maintainable Code**
+**Chapter 2: Common Features**  
+
+1. Splitting Code into Several Files ([draft](https://github.com/noooway/love2d_arkanoid_tutorial/wiki/2-01a:-Splitting-Code-Into-Different-Files))  
+2. Loading Levels from Files ([draft](https://github.com/noooway/love2d_arkanoid_tutorial/wiki/2-02a:-LoadingLevelsFromFiles))
+3. Straightforward Gamestates ([draft](https://github.com/noooway/love2d_arkanoid_tutorial/wiki/2-03a:-Straightforward-Gamestates))  
+4. Basic Tiles([draft](https://github.com/noooway/love2d_arkanoid_tutorial/wiki/Basic-Tiles))
+5. Different Brick Types([draft](https://github.com/noooway/love2d_arkanoid_tutorial/wiki/Different-Brick-Types))  
+6. Basic Sound([draft](https://github.com/noooway/love2d_arkanoid_tutorial/wiki/Basic-Sound))
+7. Game Over([draft](https://github.com/noooway/love2d_arkanoid_tutorial/wiki/Game-Over-1))
+
+
+**Deprecated** ~~Chapter 2: Maintainable Code~~  
+This material is considered deprecated.  
+After the "Chapter 2: Common Features" is finished, it will be removed from the TOC and will be accessible 
+only from the [Archive page](https://github.com/noooway/love2d_arkanoid_tutorial/wiki/Archive).
+
+
 
 1. [The Ball, The Brick, The Platform](https://github.com/noooway/love2d_arkanoid_tutorial/wiki/1-The-Ball,-The-Brick,-The-Platform)
 2. [Splitting Code into Several Files](https://github.com/noooway/love2d_arkanoid_tutorial/wiki/2-Modules)
