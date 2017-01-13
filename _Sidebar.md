@@ -22,12 +22,12 @@
 6. Basic Sound([draft](https://github.com/noooway/love2d_arkanoid_tutorial/wiki/Basic-Sound))
 7. Game Over([draft](https://github.com/noooway/love2d_arkanoid_tutorial/wiki/Game-Over-1))
 
+<!-- -->
 
 **Deprecated** *Chapter 2: Maintainable Code*  
 Material in this chapter is considered deprecated.
 After the "Chapter 2: Common Features" is finished, it will be removed from the TOC and will be accessible 
 only from the [Archive page](https://github.com/noooway/love2d_arkanoid_tutorial/wiki/Archive).
-
 
 
 1. [The Ball, The Brick, The Platform](https://github.com/noooway/love2d_arkanoid_tutorial/wiki/1-The-Ball,-The-Brick,-The-Platform)
