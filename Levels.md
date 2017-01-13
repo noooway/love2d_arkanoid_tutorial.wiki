@@ -12,7 +12,8 @@ local levels = {}
 levels.sequence = {}
 ```
 
-Each level is a 2d-table. Inner tables correspond to rows. 
+I represent each level as a 2d-table. 
+Inner tables correspond to the rows of the bricks.
 ```lua
 levels.sequence[1] = {
    { 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 },
