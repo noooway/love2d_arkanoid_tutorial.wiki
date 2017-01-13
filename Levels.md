@@ -4,12 +4,17 @@ Next thing is to implement different levels.
 <img src="https://github.com/noooway/love2d_arkanoid_tutorial/blob/master/doc/img/1-05.png" width="500"/>
 </p>
 
-I'm going to use a separate table to store levels.
-Each level is a table with rows. 
+All levels-related information will be held at the `levels` table. 
+The actual sequence of levels will be stored in the `levels.sequence` array. 
 ```lua
 local levels = {}
 .....
-levels[1] = {
+levels.sequence = {}
+```
+
+Each level is a 2d-table. Inner tables correspond to rows. 
+```lua
+levels.sequence[1] = {
    { 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 },
    { 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 },
    { 1, 0, 1, 0, 1, 1, 1, 0, 1, 0, 1 },
@@ -19,19 +24,20 @@ levels[1] = {
    { 1, 0, 1, 0, 1, 1, 1, 0, 0, 1, 0 },
    { 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 },
 }
-levels[2] = {
+
+levels.sequence[2] = {
    { 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 },
    { 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 },
    { 1, 1, 0, 0, 1, 0, 1, 0, 1, 1, 1 },
    { 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 0 },
-   { 1, 1, 1, 0, 0, 1, 0, 0, 1, 1, 1 },
+   { 1, 1, 1, 0, 0, 1, 0, 0, 1, 1, 0 },
    { 1, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0 },
    { 1, 1, 1, 0, 0, 1, 0, 0, 1, 1, 1 },
    { 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 },
 }
 ```
 
-Since there are several levels, it is necessary to maintain the current level indicator
+Since there are several levels, it is necessary to maintain the current level number
 ```lua
 levels.current_level = 1
 ```
@@ -39,21 +45,21 @@ levels.current_level = 1
 Changes are necessary in `bricks.construct_level` function, to make it read the table 
 with blocks arrangement. The brick is created if it's type is nonzero.
 ```lua
-function bricks.construct_level( levels )
+function bricks.construct_level( level_bricks_arrangement )
    bricks.no_more_bricks = false
-   for row_index, row in pairs( levels[ levels.current_level ] ) do
+   for row_index, row in pairs( level_bricks_arrangement ) do
       for col_index, bricktype in pairs( row ) do
-	 if bricktype ~= 0 then
-	    local new_brick_position_x = bricks.top_left_position_x +
-	       ( col_index - 1 ) *
-	       ( bricks.brick_width + bricks.horizontal_distance )
-	    local new_brick_position_y = bricks.top_left_position_y +
-	       ( row_index - 1 ) *
-	       ( bricks.brick_height + bricks.vertical_distance )
-	    local new_brick = bricks.new_brick( new_brick_position_x,
-						new_brick_position_y )
-	    table.insert( bricks.current_level_bricks, new_brick )
-	 end
+         if bricktype ~= 0 then
+            local new_brick_position_x = bricks.top_left_position_x +
+               ( col_index - 1 ) *
+               ( bricks.brick_width + bricks.horizontal_distance )
+            local new_brick_position_y = bricks.top_left_position_y +
+               ( row_index - 1 ) *
+               ( bricks.brick_height + bricks.vertical_distance )
+            local new_brick = bricks.new_brick( new_brick_position_x,
+                                                new_brick_position_y )
+            table.insert( bricks.current_level_bricks, new_brick )
+         end
       end
    end
 end
@@ -66,6 +72,10 @@ If there are none, the flag is raised.
 function bricks.update( dt )
    if #bricks.current_level_bricks == 0 then
       bricks.no_more_bricks = true
+   else
+      for _, brick in pairs( bricks.current_level_bricks ) do
+         bricks.update_brick( brick )
+      end      
    end
 end
 ```
@@ -83,11 +93,11 @@ the new set of bricks is constructed and the ball is repositioned.
 ```lua
 function levels.switch_to_next_level( bricks )
    if bricks.no_more_bricks then
-       .....
-	 levels.current_level = levels.current_level + 1
+      .....
+         levels.current_level = levels.current_level + 1
+         bricks.construct_level( levels.sequence[levels.current_level] )
          ball.reposition()
-	 bricks.construct_level( levels )
-       .....
+      .....
       end
    end
 end
@@ -131,17 +141,5 @@ function love.draw()
 			       "You have finished the game!",
 			    300, 250, 200, "center" )
    end
-end
-```
-
-I also want to stop the ball movement when the game is over.
-This behavior is also controlled by this flag.
-```lua
-function love.update( dt )
-   if not levels.gamefinished then
-      ball.update( dt )
-   end
-   platform.update( dt )
-   .....
 end
 ```
