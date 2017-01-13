@@ -8,7 +8,7 @@
 2. [Bricks and Walls](https://github.com/noooway/love2d_arkanoid_tutorial/wiki/Bricks-and-Walls)
 3. [Detecting Collisions](https://github.com/noooway/love2d_arkanoid_tutorial/wiki/Collision-Detection)
 4. [Resolving Collisions](https://github.com/noooway/love2d_arkanoid_tutorial/wiki/Resolving-Collisions)
-5. Levels ([draft](https://github.com/noooway/love2d_arkanoid_tutorial/wiki/Levels))
+5. [Levels](https://github.com/noooway/love2d_arkanoid_tutorial/wiki/Levels)
 
 <!-- -->
 
