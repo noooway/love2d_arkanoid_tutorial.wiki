@@ -1,3 +1,7 @@
+In this part I'm finally going to split the `main.lua` into several smaller files.
+
+
+
 Module in Lua are typically return tables. 
 The simplest way is to move previously defined table into corresponding files.
 ```lua
