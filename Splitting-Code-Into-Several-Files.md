@@ -39,7 +39,7 @@ end
 return greetings --(*2)
 ```
 (\*1): declaration of the `greetings` table, where all the module definitions will be added. 
-Typically such table is declared `local`.
+Typically such table is declared `local`.  
 (\*2): this table is `return`ed at the end of the module.
 
 It is possible to load and test this module from the interpreter:
