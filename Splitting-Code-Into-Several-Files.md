@@ -78,8 +78,10 @@ This function becomes defined in the global namespace.
 After call to `make_mess` function, `mess` variable 
 becomes defined in the global scope, not in the `greet` table.
 
-With such a simple approach it is necessary to be careful not to accidentally put a declaration 
+It can be seen, that with such a simple approach to module creation, 
+it is necessary to be careful not to accidentally put a declaration 
 in the global scope. Every declaration should be either `local` or go into `greetings` table.
+A workaround can be provided by environment manipulations. 
 I plan to address this issue in the Appendix. 
 
 Following this scheme, in the current code it is necessary to move each 
