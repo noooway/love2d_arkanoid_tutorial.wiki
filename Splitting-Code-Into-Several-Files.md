@@ -8,8 +8,8 @@ In Lua, a main program can load external files using `require` function.
 When a file is `require`d, the code inside it is executed.
 By default, the execution takes place in the global environment of the main program.
 Thus, every variable that is not declared `local`, will be visible in the main program. 
-The `local` variables are accessible only from to the file, and do not pollute the global environment.
-If the external file has a `return` statement, it's value would be the result of the `require` statement
+The `local` variables are accessible only from the file, and do not pollute the global environment.
+If the external file has a `return` statement, that would be the result of the `require` statement
 in the main program.
 
 External files are typically arranged to return a table with all the necessary definitions.
@@ -41,29 +41,38 @@ return greetings --(*2)
 
 In interpreter
 ```lua
-> greet = require "greetings"
-> greet.hello_message
-Hello from Greetings module.
-> greet.say_hello()
-Hello from Greetings module.
-> greet.secret
+> greet = require "greetings"   --(*1)
+> greet.hello_message           --(*2)
+Hello from Greetings module.    
+> greet.say_hello()             --(*2)
+Hello from Greetings module.    
+> greet.secret                  --(*3)
 nil
-> greet.reveal_secret()
+> greet.reveal_secret()         --(*3)
 IDDQD
-> mess
+> mess                          --(*4)
 nil
-> greet.mess
-nil
-> greet.make_mess()
+> greet.make_mess()             --(*5)
 stdin:1: attempt to call a nil value (field 'make_mess')
 stack traceback:
         stdin:1: in main chunk
         [C]: in ?
-> make_mess()
-> mess
+> make_mess()                   --(*4)
+> greet.mess                    --(*5)
+nil
+> mess                          --(*5)
 terrible
 ```
-
+(\*1): "greetings" is required. The `.lua` extension is omitted. The returned table is
+assigned to the `greet` variable.  
+(\*2): both `hello_message` and `say_hello` are accessible from the `greet` table.  
+(\*3): `secret` is declared local and can not be accessed from the interpreted. 
+However, `greet.reveal_secret` function has access to it.  
+(\*4): the `make_mess` definition is not prefixed with `local` nor with module table. 
+This function becomes defined in the global namespace.  
+(\*5): `mess` variable is initially empty in the global namespace. 
+After call to `make_mess` function, `mess` variable 
+becomes defined in the global scope, not in the `greet` table.
 
 With such a simple approach it is necessary to be careful not to accidentally put a declaration 
 in the global scope. Every declaration should be either `local` or go into `greetings` table.
