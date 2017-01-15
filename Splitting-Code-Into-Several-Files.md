@@ -69,9 +69,8 @@ With such a simple approach it is necessary to be careful not to accidentally pu
 in the global scope. Every declaration should be either `local` or go into `greetings` table.
 I plan to address this issue in the Appendix. 
 
-
-Modules are typically return tables.   
-The simplest way is to move previously defined table into corresponding files.
+Following this scheme, in the current code it is necessary to move each 
+table in a separate file and add a return statement returning this table. 
 ```lua
 local levels = {}
 levels.current_level = 1
@@ -81,8 +80,20 @@ levels.sequence = {}
 return levels
 ```
 
-Basically, the code doesn't change. 
-The only thing I want to introduce in this chapter is `vectors` module from HUMP [link].
+After that, in the `main.lua` it is necessary to `require` these files:
+```lua
+local ball = require "ball"
+local platform = require "platform"
+local bricks = require "bricks"
+local walls = require "walls"
+local collisions = require "collisions"
+local levels = require "levels"
+
+.....
+```
+Apart from that, the code rest of the code in the `main.lua` doesn't change. 
+
+The only thing I want to introduce in this chapter is `vector` module from [HUMP](https://github.com/vrld/hump).
 It allows to simplify some arithmetics 
 ```lua
 local vector = require "vector"
@@ -106,15 +117,3 @@ function ball.draw()
 end
 ```
 
-In the `main.lua` it is necessary to `require` the other files:
-```lua
-local ball = require "ball"
-local platform = require "platform"
-local bricks = require "bricks"
-local walls = require "walls"
-local collisions = require "collisions"
-local levels = require "levels"
-
-.....
-```
-The rest of the code in the `main.lua` doesn't change. 
