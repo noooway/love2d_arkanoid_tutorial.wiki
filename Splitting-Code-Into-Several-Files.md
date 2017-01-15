@@ -84,7 +84,7 @@ in the global scope. Every declaration should be either `local` or go into `gree
 A workaround can be provided by environment manipulations. 
 I plan to address this issue in the Appendix. 
 
-Following this scheme, in the current code it is necessary to move each 
+Regarding the current game code, following this scheme, it is necessary to move each 
 table in a separate file and add a return statement returning this table. 
 ```lua
 local levels = {}
@@ -106,10 +106,12 @@ local levels = require "levels"
 
 .....
 ```
-Apart from that, the code rest of the code in the `main.lua` doesn't change. 
+Apart from that, the rest of the code in the `main.lua` and modules doesn't change. 
 
-The only thing I want to introduce in this chapter is `vector` module from [HUMP](https://github.com/vrld/hump).
-It allows to simplify some arithmetics 
+The only thing I want to introduce in this chapter is `vector` module 
+from [HUMP](https://github.com/vrld/hump) library.
+It defines a class for a 2d-vector, which can be used to simplify arithmetical
+manipulations on coordinates. 
 ```lua
 local vector = require "vector"
 
