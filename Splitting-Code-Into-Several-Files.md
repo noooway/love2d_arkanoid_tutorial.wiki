@@ -50,9 +50,9 @@ Hello from Greetings module.
 nil
 > greet.reveal_secret()         --(*3)
 IDDQD
-> mess                          --(*4)
+> mess                          --(*5)
 nil
-> greet.make_mess()             --(*5)
+> greet.make_mess()             --(*4)
 stdin:1: attempt to call a nil value (field 'make_mess')
 stack traceback:
         stdin:1: in main chunk
