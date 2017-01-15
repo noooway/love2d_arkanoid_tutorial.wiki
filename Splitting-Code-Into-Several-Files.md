@@ -66,7 +66,7 @@ terrible
 (\*1): "greetings" is required. The `.lua` extension is omitted. The returned table is
 assigned to the `greet` variable.  
 (\*2): both `hello_message` and `say_hello` are accessible from the `greet` table.  
-(\*3): `secret` is declared local and can not be accessed from the interpreted. 
+(\*3): `secret` is declared `local` and can't be accessed from the interpreter. 
 However, `greet.reveal_secret` function has access to it.  
 (\*4): the `make_mess` definition is not prefixed with `local` nor with module table. 
 This function becomes defined in the global namespace.  
