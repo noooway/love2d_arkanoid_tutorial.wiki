@@ -60,13 +60,13 @@ Contents:
 
 **Chapter 2: Common Features**  
 
-1. Splitting Code into Several Files ([draft](https://github.com/noooway/love2d_arkanoid_tutorial/wiki/2-01a:-Splitting-Code-Into-Different-Files))  
-2. Loading Levels from Files ([draft](https://github.com/noooway/love2d_arkanoid_tutorial/wiki/2-02a:-LoadingLevelsFromFiles))
-3. Straightforward Gamestates ([draft](https://github.com/noooway/love2d_arkanoid_tutorial/wiki/2-03a:-Straightforward-Gamestates))  
+1. Splitting Code into Several Files ([draft](https://github.com/noooway/love2d_arkanoid_tutorial/wiki/Splitting-Code-Into-Different-Files))  
+2. Loading Levels from Files ([draft](https://github.com/noooway/love2d_arkanoid_tutorial/wiki/Loading-Levels-From-Files))
+3. Straightforward Gamestates ([draft](https://github.com/noooway/love2d_arkanoid_tutorial/wiki/Straightforward-Gamestates))  
 4. Basic Tiles([draft](https://github.com/noooway/love2d_arkanoid_tutorial/wiki/Basic-Tiles))
 5. Different Brick Types([draft](https://github.com/noooway/love2d_arkanoid_tutorial/wiki/Different-Brick-Types))  
 6. Basic Sound([draft](https://github.com/noooway/love2d_arkanoid_tutorial/wiki/Basic-Sound))
-7. Game Over([draft](https://github.com/noooway/love2d_arkanoid_tutorial/wiki/Game-Over-1))
+7. Game Over([draft](https://github.com/noooway/love2d_arkanoid_tutorial/wiki/Game-Over))
 
 <!-- -->
 
@@ -108,7 +108,7 @@ only from the [Archive page](https://github.com/noooway/love2d_arkanoid_tutorial
 13. Details: Random Bonuses ([draft](https://github.com/noooway/love2d_arkanoid_tutorial/wiki/Details:-Random-Bonuses))
 14. Sound ([draft](https://github.com/noooway/love2d_arkanoid_tutorial/wiki/Sound))
 15. Final Screen ([draft](https://github.com/noooway/love2d_arkanoid_tutorial/wiki/Final-Screen))
-16. Game Over ([draft](https://github.com/noooway/love2d_arkanoid_tutorial/wiki/Game-Over))
+16. Game Over ([draft](https://github.com/noooway/love2d_arkanoid_tutorial/wiki/Final-Game-Over))
 17. Packaging and Distribution ([draft](https://github.com/noooway/love2d_arkanoid_tutorial/wiki/Packaging-and-Distribution))
 
 <!-- -->
