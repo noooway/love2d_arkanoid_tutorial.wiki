@@ -12,7 +12,8 @@ The `local` variables are accessible only from the file, and do not pollute the 
 If the external file has a `return` statement, that would be the result of the `require` statement
 in the main program.
 
-External files are typically arranged to return a table with all the necessary definitions.
+Typically, inside the external file a table is created, where all the essential
+definitions are added. This table is then `return`ed into the main program.
 Auxiliary functions and variable are declared `local` and are not added to the resulting table. 
 
 For demonstration, suppose there is a `greetings.lua` file with the following content:
@@ -37,9 +38,12 @@ end
 
 return greetings --(*2)
 ```
+(\*1): declaration of the `greetings` table, where all the module definitions will be added. 
+Typically such table is declared `local`.
+(\*2): this table is `return`ed at the end of the module.
 
-
-In interpreter
+It is possible to load and test this module in the interpreter 
+():
 ```lua
 > greet = require "greetings"   --(*1)
 > greet.hello_message           --(*2)
@@ -64,7 +68,8 @@ nil
 terrible
 ```
 (\*1): "greetings" is required. The `.lua` extension is omitted. The returned table is
-assigned to the `greet` variable.  
+assigned to the `greet` variable. For interpreter to be able to find the "greetings.lua", 
+it has to be launched from the same folder where the file is stored  
 (\*2): both `hello_message` and `say_hello` are accessible from the `greet` table.  
 (\*3): `secret` is declared `local` and can't be accessed from the interpreter. 
 However, `greet.reveal_secret` function has access to it.  
