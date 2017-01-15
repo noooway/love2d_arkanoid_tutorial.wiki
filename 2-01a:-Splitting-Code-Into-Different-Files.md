@@ -1,6 +1,8 @@
 In this part I'm finally going to split the `main.lua` into several smaller files.
 
-
+<p align="center">
+<img src="https://github.com/noooway/love2d_arkanoid_tutorial/blob/ch_2_rewrite/doc/img/2-01.png" width="500"/>
+</p>
 
 Module in Lua are typically return tables. 
 The simplest way is to move previously defined table into corresponding files.
