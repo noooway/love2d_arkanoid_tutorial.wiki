@@ -42,8 +42,7 @@ return greetings --(*2)
 Typically such table is declared `local`.
 (\*2): this table is `return`ed at the end of the module.
 
-It is possible to load and test this module in the interpreter 
-():
+It is possible to load and test this module from the interpreter:
 ```lua
 > greet = require "greetings"   --(*1)
 > greet.hello_message           --(*2)
