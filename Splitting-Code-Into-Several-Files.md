@@ -12,9 +12,8 @@ The `local` variables are accessible only from the file, and do not pollute the 
 If the external file has a `return` statement, that would be the result of the `require` statement
 in the main program.
 
-Typically, inside the external file a table is created, where all the essential
-definitions are added. This table is then `return`ed into the main program.
-Auxiliary functions and variable are declared `local` and are not added to the resulting table. 
+Typically, inside the external file a temporary table is created; all the definitions, that are going to be exported into the main program, are added into that table. Then, the table is `return`ed into the main program.
+Auxiliary functions and variable are declared `local` and are not added into it. 
 
 For demonstration, suppose there is a `greetings.lua` file with the following content:
 ```lua
@@ -42,7 +41,7 @@ return greetings --(*2)
 Typically such table is declared `local`.  
 (\*2): this table is `return`ed at the end of the module.
 
-It is possible to load and test this module from the interpreter:
+It is possible to load and test this module from the Lua interpreter:
 ```lua
 > greet = require "greetings"   --(*1)
 > greet.hello_message           --(*2)
@@ -68,23 +67,23 @@ terrible
 ```
 (\*1): "greetings" is required. The `.lua` extension is omitted. The returned table is
 assigned to the `greet` variable. For interpreter to be able to find the "greetings.lua", 
-it has to be launched from the same folder where the file is stored  
+it has to be launched from the same folder where the file is stored.  
 (\*2): both `hello_message` and `say_hello` are accessible from the `greet` table.  
 (\*3): `secret` is declared `local` and can't be accessed from the interpreter. 
-However, `greet.reveal_secret` function has access to it.  
-(\*4): the `make_mess` definition is not prefixed with `local` nor with module table. 
+However, `greet.reveal_secret` function has access to this variable.  
+(\*4): the `make_mess` definition is not prefixed neither with `local` nor with module table. 
 This function becomes defined in the global namespace.  
 (\*5): `mess` variable is initially empty in the global namespace. 
-After call to `make_mess` function, `mess` variable 
+After the call to the `make_mess` function, the `mess` variable 
 becomes defined in the global scope, not in the `greet` table.
 
 It can be seen, that with such a simple approach to module creation, 
-it is necessary to be careful not to accidentally put a declaration 
+it is necessary to be careful not to accidentally put a variable or function declaration 
 in the global scope. Every declaration should be either `local` or go into `greetings` table.
 A workaround can be provided by environment manipulations. 
 I plan to address this issue in the Appendix. 
 
-Regarding the current game code, following this scheme, it is necessary to move each 
+Regarding the game code, following this scheme, it is necessary to move each 
 table in a separate file and add a return statement returning this table. 
 ```lua
 local levels = {}
