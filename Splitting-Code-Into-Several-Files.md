@@ -115,21 +115,25 @@ manipulations on coordinates.
 local vector = require "vector"
 
 local ball = {}
-ball.position = vector( 200, 500 )
+ball.position = vector( 200, 500 ) --(*1)
 ball.speed = vector( 700, 700 )
 ball.radius = 10
 
 function ball.update( dt )
-   ball.position = ball.position + ball.speed * dt
+   ball.position = ball.position + ball.speed * dt  --(*2)
 end
 
 function ball.draw()
    local segments_in_circle = 16
    love.graphics.circle( 'line',
-			 ball.position.x,
+			 ball.position.x,      --(*3)
 			 ball.position.y,
 			 ball.radius,
 			 segments_in_circle )   
 end
 ```
-
+(\*1): Instead of `ball.position_x` and `ball.position_y` there is now a single 2d vector `ball.position`,
+holding `x` and `y` components inside. Same for the `ball.speed`.   
+(\*2): HUMP.vector defines several operations on vectors, such as addition. This allows to simplify 
+the code.      
+(\*3): Individual components of the vector can be accessed using table indexing notation.
