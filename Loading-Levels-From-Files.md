@@ -1,12 +1,14 @@
-While we are splitting the code, let's also move levels into separate files.
-This is not immediately necessary, but will become convenient later, when the amount of levels grow.
+While we are talking about splitting the code, I also want to move level definitions into separate files.
+This is not immediately necessary, but will become convenient later, when the amount of levels will grow.
 
 <p align="center">
 <img src="https://github.com/noooway/love2d_arkanoid_tutorial/blob/ch_2_rewrite/doc/img/2-02.png" width="500"/>
 </p>
 
-The idea is to move each level definition in it's own file.
-They are kept in the `levels` folder. 
+The files with the levels descriptions will be kept at the `levels` folder.
+It is possible to write each level-file as a separate Lua module. 
+However, it is considered a good practice to avoid any code in level files, preferably making them data-only. Therefore, the only thing that remains from the Lua module structure is the return statement. 
+Here is an example of `hey.lua`:
 ```lua
 return {
    { 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 },
