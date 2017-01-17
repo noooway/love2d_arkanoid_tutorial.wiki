@@ -68,7 +68,7 @@ end
 
 Apart from these modifications, there are a couple of other things I want to introduce in this part.
 First, to facilitate the bricks destruction process, I want to define
-a function `bricks.clear_current_level_bricks()`, that is going to clear all the bricks on the level. 
+a function `bricks.clear_current_level_bricks()`, that is going to clear all the remaining bricks on the level. 
 It is going to be called when the `c` key is pressed.
 ```lua
 function love.keyreleased( key, code )
