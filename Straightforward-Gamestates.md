@@ -1,5 +1,9 @@
 Typical game has a menu screen, ...
 
+<p align="center">
+<img src="https://github.com/noooway/love2d_arkanoid_tutorial/blob/ch_2_rewrite/doc/img/2-03.png" width="500"/>
+</p>
+
 I want 4 gamestates: "menu", "game", "gamepaused", "gamefinished".
 
 In the straightforward implementation it is enough to maintain a simple
