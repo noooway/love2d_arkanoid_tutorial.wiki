@@ -22,7 +22,9 @@ return {
 }
 ```
 
-To maintain the order of the levels, the `levels.sequence` also has to be move into separate file:
+Previously the order of the levels was maintained by the `levels.sequence` array.
+I also want to move it into a separate file `sequence.lua`.
+It is going to store an array of level filenames. 
 ```lua
 return {
    "hey",
@@ -30,28 +32,44 @@ return {
 }
 ```
 
-The `levels.sequence` has to be `required` `levels.sequence = require "levels/sequence"`.
-Also the level files:
+The `levels.sequence` has to be `required` inside the `levels` module:
+```lua
+.....
+levels.sequence = require "levels/sequence"
+```
+
+To load the contents of the current level file, a separate function is defined:
 ```lua
 function levels.require_current_level()
-   local level_filename = "levels/" ..
-      levels.sequence[ levels.current_level ]
+   local level_filename = "levels/" .. levels.sequence[ levels.current_level ] --(*1)
    local level = require( level_filename )
    return level
 end
 ```
+(\*1): current level filename is appended to the "levels/" folder.
 
-Corresponding chages in `love.load` and `levels.switch_to_next_level( bricks, ball )`.
+`love.load` and `levels.switch_to_next_level( bricks, ball )`
+have to be update to use this function.
 ```lua
 function love.load()
    level = levels.require_current_level()
    bricks.construct_level( level )
-   walls.construct_walls()
+   .....
+end
+
+function levels.switch_to_next_level( bricks, ball )
+    .....
+         levels.current_level = levels.current_level + 1
+         level = levels.require_current_level()
+         bricks.construct_level( level )
+    .....
 end
 ```
 
-There are couple of other things I want to introduce in this part.
-To facilitate the process of destroying bricks and moving to next level quickly: 
+There are a couple of other things I want to introduce in this part.
+First, to facilitate the bricks destruction process, I want to define
+a function `bricks.clear_current_level_bricks()`, that is going to clear all the bricks on the level. 
+It is going to be called when the `c` key is pressed.
 ```lua
 function love.keyreleased( key, code )
    if key == 'c' then
@@ -65,6 +83,8 @@ function bricks.clear_current_level_bricks()
    end
 end
 ```
+The main point, of course, is to automatically achieve the condition 
+of switching to the next level.
 
 The second one is brick coloring depending on the brick`s type:
 ```lua
