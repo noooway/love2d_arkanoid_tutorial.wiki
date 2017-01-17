@@ -1,6 +1,10 @@
 While we are splitting the code, let's also move levels into separate files.
 This is not immediately necessary, but will become convenient later, when the amount of levels grow.
 
+<p align="center">
+<img src="https://github.com/noooway/love2d_arkanoid_tutorial/blob/ch_2_rewrite/doc/img/2-02.png" width="500"/>
+</p>
+
 The idea is to move each level definition in it's own file.
 They are kept in the `levels` folder. 
 ```lua
