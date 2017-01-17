@@ -86,7 +86,9 @@ end
 The main point, of course, is to automatically achieve the condition 
 of switching to the next level.
 
-The second one is brick coloring depending on the brick`s type:
+The second thing is bricks coloring, depending on the brick`s type.
+To implement this, in `bricks.draw_brick` it is necessary to set 
+the value of the fill color using this property.
 ```lua
 function bricks.draw_brick( single_brick )
    love.graphics.rectangle( 'line',
@@ -95,18 +97,21 @@ function bricks.draw_brick( single_brick )
 			    single_brick.width,
 			    single_brick.height )
    local r, g, b, a = love.graphics.getColor( )
-   if single_brick.bricktype == 1 then
+   if single_brick.bricktype == 1 then                --(*1)
       love.graphics.setColor( 255, 0, 0, 100 )
    elseif single_brick.bricktype == 2 then
       love.graphics.setColor( 0, 255, 0, 100 )
    elseif single_brick.bricktype == 3 then
       love.graphics.setColor( 0, 0, 255, 100 )
    end
-   love.graphics.rectangle( 'fill',
+   love.graphics.rectangle( 'fill',                   --(*2)
 			    single_brick.position.x,
 			    single_brick.position.y,
 			    single_brick.width,
 			    single_brick.height )
-   love.graphics.setColor( r, g, b, a )
+   love.graphics.setColor( r, g, b, a )               --(*3)
 end
 ```
+(\*1): choose drawing color for the brick.  
+(\*2): add fill representation.    
+(\*3): restore the default colorscheme.  
