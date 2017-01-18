@@ -6,12 +6,10 @@ In this part, a simple implementation for such functionality is shown.
 <img src="https://github.com/noooway/love2d_arkanoid_tutorial/blob/ch_2_rewrite/doc/img/2-03.png" width="500"/>
 </p>
 
-
-I want 4 gamestates: "menu", "game", "gamepaused", "gamefinished".
-
+There are going to be 4 gamestates: "menu", "game", "gamepaused" and "gamefinished".
 In the straightforward implementation it is enough to maintain a simple
-variable `gamestate` to switch between the gamestates.
-It is declared in the `main.lua` and the game starts from the "menu" state.
+variable `gamestate` to switch between them.
+It is declared in the `main.lua` and initialized to the first game state - "menu".
 ```lua
  local gamestate = "menu"
 ```
