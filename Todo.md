@@ -1,11 +1,9 @@
 **Current Goals**  
-1. Write Chapter 1.  
-2. Make logical transition from Ch.1 to Ch.2  
-3. In Ch.2 change modules to use locals instead of setenv.  
-4. In Classes, change class definition template.   
-5. Replace HC with Bump.
+1. Finish Chapter 2.  
+2. Write a version of code using classes.
+3. Decide, whether to use classes for ch 3 or not.
 
-**Ideas**
+**Ideas**  
 1) Split the tutorial in three major parts:  
 Chapter I: Building Prototype  
 &nbsp;&nbsp; Basic arkanoid game like here: https://love2d.org/forums/viewtopic.php?f=14&t=82999  
