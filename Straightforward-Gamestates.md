@@ -1,7 +1,6 @@
-So far the game had only a single state, where all the action took place. 
-However, a typical game also has a menu screen, a congratulations screen and some kind of a pause regime.
+A typical game has a menu screen, a congratulations screen and some kind of a pause regime.
 These different game modes are called gamestates. 
-In this part, a simple implementation for such functionality is discussed. 
+In this part, a simple implementation for such functionality is shown. 
 
 <p align="center">
 <img src="https://github.com/noooway/love2d_arkanoid_tutorial/blob/ch_2_rewrite/doc/img/2-03.png" width="500"/>
