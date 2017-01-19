@@ -43,12 +43,12 @@ end
 function love.keyreleased( key, code )
    if gamestate == "menu" then
       if key == "return" then
-	 gamestate = "game"                                            --(*2)
+         gamestate = "game"                                             --(*2)
       elseif key == 'escape' then
-	 love.event.quit()                                             --(*3)
+         love.event.quit()                                              --(*3)
       end    
    elseif gamestate == "game" then
-   .....
+   ..... 
 end
 ```
 (\*1): display a message on the screen.  
