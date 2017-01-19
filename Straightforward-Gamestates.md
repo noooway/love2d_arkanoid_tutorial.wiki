@@ -14,7 +14,7 @@ It is declared in the `main.lua` and initialized to the first game state - "menu
  local gamestate = "menu"
 ```
 
-After that, in each love callback the if-else structure is necessary:
+After that, in each love callback the if-else structure checking this variable is necessary:
 ```lua
 function love.update( dt )
    if gamestate == "menu" then
