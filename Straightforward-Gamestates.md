@@ -108,7 +108,7 @@ function switch_to_next_level( bricks, ball, levels )          --(*1)
    end
 end
 ```
-(\*1): This function is moved from `levels` table. An explanation is below. 
+(\*1): This function is moved from `levels` table. An explanation is below.   
 (\*2): When there are no more levels, gamestate is switched to "gamefinished".
 
 "Gamefinished" is similar to the "menu" except that on Enter it resets the level counter and
