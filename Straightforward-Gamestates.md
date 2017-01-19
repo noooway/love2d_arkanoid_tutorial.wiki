@@ -35,7 +35,7 @@ In the "menu" state, a message is shown on the screen. When the Enter is pressed
 function love.draw()
    if gamestate == "menu" then
       love.graphics.print("Menu gamestate. Press Enter to continue.",   --(*1)
-			  280, 250)
+                           280, 250)
    elseif gamestate == "game" then
    .....
 end
@@ -70,7 +70,7 @@ transferred from the previous part. In `love.keyreleased` there is a minor diffe
 game switches to "gamepaused" state.
 
 In the "gamepaused" state I want to freeze the ball and platform and display a message on the screen. 
-This can be implemented if the game objects are drawn but not updated.
+This can be implemented if the game objects are drawn but not updated. 
 ```lua
 function love.draw()
    .....
@@ -80,13 +80,22 @@ function love.draw()
       bricks.draw()
       walls.draw()
       love.graphics.print(
-	 "Game is paused. Press Enter to continue or Esc to quit",
-	 50, 50)
+         "Game is paused. Press Enter to continue or Esc to quit",
+         50, 50)
    elseif gamestate == "gamefinished" then
    .....
+end
+
+function love.update( dt )
+   .....
+   elseif gamestate == "gamepaused" then     --(*1)
+   elseif gamestate == "gamefinished" then
+   .....
+end
 ```
-The update-part is empty.
-The keyreleased is similar to "menu". 
+(\*1): the "gamepaused" update part is empty.  
+
+The `love.keyreleased` callback is similar to the "menu".
 
 The "gamefinished" state is entered when there are no more levels.
 ```lua
