@@ -29,7 +29,7 @@ function love.update( dt )
 end
 ```
 
-In the "menu", a message is displayed. When the enter is pressed, the game starts 
+In the "menu" state, a message is shown on the screen. When the Enter is pressed, the game starts 
 (the state is changed to the "game"). On Esc the game is exited. 
 ```lua
 function love.draw()
@@ -52,13 +52,14 @@ function love.keyreleased( key, code )
 end
 ```
 
-There is nothing to update update in this state, so the corresponding section
-of `love.update` is empty:
+There is nothing to update in this state, so the corresponding section
+of the `love.update` is empty:
 ```lua
 function love.update( dt )
    if gamestate == "menu" then
    elseif gamestate == "game" then
    .....
+end
 ```
 
 For the "game" gamestate, we simply transfer contents of love.draw, love.update and from 
