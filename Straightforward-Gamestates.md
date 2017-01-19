@@ -99,31 +99,32 @@ The `love.keyreleased` callback is similar to the "menu".
 
 The "gamefinished" state is entered when there are no more levels.
 ```lua
-function switch_to_next_level( bricks, ball, levels )  --(\*1)
+function switch_to_next_level( bricks, ball, levels )          --(*1)
    if bricks.no_more_bricks then
-      ..... 
-      elseif levels.current_level >= #levels.sequence then
-	 gamestate = "gamefinished"
+      .....    
+      elseif levels.current_level >= #levels.sequence then     
+         gamestate = "gamefinished"                            --(*2)
       end
    end
 end
 ```
 (\*1): This function is moved from `levels` table. An explanation is below. 
+(\*2): When there are no more levels, gamestate is switched to "gamefinished".
 
-It is similar to "menu" except that on Enter it resets the level counter and
+"Gamefinished" is similar to the "menu" except that on Enter it resets the level counter and
 restarts the game from the first level.
 ```lua
 function love.keyreleased( key, code )
-   .....
+   ..... 
    elseif gamestate == "gamefinished" then
       if key == "return" then
-	 levels.current_level = 1
-	 level = levels.require_current_level()
-	 bricks.construct_level( level )
-	 ball.reposition()	 	 
-	 gamestate = "game"
+         levels.current_level = 1
+         level = levels.require_current_level()
+         bricks.construct_level( level )
+         ball.reposition()               
+         gamestate = "game"
       elseif key == 'escape' then
-	 love.event.quit()
+         love.event.quit()
       end    
    end
 end
