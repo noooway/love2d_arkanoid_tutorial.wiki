@@ -65,12 +65,12 @@ function love.update( dt )
 end
 ```
 
-For the "game" gamestate, we simply transfer contents of love.draw, love.update and from 
-the previous part. In love.keyreleased there is a minor difference: on Esc instead of quitting, the
+For the "game" gamestate, the contents of the `love.draw` and `love.update` are
+transferred from the previous part. In `love.keyreleased` there is a minor difference: on Esc instead of quitting, the
 game switches to "gamepaused" state.
 
-In the "gamepaused" state I want to freeze the ball and platform and display a message. 
-This can be implemented if we draw the game objects but don't update them.
+In the "gamepaused" state I want to freeze the ball and platform and display a message on the screen. 
+This can be implemented if the game objects are drawn but not updated.
 ```lua
 function love.draw()
    .....
