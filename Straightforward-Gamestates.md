@@ -132,21 +132,20 @@ end
 
 There is also one minor catch with `levels.switch_to_next_level`.
 The `gamestate` variable is defined in the scope of `main.lua`.
-If we simply pass it into this function, it will be passed by value and we won't be
-able to change from "game" to "gamefinished".
+If it is simply passed into this function, it will be passed by value and it won't be
+possible to change it from "game" to "gamefinished".
 There are several solutions to this problem; I simply move
-this function from `levels` table to `main.lua`. 
-
+this function from `levels` table inside the `levels.lua` to `main.lua`. 
 ```lua
 function switch_to_next_level( bricks, ball, levels )
    if bricks.no_more_bricks then
       if levels.current_level < #levels.sequence then
-	 levels.current_level = levels.current_level + 1
-	 level = levels.require_current_level()
-	 bricks.construct_level( level )
-	 ball.reposition()	 	 
+         levels.current_level = levels.current_level + 1
+         level = levels.require_current_level()
+         bricks.construct_level( level )
+         ball.reposition()               
       elseif levels.current_level >= #levels.sequence then
-	 gamestate = "gamefinished"
+         gamestate = "gamefinished"
       end
    end
 end
