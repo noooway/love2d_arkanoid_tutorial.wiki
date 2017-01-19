@@ -1,6 +1,6 @@
 A typical game has a menu screen, a congratulations screen and some kind of a pause regime.
 These different game modes are called gamestates. 
-In this part, a simple implementation for such functionality is shown. 
+In this part, a simple implementation for such functionality is discussed. 
 
 <p align="center">
 <img src="https://github.com/noooway/love2d_arkanoid_tutorial/blob/ch_2_rewrite/doc/img/2-03.png" width="500"/>
@@ -14,7 +14,7 @@ It is declared in the `main.lua` and initialized to the first game state - "menu
  local gamestate = "menu"
 ```
 
-After that, in each love callback an if-else structure to check this variable is necessary:
+After that, in each love callback an if-else structure is necessary to check this variable:
 ```lua
 function love.update( dt )
    if gamestate == "menu" then
@@ -34,7 +34,7 @@ In the "menu" state, a message is shown on the screen. When the Enter is pressed
 ```lua
 function love.draw()
    if gamestate == "menu" then
-      love.graphics.print("Menu gamestate. Press Enter to continue.",
+      love.graphics.print("Menu gamestate. Press Enter to continue.",   --(*1)
 			  280, 250)
    elseif gamestate == "game" then
    .....
@@ -43,14 +43,17 @@ end
 function love.keyreleased( key, code )
    if gamestate == "menu" then
       if key == "return" then
-	 gamestate = "game"
+	 gamestate = "game"                                            --(*2)
       elseif key == 'escape' then
-	 love.event.quit()
+	 love.event.quit()                                             --(*3)
       end    
    elseif gamestate == "game" then
    .....
 end
 ```
+(\*1): display a message on the screen.  
+(\*2): on Enter, start the game   
+(\*3): on Esc - quit.  
 
 There is nothing to update in this state, so the corresponding section
 of the `love.update` is empty:
