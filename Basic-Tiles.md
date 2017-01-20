@@ -20,8 +20,7 @@ function love.load()
    love.window.setMode( love_window_width,
                         love_window_height,
                         { fullscreen = false } )
-   Gamestate.registerEvents()
-   Gamestate.switch( menu )
+   .....
 end
 ```
 
