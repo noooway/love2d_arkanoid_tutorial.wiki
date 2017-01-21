@@ -54,39 +54,42 @@ for each object and should be defined in the constructor.
 For the Ball:
 
 ```lua
-image = love.graphics.newImage( "img/800x600/ball.png" )  --(*1)
-local x_tile_pos = 0                --(*2)
-local y_tile_pos = 0
-local ball_tile_width = 18
-local ball_tile_height = 18
-local tileset_width = 18
-local tileset_height = 18
-
-.....
-
-function Ball:new()
-   .....
-   o.quad = o.quad or love.graphics.newQuad( x_tile_pos, y_tile_pos,        --(*3)
-                                             ball_tile_width, ball_tile_height,
-                                             tileset_width, tileset_height )
-   .....
-end
+local ball = {}
+ball.position = vector( 200, 450 )
+ball.speed = vector( -250, -250 )
+ball.image = love.graphics.newImage( "img/800x600/ball.png" )              --(*1)
+ball.x_tile_pos = 0                                                        --(*2)
+ball.y_tile_pos = 0
+ball.tile_width = 18
+ball.tile_height = 18
+ball.tileset_width = 18
+ball.tileset_height = 18
+ball.quad = love.graphics.newQuad( ball.x_tile_pos, ball.y_tile_pos,       --(*3)
+                                   ball.tile_width, ball.tile_height,
+                                   ball.tileset_width, ball.tileset_height )
+ball.radius = ball.tile_width / 2                                          --(*4)
 ```
 (\*1): The image file is loaded from the hard drive.   
 (\*2): [`love.graphics.newQuad`](https://love2d.org/wiki/love.graphics.newQuad) requires
 several parameters to specify a part of the image to display: the top-left corner of the part,
 it's width and height, and the width and height of the whole image.  
-(\*3): The new quad is created in the constructor.
+(\*3): The new quad is created in the constructor.   
+(\*4): The ball radius should be changed in accordance with the width of the tile: `ball.radius = ball_tile_width / 2`.
 
-The ball radius should be changed in accordance with the width of the tile: `o.radius = o.radius or ball_tile_width / 2`.
 
-Finally, it is necessary to change the `draw` method to display quad instead of the circle. 
+After image is loaded, it is necessary to change the `ball.draw` function to display the quad instead of the circle. 
 ```lua
-function Ball:draw()
-   love.graphics.draw( self.image,
-                       self.quad, 
-                       self.position.x - self.radius,
-                       self.position.y - self.radius )
+function ball.draw()
+   love.graphics.draw( ball.image,
+                       ball.quad, 
+                       ball.position.x - ball.radius,
+                       ball.position.y - ball.radius )
+   local segments_in_circle = 16
+   love.graphics.circle( 'line',
+                         ball.position.x,
+                         ball.position.y,
+                         ball.radius,
+                         segments_in_circle )   
 end
 ```
 
