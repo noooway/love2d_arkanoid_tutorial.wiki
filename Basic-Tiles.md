@@ -73,7 +73,7 @@ ball.radius = ball.tile_width / 2                                          --(*4
 (\*2): [`love.graphics.newQuad`](https://love2d.org/wiki/love.graphics.newQuad) requires
 several parameters to specify a part of the image to display: the top-left corner of the part,
 it's width and height, and the width and height of the whole image.  
-(\*3): The new quad is created in the constructor.   
+(\*3): A quad for the ball is created.   
 (\*4): The ball radius should be changed in accordance with the width of the tile: `ball.radius = ball_tile_width / 2`.
 
 
@@ -84,7 +84,7 @@ function ball.draw()
                        ball.quad, 
                        ball.position.x - ball.radius,
                        ball.position.y - ball.radius )
-   local segments_in_circle = 16
+   local segments_in_circle = 16                        --(*1)
    love.graphics.circle( 'line',
                          ball.position.x,
                          ball.position.y,
@@ -92,6 +92,8 @@ function ball.draw()
                          segments_in_circle )   
 end
 ```
+(\*1):  I do not delete the old representation for now, just to check that quads 
+have correct parameters.   
 
 The code for the platform is essentially similar, so I won't go over it.
 
