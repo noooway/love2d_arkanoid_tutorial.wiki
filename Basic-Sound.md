@@ -17,7 +17,7 @@ Of course, instead of using someone else's samples, you can record your own. Suc
 When dealing with samples, my advice to keep track of all file renames.
 They will be necessary to compile a proper credits list.
 
-In LÖVE the sounds are [stored and played]( https://love2d.org/wiki/Tutorial:Audio) by audio [sources](https://love2d.org/wiki/Source), which are 
+In LÖVE the sounds are [stored and played](https://love2d.org/wiki/Tutorial:Audio) by audio [sources](https://love2d.org/wiki/Source), which are 
 a part of the [`love.audio`](https://love2d.org/wiki/love.audio) module. Each source stores a single sound, which is usually specified on source creation. When needed, the sound can be played with the [`play`](https://love2d.org/wiki/Source:play) method of the source.
 
 For now, I'm going to add sound effects only on ball-bricks collisions and I'll use 
