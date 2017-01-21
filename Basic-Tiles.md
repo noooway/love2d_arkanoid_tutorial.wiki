@@ -150,42 +150,39 @@ bricks.vertical_distance = 0
 .....
 ```
 
-I don't want to deal with the wall tiles now, but I adjust walls position
+I don't want to deal with the wall tiles now, but I adjust walls positions
 to get a better representation of the final version of the game screen:
 
 ```lua
-local defaultThickness = 34
-local top_wall_thickness = 26
-local right_border_x_pos = 576   --(*1)
+walls.side_walls_thickness = 34
+walls.top_wall_thickness = 26
+walls.right_border_x_pos = 576 --(*1)
 
-function WallsContainer:new( o )
-   .....
-   o.wall_thickness = o.wall_thickness or defaultThickness
-   local left_wall = Wall:new{
-      position = vector( 0, 0 ),
-      width = o.wall_thickness,
-      height = love.graphics.getHeight(),
-      .....
-   }
-   local right_wall = Wall:new{
-      position = vector( right_border_x_pos, 0 ),
-      width = o.wall_thickness,
-      height = love.graphics.getHeight(),
-      .....
-   }
-   local top_wall = Wall:new{
-      position = vector( 0, 0 ),
-      width = right_border_x_pos,
-      height = top_wall_thickness,
-      .....
-   }
-   local bottom_wall = Wall:new{
-      position = vector( 0, love.graphics.getHeight() ),
-      width = love.graphics.getWidth(),
-      height = o.wall_thickness,
-      .....
-   }   
-   .....
+function walls.construct_walls()
+   local left_wall = walls.new_wall(
+      vector( 0, 0 ),
+      walls.side_walls_thickness,
+      love.graphics.getHeight()
+   )
+   local right_wall = walls.new_wall(
+      vector( walls.right_border_x_pos, 0 ),
+      walls.side_walls_thickness,
+      love.graphics.getHeight()
+   )
+   local top_wall = walls.new_wall(
+      vector( 0, 0 ),
+      walls.right_border_x_pos,
+      walls.top_wall_thickness
+   )
+   local bottom_wall = walls.new_wall(
+      vector( 0, love.graphics.getHeight() ),
+      walls.right_border_x_pos,
+      walls.top_wall_thickness
+   ) 
+   walls.current_level_walls["left"] = left_wall
+   walls.current_level_walls["right"] = right_wall
+   walls.current_level_walls["top"] = top_wall
+   walls.current_level_walls["bottom"] = bottom_wall
 end
 ```
 (\*1) This size and position adjustments are back-and-forth bounce process.
@@ -196,19 +193,16 @@ Don't forget to change the `sequence.lua` accordingly.
 
 ```lua
 return {
-   name = "everything",
-   bricks = {
-      {51, 51, 00, 00, 00, 00, 51, 51},
-      {51, 00, 00, 00, 00, 00, 00, 51},
-      {00, 00, 00, 00, 00, 00, 00, 00},
-      {00, 00, 00, 00, 00, 00, 00, 00},
-      {00, 00, 00, 00, 00, 00, 00, 00},
-      {21, 21, 22, 23, 24, 25, 26, 26},
-      {31, 31, 32, 33, 34, 35, 36, 36},
-      {41, 41, 42, 43, 44, 45, 46, 46},
-      {11, 11, 12, 13, 14, 15, 16, 16},
-      {00, 00, 00, 00, 00, 00, 00, 00},
-      {00, 00, 00, 00, 00, 00, 00, 00},
-   }
+   {51, 51, 00, 00, 00, 00, 51, 51},
+   {51, 00, 00, 00, 00, 00, 00, 51},
+   {00, 00, 00, 00, 00, 00, 00, 00},
+   {00, 00, 00, 00, 00, 00, 00, 00},
+   {00, 00, 00, 00, 00, 00, 00, 00},
+   {21, 21, 22, 23, 24, 25, 26, 26},
+   {31, 31, 32, 33, 34, 35, 36, 36},
+   {41, 41, 42, 43, 44, 45, 46, 46},
+   {11, 11, 12, 13, 14, 15, 16, 16},
+   {00, 00, 00, 00, 00, 00, 00, 00},
+   {00, 00, 00, 00, 00, 00, 00, 00}
 }
 ```
