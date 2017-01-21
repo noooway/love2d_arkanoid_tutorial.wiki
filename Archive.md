@@ -4,6 +4,8 @@ Classes are introduced early on, [HardonCollider (HC)](https://github.com/vrld/H
 and [hump.gamestate](https://github.com/vrld/hump) for the gamestates.
 After some discussion I've become convinced that classes should be postponed for later chapters or avoided altogether in such a simple game. HC is overkill and should be replaced either with [Bump](https://github.com/kikito/bump.lua) or with manually written collision detection.
 
+The latest commit where the code for this version is accessible: (*insert*)
+
 **Chpater 1: Maintainable Code**
 
 1. [The Ball, The Brick, The Platform](https://github.com/noooway/love2d_arkanoid_tutorial/wiki/Arx-01-The-Ball,-The-Brick,-The-Platform)
