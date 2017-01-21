@@ -117,3 +117,5 @@ function bricks.update( dt )
 end
 ```
 (\*1): If there is a brick, but it's type is 'heavyarmored', we ignore it.   
+
+Also, in the objects' `draw` methods I remove the auxiliary shapes and leave only quads. 
