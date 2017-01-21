@@ -49,10 +49,8 @@ The graphics is stored in the `img/800x600/` folder.
 Now it is necessary to work with it in the code.
 
 The first step is to load and store the images somewhere.
-Each instance of the class should have access to the appropriate image and it is undesirable to copy the image into each instance. On the other hand, each instance should store a quad, that selects an appropriate tile from the whole image. The whole image, therefore, is convenient to store as a class variable, and quads should be individual 
-for each object and should be defined in the constructor.
+A natural place to put them is a table with other properties of game objects. 
 For the Ball:
-
 ```lua
 local ball = {}
 ball.position = vector( 200, 450 )
