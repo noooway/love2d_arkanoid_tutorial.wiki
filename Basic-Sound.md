@@ -26,47 +26,42 @@ different sounds for collisions with different brick types.
 First, we need to load the sounds from a disk and initialize the audio sources.
 It is convenient to make the sources class variables, just like the tileset image.
 ```lua
-local Brick = {}
+local bricks = {}
 .....
-simple_break_sound = love.audio.newSource(
+local simple_break_sound = love.audio.newSource(
    "sounds/recordered_glass_norm.ogg",
-   "static")                                   --(*1)
-armored_hit_sound = love.audio.newSource(
+   "static")                                        --(*1)
+local armored_hit_sound = love.audio.newSource(
    "sounds/qubodupImpactMetal_short_norm.ogg",
    "static")
-armored_break_sound = love.audio.newSource(
+local armored_break_sound = love.audio.newSource(
    "sounds/armored_glass_break_short_norm.ogg",
    "static")
-ball_heavyarmored_sound = love.audio.newSource(
+local ball_heavyarmored_sound = love.audio.newSource(
    "sounds/cast_iron_clangs_11_short_norm.ogg",
    "static")
 ```
 (\*1): "static" means that the sound is decompressed and stored in the memory, instead of being streamed
 from the file. This is the preferred method for the small sounds, that are played frequently. 
 
-A good place to play the sound is `react_on_ball_collision` method. 
+A good place to play the sound is `bricks.brick_hit_by_ball` function. 
 The sound is chosen according to the brick type.
 ```lua
-function Brick:react_on_ball_collision( another_shape, separating_vector )
-   local big_enough_overlap = 0.5
-   local dx, dy = separating_vector.x, separating_vector.y
-   if ( math.abs( dx ) > big_enough_overlap ) or
-      ( math.abs( dy ) > big_enough_overlap ) then
-         if self:is_simple() then
-            self.to_destroy = true
-            simple_break_sound:play()
-         elseif self:is_armored() then
-            self:armored_to_scrathed()
-            armored_hit_sound:play()
-         elseif self:is_scratched() then
-            self:scrathed_to_cracked()
-            armored_hit_sound:play()
-         elseif self:is_cracked() then
-            self.to_destroy = true
-            armored_break_sound:play()
-         elseif self:is_heavyarmored() then
-            ball_heavyarmored_sound:play()
-         end
+function bricks.brick_hit_by_ball( i, brick, shift_ball )
+   if bricks.is_simple( brick ) then
+      table.remove( bricks.current_level_bricks, i )
+      simple_break_sound:play()
+   elseif bricks.is_armored( brick ) then
+      bricks.armored_to_scrathed( brick )
+      armored_hit_sound:play()
+   elseif bricks.is_scratched( brick ) then
+      bricks.scrathed_to_cracked( brick )
+      armored_hit_sound:play()
+   elseif bricks.is_cracked( brick ) then
+      table.remove( bricks.current_level_bricks, i )
+      armored_break_sound:play()
+   elseif bricks.is_heavyarmored( brick ) then
+      ball_heavyarmored_sound:play()
    end
 end
 ```
