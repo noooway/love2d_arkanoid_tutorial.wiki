@@ -67,7 +67,10 @@ only from the [Archive page](https://github.com/noooway/love2d_arkanoid_tutorial
 17. Packaging and Distribution ([draft](https://github.com/noooway/love2d_arkanoid_tutorial/wiki/Packaging-and-Distribution))
 
 <!-- -->
-**Appendix: Classes**  
-&nbsp;&nbsp;&nbsp; TBA
+**Additional Topics:**
+
+1.Appendix A: Defining Modules Using Environments  
+2.Appendix B: Classes   
+TBA
 
 [Archive](https://github.com/noooway/love2d_arkanoid_tutorial/wiki/Archive)
