@@ -50,7 +50,7 @@ Now it is necessary to work with it in the code.
 
 The first step is to load and store the images somewhere.
 A natural place to put them is a table with other properties of game objects. 
-For the Ball:
+For the ball:
 ```lua
 local ball = {}
 ball.position = vector( 200, 450 )
@@ -122,12 +122,10 @@ end
 
 We need to call it when constructing the bricks: 
 ```lua
-function Brick:new( o )
-   .....
-   o.bricktype = o.bricktype or 11
-   .....
-   o.quad = bricktype_to_quad( o.bricktype )
-   return o
+function bricks.new_brick( position, width, height, bricktype )
+   return( { .....
+             bricktype = bricktype,
+             quad = bricks.bricktype_to_quad( bricktype ) } )
 end
 ```
 The changes in the `draw` method are similar to the `Ball`-case. 
