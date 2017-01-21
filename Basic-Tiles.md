@@ -99,7 +99,7 @@ The code for the platform is essentially similar, so I won't go over it.
 
 With bricks, a situation is a bit more complicated. 
 Bricks can be of different type (brick type is encoded in the level description). 
-From this type we need to determine quad position in the tileset. 
+From this type it is necessary to determine quad position in the tileset. 
 It is reasonable to define a function for such task: it should accept a brick type and return an appropriate quad.
 
 <p align="center">
@@ -111,7 +111,7 @@ Basically, let's agree to decode brick types by two-digit number, where the firs
 The function to convert brick type to quad has the following form: 
 
 ```lua
-function Brick:bricktype_to_quad( bricktype )
+function bricks.bricktype_to_quad( bricktype )
    local row = math.floor( id / 10 )
    local col = id % 10
    local x_pos = single_tile_width * ( col - 1 )
