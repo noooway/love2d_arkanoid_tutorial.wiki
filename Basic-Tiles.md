@@ -128,22 +128,26 @@ function bricks.new_brick( position, width, height, bricktype )
              quad = bricks.bricktype_to_quad( bricktype ) } )
 end
 ```
-The changes in the `draw` method are similar to the `Ball`-case. 
+The changes in the `draw` method are similar to the `ball`-case. 
 
 Due to the change in sizes of the bricks, it is necessary to change map dimension to 8x11,
-and make some adjustments in the bricks placement in BricksContainer:
+and make some adjustments in the bricks width, height and placement:
 
 ```lua
-function BricksContainer:new( o )
-   o = o or {}
-   .....
-   o.rows = 11
-   o.columns = 8
-   o.top_left_position = vector( 47, 34 )
-   o.horizontal_distance = o.horizontal_distance or 0
-   o.vertical_distance = o.vertical_distance or 0
-   .....
-end
+local bricks = {}
+bricks.image = love.graphics.newImage( "img/800x600/bricks.png" )
+bricks.tile_width = 64
+bricks.tile_height = 32
+bricks.tileset_width = 384
+bricks.tileset_height = 160
+bricks.rows = 11
+bricks.columns = 8
+bricks.top_left_position = vector( 47, 34 )
+bricks.brick_width = bricks.tile_width
+bricks.brick_height = bricks.tile_height
+bricks.horizontal_distance = 0
+bricks.vertical_distance = 0
+.....
 ```
 
 I don't want to deal with the wall tiles now, but I adjust walls position
