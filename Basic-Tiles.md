@@ -188,7 +188,7 @@ end
 (\*1) This size and position adjustments are back-and-forth bounce process.
 Do not expect to get everything right on the first pass. 
 
-To demonstrate that everything works as expected, here is a test map with bricks of all type. 
+To demonstrate that everything works as expected, here is a test map `test_all.lua` with bricks of all type. 
 Don't forget to change the `sequence.lua` accordingly. 
 
 ```lua
