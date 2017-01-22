@@ -1,4 +1,4 @@
-In this part, I'm going to add some basic sound effects to the game.
+In this part, I'm going to add basic sound effects and music to the game.
 
 <p align="center">
 <img src="https://github.com/noooway/love2d_arkanoid_tutorial/blob/master/doc/img/2-13.png" width="500"/>
