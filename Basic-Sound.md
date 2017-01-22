@@ -24,7 +24,7 @@ For now, I'm going to add sound effects only on ball-bricks collisions and I'll 
 different sounds for collisions with different brick types.
 
 First, we need to load the sounds from a disk and initialize the audio sources.
-It is convenient to make the sources class variables, just like the tileset image.
+It is possible to make the sources local variables in the `bricks.lua` file.
 ```lua
 local bricks = {}
 .....
@@ -50,18 +50,23 @@ The sound is chosen according to the brick type.
 function bricks.brick_hit_by_ball( i, brick, shift_ball )
    if bricks.is_simple( brick ) then
       table.remove( bricks.current_level_bricks, i )
-      simple_break_sound:play()
+      simple_break_sound:play()                         --(*1)
    elseif bricks.is_armored( brick ) then
       bricks.armored_to_scrathed( brick )
-      armored_hit_sound:play()
+      armored_hit_sound:play()                          --(*2)
    elseif bricks.is_scratched( brick ) then
       bricks.scrathed_to_cracked( brick )
-      armored_hit_sound:play()
+      armored_hit_sound:play()                          --(*2)
    elseif bricks.is_cracked( brick ) then
       table.remove( bricks.current_level_bricks, i )
-      armored_break_sound:play()
+      armored_break_sound:play()                        --(*3)
    elseif bricks.is_heavyarmored( brick ) then
-      ball_heavyarmored_sound:play()
+      ball_heavyarmored_sound:play()                    --(*4)
    end
 end
 ```
+(\*1): `simple_break_sound` is played on collision of the ball with the 'simple' brick.   
+(\*2): `armored_hit_sound` if the brick was 'armored' or 'scratched'.   
+(\*3): `armored_break_sound` if the brick was 'cracked'.  
+(\*4): `ball_heavyarmored_sound` if the brick was 'heavyarmored'.  
+
