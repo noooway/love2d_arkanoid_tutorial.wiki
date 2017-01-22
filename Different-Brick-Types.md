@@ -1,6 +1,10 @@
 So far all of the bricks react on collision with the ball similarly - they disappear on the first hit. 
 In this part I'm going to add bricks, that can take several hits. 
 
+<p align="center">
+<img src="https://github.com/noooway/love2d_arkanoid_tutorial/blob/ch_2_rewrite/doc/img/2-05.png" width="500"/>
+</p>
+
 To implement different reactions, it is necessary to change the brick response on collision with the ball.
 The idea is simple: we know the type of each brick, and we need to check it in collision.
 That is, most of the changes will concern the `bricks.brick_hit_by_ball` function.
