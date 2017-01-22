@@ -70,3 +70,13 @@ end
 (\*3): `armored_break_sound` if the brick was 'cracked'.  
 (\*4): `ball_heavyarmored_sound` if the brick was 'heavyarmored'.  
 
+Speaking of music, it is also possible to find some tracks on [Freesound](https://www.freesound.org/) and [OpenGameArt](http://opengameart.org/). Another resource worth checking is [Jamendo](https://www.jamendo.com/start).
+It has a great collection of music, available for noncommercial usage. However, most tracks require a special license for commercial applications.
+
+In terms of code, similarly to the sound effects, it is necessary to load the music track from the hard disk and
+save into some source. Later, it is necessary to start to play it.
+For now, I'll use only a single background track.
+I define the source as a local variable in the `main.lua`.
+I start to play it in `love.load`. 
+Also I set it to play in a loop, so it will restart playing from the beginning.
+ 
