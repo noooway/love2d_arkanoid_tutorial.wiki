@@ -75,18 +75,15 @@ Another resource worth checking is [Jamendo](https://www.jamendo.com/start).
 It has a great collection of music, available free of charge for noncommercial applications. 
 However, most tracks require a special license for commercial usage.
 
-In terms of code, the handling of music is similar to the sound effects.
-First, it is necessary to load the track from the hard drive and save it into some source. 
-After that, it is necessary to start to play it.
-For now, I'll use only a single background track, which I set to play in a loop, 
-so it will restart from the beginning.
-I define the source as a local variable in the `main.lua`. 
+In terms of the code, the handling of music is similar to the sound effects.
+It is necessary to load the track from the hard drive, store it into some source and after that play it.
+For now, I'll use only a single background track, which I set to loop, so it will automatically restart from the beginning. The source is defined as a local variable in the `main.lua`. 
 ```lua
 local music = love.audio.newSource( "sounds/S31-Night Prowler.ogg" )
 music:setLooping( true )
 ```
 
-I start to play it in `love.load`. 
+The music starts playing in the `love.load`:  
 ```lua
 function love.load()
    .....
@@ -94,7 +91,7 @@ function love.load()
 end
 ``` 
 
-Also, when the game is paused, I pause the track and resume it when the game resumes.
+Besides, when the game is paused, I pause the track, and resume it, when the game resumes.
 ```lua
 function love.keyreleased( key, code )
    .....
@@ -111,10 +108,10 @@ function love.keyreleased( key, code )
       .....
 end
 ```
-(\*1): the music is paused on transition from "game" to "gamepaused" state.  
+(\*1): the music is paused on transition from the "game" to "gamepaused" state.  
 (\*2): the music is resumed when the game resumes.  
 
-If the game is restarted after the "gamefinished" final screen, I rewind the track to the beginning.
+If the game is restarted after the "gamefinished" final screen, the track is rewound to the beginning.
 ```lua
 function love.keyreleased( key, code )
    .....
