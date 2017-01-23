@@ -1,6 +1,6 @@
 **Current Goals**  
 1. Finish Chapter 2.  
-2. Write a version of code using classes.
+2. Write a version of code using classes.  
 3. Decide, whether to use classes for ch 3 or not.
 
 **Ideas**  
