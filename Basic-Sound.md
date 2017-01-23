@@ -23,7 +23,7 @@ a part of the [`love.audio`](https://love2d.org/wiki/love.audio) module. Each so
 For now, I'm going to add sound effects only on ball-bricks collisions and I'll use 
 different sounds for collisions with different brick types.
 
-First, we need to load the sounds from a disk and initialize the audio sources.
+First, we need to load the sounds from the disk and initialize the audio sources.
 It is possible to make the sources local variables in the `bricks.lua` file.
 ```lua
 local bricks = {}
