@@ -92,3 +92,39 @@ function love.load()
    music:play()
 end
 ``` 
+
+Also, when game is paused, I pause the track and resume it when the game resumes.
+```lua
+function love.keyreleased( key, code )
+   .....
+   elseif gamestate == "game" then
+      .....
+      elseif  key == 'escape' then
+         music:pause()                  --(*1)
+         gamestate = "gamepaused"        
+      end    
+   elseif gamestate == "gamepaused" then
+      if key == "return" then
+         gamestate = "game"
+         music:resume()                 --(*2)
+      .....
+end
+```
+(\*1): the music is paused on transition from "game" to "gamepaused" state.  
+(\*2): the music is resumed when the game resumes.  
+
+If the game is restarted from "gamefinished" I rewind the track to the beginning.
+```lua
+function love.keyreleased( key, code )
+   .....
+   elseif gamestate == "gamefinished" then
+      if key == "return" then
+         .....
+         music:rewind()                 --(*1)
+         gamestate = "game"
+      elseif key == 'escape' then
+      .....
+   end
+end
+```
+(\*1): the track is rewound. 
