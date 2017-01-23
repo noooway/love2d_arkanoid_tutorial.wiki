@@ -91,7 +91,7 @@ function love.load()
 end
 ``` 
 
-Besides, when the game is paused, I pause the track, and resume it, when the game resumes.
+When the game is paused, I pause the track, and resume it, when the game resumes.
 ```lua
 function love.keyreleased( key, code )
    .....
