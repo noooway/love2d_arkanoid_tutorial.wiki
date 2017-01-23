@@ -70,8 +70,10 @@ end
 (\*3): `armored_break_sound` if the brick was 'cracked'.  
 (\*4): `ball_heavyarmored_sound` if the brick was 'heavyarmored'.  
 
-Speaking of music, it is also possible to find some tracks on [Freesound](https://www.freesound.org/) and [OpenGameArt](http://opengameart.org/). Another resource worth checking is [Jamendo](https://www.jamendo.com/start).
-It has a great collection of music, available for noncommercial usage. However, most tracks require a special license for commercial applications.
+Now to the music. Similarly to sound effects, some good tracks can be found on [Freesound](https://www.freesound.org/) and [OpenGameArt](http://opengameart.org/). 
+Another resource worth checking is [Jamendo](https://www.jamendo.com/start).
+It has a great collection of music, available free of charge for noncommercial applications. 
+However, most tracks require a special license for commercial usage.
 
 In terms of code, similarly to the sound effects, it is necessary to load the music track from the hard disk and
 save into some source. Later, it is necessary to start to play it.
