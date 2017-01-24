@@ -15,7 +15,7 @@ local lives_display = {}
 lives_display.lives = 5
 ```
 
-The `update` function is empty, the `draw` displays 
+The `update` function is empty, `draw` displays 
 the remaining lives in the bottom-right corner of the screen
 defined by `lives_display.position = vector( 680, 500 )`.
 ```lua
@@ -24,8 +24,8 @@ end
 
 function lives_display.draw()
    love.graphics.print( "Lives: " .. tostring( lives_display.lives ),
-			lives_display.position.x,
-			lives_display.position.y )
+                        lives_display.position.x,
+                        lives_display.position.y )
 end
 ```
 
@@ -38,7 +38,7 @@ local collisions = require "collisions"
 .....
 ```
 
-After that it is necessary to make changes in the `love.draw()` callback to 
+After that, it is necessary to make changes in the `love.draw()` callback to 
 display the lives counter:
 ```lua
 function love.draw()
@@ -61,21 +61,22 @@ end
 I make similar changes to `love.update` even though the `lives_display.update` does nothing.
 
 Now to the lives decreasing.
-It is possible to implement it by monitoring the ball collision with the existing bottom wall. 
-Alternatively we can just monitor ball y-coordinate: if it becomes greater than screen height, we remove the ball. 
+It is possible to implement it by monitoring the ball collision with the currently existing bottom wall. 
+Alternatively it is possible to monitor ball y-coordinate: 
+if it becomes greater than screen height, the ball is considered lost. 
 I'll use the second method and remove the bottom wall.
 
 ```lua
 function ball.update( dt )
    ball.position = ball.position + ball.speed * dt
-   ball.check_escape_from_screen()
+   ball.check_escape_from_screen()                   --(*1)
 end
 
 function ball.check_escape_from_screen()
    local x, y = ball.position:unpack()
    local ball_top = y - ball.radius
    if ball_top > love.graphics.getHeight() then
-      ball.escaped_screen = true
+      ball.escaped_screen = true                     --(*2)
    end
 end
 
@@ -86,6 +87,9 @@ function walls.construct_walls()
    walls.current_level_walls["top"] = top_wall
 end
 ```
+(\*1): ball presence on the screen is checked each update cycle.  
+(\*2): if ball goes through the bottom border of the screen, a corresponding flag is raised.
+This flag is monitored by `check_no_more_balls` function defined further.  
 
 If the ball leaves the screen, lives counter is decreased.
 If the amount of remaining lives drops below zero, the game is switched to gameover screen.
