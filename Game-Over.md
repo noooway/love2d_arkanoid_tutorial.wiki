@@ -116,14 +116,9 @@ function lives_display.lose_life()
 end
 ```
 
-The GameOver gamestate is similar to the "Game Paused" state, except the 'Game Over!' message
-and reaction on 'Enter' key: the game is restarted from the first level and there is no need 
-to pass back the `game_objects` table.
+The "gameover" gamestate is similar to the "gamepaused" state, except the "Game Over!" message
+and reaction on 'Enter' key: the game is restarted from the first level.
 ```lua
-function gameover:enter( previous_state, ... )
-   game_objects = ...
-end
-
 function gameover:update( dt )
 end
 
@@ -145,5 +140,16 @@ function gameover:keyreleased( key, code )
    elseif  key == 'escape' then
       love.event.quit()
    end    
+end
+
+function restart_from_first_level()
+   levels.current_level = 1
+   level = levels.require_current_level()
+   bricks.clear_current_level_bricks()
+   bricks.construct_level( level )
+   ball.reposition()
+   lives_display.reset()
+   music:rewind()
+   gamestate = "game"   
 end
 ```
