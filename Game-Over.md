@@ -92,13 +92,13 @@ end
 This flag is monitored by `check_no_more_balls` function defined further.  
 
 If the ball leaves the screen, lives counter is decreased.
-If the amount of remaining lives drops below zero, the game is switched to gameover screen.
+If the amount of remaining lives drops below zero, the game switches to gameover screen.
 ```lua
 function love.update( dt )
    .....
    elseif gamestate == "game" then
       .....
-      check_no_more_balls( ball, lives_display )
+      check_no_more_balls( ball, lives_display )       --(*1)
       switch_to_next_level( bricks, ball, levels )
    elseif gamestate == "gamepaused" then
    .....
@@ -119,6 +119,8 @@ function lives_display.lose_life()
    lives_display.lives = lives_display.lives - 1
 end
 ```
+(\*1): `check_no_more_balls` monitors `ball.escaped_screen` flag.  
+(\*2):
 
 The "gameover" gamestate is similar to the "gamepaused" state, except the "Game Over!" message
 and reaction on 'Enter' key: the game is restarted from the first level.
