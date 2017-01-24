@@ -8,7 +8,6 @@ The mechanics is simple: it is necessary to add a lives counter
 and remove one life if the ball escapes through the bottom border of the screen. 
 If the amount of lives becomes less than zero, the game over screen is shown.
 
-The first thing is how to store the lives.
 I define a separate table `lives_display`, similar to the `ball` and the `platform`. 
 The lives are stored in the `lives` field; on start there are 5 of them.
 ```lua
@@ -30,30 +29,36 @@ function lives_display.draw()
 end
 ```
 
-The new `LivesDisplay` instance is created in the `game:enter`.
-(don't forget to require the new class).
+The `lives_display` has to be required from the `main.lua`:
 ```lua
-function game:enter( previous_state, ... )
-   args = ...
-   .....
-   level_filename = "levels/" .. level_sequence.sequence[ level_counter ]
-   level = args.level or require( level_filename )
-   lives_display = args.lives_display or LivesDisplay:new()
-   collider = args.collider or HC.new()
-   .....
-end
+.....
+local walls = require "walls"
+local lives_display = require "lives_display"
+local collisions = require "collisions"
+.....
 ```
 
-It is also necessary to make changes in the `game:draw()` callback to display the lives counter:
+After that it is necessary to make changes in the `love.draw()` callback to 
+display the lives counter:
 ```lua
-function game:draw()
-   ball:draw()
-   platform:draw()
-   bricks_container:draw()
-   walls_container:draw()
-   lives_display:draw()
+function love.draw()
+   .....
+   elseif gamestate == "game" then
+      .....
+      walls.draw()
+      lives_display.draw()                 --(*1)
+   elseif gamestate == "gamepaused" then
+      .....
+      lives_display.draw()                 --(*1)
+      love.graphics.print(
+         "Game is paused. Press Enter to continue or Esc to quit",
+         50, 50)
+   elseif 
+   .....
 end
 ```
+(\*1): lives counter is displayed in the "game" and "gamepaused" states.  
+I make similar changes to `love.update` even though the `lives_display.update` does nothing.
 
 Now to the lives decreasing.
 It is possible to implement it by monitoring the ball collision with the existing bottom wall. 
