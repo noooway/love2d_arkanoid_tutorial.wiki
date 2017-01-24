@@ -66,65 +66,53 @@ Alternatively we can just monitor ball y-coordinate: if it becomes greater than 
 I'll use the second method and remove the bottom wall.
 
 ```lua
-function Ball:update( dt, platform )
-   self.position = self.position + self.speed * dt
-   self.collider_shape:moveTo( self.position:unpack() )
-   self:check_escape_from_screen()
+function ball.update( dt )
+   ball.position = ball.position + ball.speed * dt
+   ball.check_escape_from_screen()
 end
 
-function Ball:check_escape_from_screen()
-   local x, y = self.position:unpack()
-   local ball_top = y - self.radius
+function ball.check_escape_from_screen()
+   local x, y = ball.position:unpack()
+   local ball_top = y - ball.radius
    if ball_top > love.graphics.getHeight() then
-      self.to_destroy = true
+      ball.escaped_screen = true
    end
 end
 
-function WallsContainer:new( o )
+function walls.construct_walls()
    .....
-   o.walls.left = left_wall
-   o.walls.right = right_wall
-   o.walls.top = top_wall
-   return o
+   walls.current_level_walls["left"] = left_wall
+   walls.current_level_walls["right"] = right_wall
+   walls.current_level_walls["top"] = top_wall
 end
 ```
 
-If the ball leaves the screen, we decrease the lives counter.
-If the amount of remaining lives drops below zero, we switch to gameover screen.
+If the ball leaves the screen, lives counter is decreased.
+If the amount of remaining lives drops below zero, the game is switched to gameover screen.
 ```lua
-function game:update( dt )
-   ball:update( dt )
+function love.update( dt )
    .....
-   check_no_more_balls()
-   switch_to_next_level()
+   elseif gamestate == "game" then
+      .....
+      check_no_more_balls( ball, lives_display )
+      switch_to_next_level( bricks, ball, levels )
+   elseif gamestate == "gamepaused" then
+   .....
 end
 
-function check_no_more_balls()
-   if ball.to_destroy then
-      ball:destroy()
-      lives_display:lose_life()
-      if lives < 0 then
-         platform:destroy()
-         bricks_container:destroy()
-         walls_container:destroy()
-         Gamestate.switch( gameover,
-                           { level_sequence = level_sequence,
-                             level_counter = level_counter,
-                             level = level,
-                             collider = collider,
-                             lives_display = lives_display,
-                             ball = ball,
-                             platform = platform,
-                             walls_container = walls_container,
-                             bricks_container = bricks_container } )
+function check_no_more_balls( ball )
+   if ball.escaped_screen then
+      lives_display.lose_life()      
+      if lives_display.lives < 0 then
+         gamestate = "gameover"
       else
-         ball = Ball:new( { collider = collider } )      
+         ball.reposition()       
       end
    end
 end
 
-function LivesDisplay:lose_life()
-   self.lives = self.lives - 1
+function lives_display.lose_life()
+   lives_display.lives = lives_display.lives - 1
 end
 ```
 
