@@ -128,30 +128,41 @@ some lives, the ball is repositioned; if there are none, "gameover" state is act
 The "gameover" gamestate is similar to the "gamepaused" state, except the "Game Over!" message
 and reaction on "Enter" key: the game restars from the first level.
 ```lua
-function gameover:update( dt )
+function love.update( dt )
+   .....
+   elseif gamestate == "gameover" then        --(*1)
+   elseif gamestate == "gamefinished" then
+   .....
 end
 
-function gameover:draw()
-   for _,obj in pairs( game_objects ) do
-      if type(obj) == "table" and obj.draw then
-         obj:draw()
-      end
-   end
-   self:cast_shadow()
-   love.graphics.print(
-      "Game over. Press Enter to continue or Esc to quit",
-      50, 50)
+function love.draw()
+   .....
+   elseif gamestate == "gameover" then        --(*2)
+      ball.draw()
+      platform.draw()
+      bricks.draw()
+      walls.draw()
+      lives_display.draw()
+      love.graphics.print(
+         "Game Over. Press Enter to restart or Esc to quit",
+         50, 50)
+   elseif gamestate == "gamefinished" then
+   .....
 end
 
-function gameover:keyreleased( key, code )
-   if key == 'return' then      
-      Gamestate.switch( game, { level_counter = 1 } )
-   elseif  key == 'escape' then
-      love.event.quit()
-   end    
+function love.keyreleased( key, code )
+   .....
+   elseif gamestate == "gameover" then
+      if key == "return" then
+         restart_from_first_level()            --(*3)
+      elseif key == 'escape' then
+         love.event.quit()
+      end    
+   elseif gamestate == "gamefinished" then
+   .....
 end
 
-function restart_from_first_level()
+function restart_from_first_level()            --(*4)
    levels.current_level = 1
    level = levels.require_current_level()
    bricks.clear_current_level_bricks()
@@ -162,3 +173,9 @@ function restart_from_first_level()
    gamestate = "game"   
 end
 ```
+(\*1): `update` part of "gameover" is empty.
+(\*2): in the `draw` part, a "Game Over" message and all the game objects are displayed.
+(\*3): on "Enter", the game restarts from the first level.  
+(\*4): to restart the game, it is necessary to set level counter to 1, clear remaining bricks
+and construct them anew from the first map, reposition the ball, reset lives counter and 
+rewind the music.       
