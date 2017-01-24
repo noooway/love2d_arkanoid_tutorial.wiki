@@ -8,28 +8,25 @@ The mechanics is simple: it is necessary to add a lives counter
 and remove one life if the ball escapes through the bottom part of the screen. 
 If the amount of lives becomes less than zero, the game over screen is shown.
 
-The first thing is a how to store the lives.
-I define a separate class for this.
+The first thing is how to store the lives.
+I define a separate table `lives_display`, similar to the `ball` and the `platform`. 
 The lives are stored in the `lives` field; on start there are 5 of them.
 ```lua
-function LivesDisplay:new( o )
-   .....
-   o.name = o.name or "lives_display"
-   o.position = o.position or vector( 680, 500 )
-   o.lives = o.lives or 5
-   return o
-end
+local lives_display = {}
+lives_display.lives = 5
 ```
-The `update` method is empty, the `draw` method displays 
-remaining lives in the bottom-right corner of the screen.
+
+The `update` function is empty, the `draw` displays 
+the remaining lives in the bottom-right corner of the screen
+defined by `lives_display.position = vector( 680, 500 )`.
 ```lua
-function LivesDisplay:update( dt )
+function lives_display.update( dt )
 end
 
-function LivesDisplay:draw()
-   love.graphics.print( "Lives: " .. tostring( self.lives ),
-                        self.position.x,
-                        self.position.y )
+function lives_display.draw()
+   love.graphics.print( "Lives: " .. tostring( lives_display.lives ),
+			lives_display.position.x,
+			lives_display.position.y )
 end
 ```
 
