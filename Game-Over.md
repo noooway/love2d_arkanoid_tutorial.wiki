@@ -84,12 +84,13 @@ function walls.construct_walls()
    .....
    walls.current_level_walls["left"] = left_wall
    walls.current_level_walls["right"] = right_wall
-   walls.current_level_walls["top"] = top_wall
+   walls.current_level_walls["top"] = top_wall       --(*3)
 end
 ```
 (\*1): ball presence on the screen is checked each update cycle.  
 (\*2): if ball goes through the bottom border of the screen, a corresponding flag is raised.
 This flag is monitored by `check_no_more_balls` function defined further.  
+(\*3): bottom wall is not created.  
 
 If the ball leaves the screen, lives counter is decreased.
 If the amount of remaining lives drops below zero, the game switches to gameover screen.
@@ -106,7 +107,7 @@ end
 
 function check_no_more_balls( ball, lives_display )
    if ball.escaped_screen then
-      lives_display.lose_life()      
+      lives_display.lose_life()                        --(*2)
       if lives_display.lives < 0 then
          gamestate = "gameover"
       else
@@ -115,12 +116,14 @@ function check_no_more_balls( ball, lives_display )
    end
 end
 
-function lives_display.lose_life()
+function lives_display.lose_life()                     --(*3)
    lives_display.lives = lives_display.lives - 1
 end
 ```
 (\*1): `check_no_more_balls` monitors `ball.escaped_screen` flag.  
-(\*2):
+(\*2): if the ball is lost, lives counter is decreased. If there are still
+some lives, the ball is repositioned; if there are none, "gameover" state is activated.  
+(\*3): function to decrease lives counter.  
 
 The "gameover" gamestate is similar to the "gamepaused" state, except the "Game Over!" message
 and reaction on 'Enter' key: the game is restarted from the first level.
