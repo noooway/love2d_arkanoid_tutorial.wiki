@@ -100,7 +100,7 @@ function love.update( dt )
    .....
 end
 
-function check_no_more_balls( ball )
+function check_no_more_balls( ball, lives_display )
    if ball.escaped_screen then
       lives_display.lose_life()      
       if lives_display.lives < 0 then
