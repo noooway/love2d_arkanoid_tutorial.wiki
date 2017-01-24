@@ -6,7 +6,7 @@ So far, one important component has been missing - the game over condition.
 
 The mechanics is simple: it is necessary to add a lives counter 
 and remove one life if the ball escapes through the bottom part of the screen. 
-If the amount of lives becomes less than zero, we show the game over screen.
+If the amount of lives becomes less than zero, the game over screen is shown.
 
 The first thing is a how to store the lives.
 I define a separate class for this.
