@@ -4,8 +4,8 @@ So far, one important component has been missing - the game over condition.
 <img src="https://github.com/noooway/love2d_arkanoid_tutorial/blob/ch_2_rewrite/doc/img/2-07.png" width="500"/>
 </p>
 
-The mechanics is simple.
-We need to add a lives counter and remove one life if the ball escapes through the bottom part of the screen. 
+The mechanics is simple: it is necessary to add a lives counter 
+and remove one life if the ball escapes through the bottom part of the screen. 
 If the amount of lives becomes less than zero, we show the game over screen.
 
 The first thing is a how to store the lives.
