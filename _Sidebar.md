@@ -69,8 +69,9 @@ only from the [Archive page](https://github.com/noooway/love2d_arkanoid_tutorial
 <!-- -->
 **Additional Topics:**
 
-1.Appendix A: Defining Modules Using Environments  
-2.Appendix B: Classes   
+1. Appendix A: Defining Modules Using Environments  
+2. Appendix B-1: Intro to Classes 
+3. Appendix B-2: Chapter 2 Using Classes.  
 TBA
 
 [Archive](https://github.com/noooway/love2d_arkanoid_tutorial/wiki/Archive)
