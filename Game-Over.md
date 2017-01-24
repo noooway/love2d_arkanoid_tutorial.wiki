@@ -126,7 +126,7 @@ some lives, the ball is repositioned; if there are none, "gameover" state is act
 (\*3): function to decrease lives counter.  
 
 The "gameover" gamestate is similar to the "gamepaused" state, except the "Game Over!" message
-and reaction on 'Enter' key: the game is restarted from the first level.
+and reaction on "Enter" key: the game restars from the first level.
 ```lua
 function gameover:update( dt )
 end
