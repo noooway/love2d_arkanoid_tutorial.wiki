@@ -5,7 +5,7 @@ Collisions are the part of the game, where a good piece of it's logic resigns.
 I'm going to start from some basic things and deal with collision detection first. 
 
 <p align="center">
-<img src="https://github.com/noooway/love2d_arkanoid_tutorial/blob/master/doc/img/05.png" width="500"/>
+<img src="https://github.com/noooway/love2d_arkanoid_tutorial/blob/c5d74506af9d4e5b1f8023470f7c98b9cff9fdbe/doc/img/05.png" width="500"/>
 </p>
 
 It is possible to code an overlap-checking from scratch.
