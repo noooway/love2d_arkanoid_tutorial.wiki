@@ -1,7 +1,7 @@
 So far, one important part has been missing - the game over condition.
 
 <p align="center">
-<img src="https://github.com/noooway/love2d_arkanoid_tutorial/blob/master/doc/img/2-14.png" width="500"/>
+<img src="https://github.com/noooway/love2d_arkanoid_tutorial/blob/c5d74506af9d4e5b1f8023470f7c98b9cff9fdbe/doc/img/2-14.png" width="500"/>
 </p>
 
 The mechanics is simple.
