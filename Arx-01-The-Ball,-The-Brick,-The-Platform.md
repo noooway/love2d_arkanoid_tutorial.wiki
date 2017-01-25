@@ -7,7 +7,7 @@ a number of bricks that the player has to break, and a ball bouncing back and fo
 Let's start from getting them on a screen, so there is something to play with.
 
 <p align="center">
-<img src="https://github.com/noooway/love2d_arkanoid_tutorial/blob/master/doc/img/01.png" width="500"/>
+<img src="https://github.com/noooway/love2d_arkanoid_tutorial/blob/c5d74506af9d4e5b1f8023470f7c98b9cff9fdbe/doc/img/01.png" width="500"/>
 </p>
 
 As the LÖVE [hamster ball demo](https://love2d.org/wiki/Tutorial:Hamster_Ball) tells us,
