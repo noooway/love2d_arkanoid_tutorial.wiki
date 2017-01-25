@@ -2,7 +2,7 @@ In this part, I want to improve the graphical representation of the game objects
 An idea is to associate each game object with a certain image and use it instead of the circles and rectangles.
 
 <p align="center">
-<img src="https://github.com/noooway/love2d_arkanoid_tutorial/blob/ch_2_rewrite/doc/img/2-04.png" width="500"/>
+<img src="https://github.com/noooway/love2d_arkanoid_tutorial/blob/master/doc/img/2-04.png" width="500"/>
 </p>
 
 LÖVE has several functions in the [love.graphics](https://love2d.org/wiki/love.graphics) module, which allow to load and display images on the screen. 
