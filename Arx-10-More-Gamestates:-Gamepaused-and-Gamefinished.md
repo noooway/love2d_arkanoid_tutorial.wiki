@@ -3,7 +3,7 @@ The first one is activated, when, say, an "Esc" key is pressed, and the second o
 Besides, I also want introduce certain modifications to the already defined "game" and "menu" states.
 
 <p align="center">
-<img src="https://github.com/noooway/love2d_arkanoid_tutorial/blob/master/doc/img/10.png" width="500"/>
+<img src="https://github.com/noooway/love2d_arkanoid_tutorial/blob/c5d74506af9d4e5b1f8023470f7c98b9cff9fdbe/doc/img/10.png" width="500"/>
 </p>
 
 The "gamefinished" state is mostly similar to the current "menu" except for 
