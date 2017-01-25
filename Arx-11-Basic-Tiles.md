@@ -2,7 +2,7 @@ In this part, I want to improve the graphical representation of the game objects
 An idea is to associate each game object with a certain image and use it instead of the circles and rectangles.
 
 <p align="center">
-<img src="https://github.com/noooway/love2d_arkanoid_tutorial/blob/master/doc/img/11.png" width="500"/>
+<img src="https://github.com/noooway/love2d_arkanoid_tutorial/blob/c5d74506af9d4e5b1f8023470f7c98b9cff9fdbe/doc/img/11.png" width="500"/>
 </p>
 
 LÖVE has several functions in the [love.graphics](https://love2d.org/wiki/love.graphics) module, which allow to load and display images on the screen. 
@@ -99,7 +99,7 @@ From this type we need to determine quad position in the tileset.
 It is reasonable to define a function for such task: it should accept a brick type and return an appropriate quad.
 
 <p align="center">
-<img src="https://github.com/noooway/love2d_arkanoid_tutorial/blob/master/2-11_BasicTiles/img/800x600/bricks.png" width="300"/>
+<img src="https://github.com/noooway/love2d_arkanoid_tutorial/blob/c5d74506af9d4e5b1f8023470f7c98b9cff9fdbe/2-11_BasicTiles/img/800x600/bricks.png" width="300"/>
 </p>
 
 We have bricks of different hardness and color, arranged in a table-like structure in our tileset. 
