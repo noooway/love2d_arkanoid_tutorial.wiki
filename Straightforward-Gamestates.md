@@ -3,7 +3,7 @@ These different game modes are called gamestates.
 In this part, a simple implementation for such functionality is discussed. 
 
 <p align="center">
-<img src="https://github.com/noooway/love2d_arkanoid_tutorial/blob/ch_2_rewrite/doc/img/2-03.png" width="500"/>
+<img src="https://github.com/noooway/love2d_arkanoid_tutorial/blob/master/doc/img/2-03.png" width="500"/>
 </p>
 
 I'm going to define 4 gamestates: "menu", "game", "gamepaused" and "gamefinished".
