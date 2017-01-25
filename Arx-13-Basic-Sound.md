@@ -1,7 +1,7 @@
 In this part, I'm going to add some basic sound effects to the game.
 
 <p align="center">
-<img src="https://github.com/noooway/love2d_arkanoid_tutorial/blob/master/doc/img/2-13.png" width="500"/>
+<img src="https://github.com/noooway/love2d_arkanoid_tutorial/blob/c5d74506af9d4e5b1f8023470f7c98b9cff9fdbe/doc/img/2-13.png" width="500"/>
 <br>
 Audacity - a free audio editor and recorder.
 </p>
