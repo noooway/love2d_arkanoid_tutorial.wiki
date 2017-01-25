@@ -32,11 +32,19 @@ Basic programming experience is assumed.
 Familiarity with Lua and LÖVE is beneficial but not necessary.
 Some non-obvious Lua idioms are briefly explained.
 
+The code can be downloaded using `git` 
+```
+cd /your-path/
+git clone https://github.com/noooway/love2d_arkanoid_tutorial
+```
+or by using github's "Clone or download" -> "Download ZIP" button.
+
 Each step can be run with the LÖVE interpreter by issuing a `love` 
 command followed by the folder name, for example
-
-    cd /your-path/love2d_arkanoid_tutorial
-    love 1-01_TheBallTheBrickThePlatform 
+```
+cd /your-path/love2d_arkanoid_tutorial
+love 1-01_TheBallTheBrickThePlatform 
+```
 
 One last thing before we start: feedback is crucial.
 If you have any critique, suggestions, improvements or just any other ideas, let me know. 
