@@ -2,7 +2,7 @@ While we are talking about splitting the code, I also want to move level definit
 This is not immediately necessary, but will become convenient later, when the amount of levels will grow.
 
 <p align="center">
-<img src="https://github.com/noooway/love2d_arkanoid_tutorial/blob/ch_2_rewrite/doc/img/2-02.png" width="500"/>
+<img src="https://github.com/noooway/love2d_arkanoid_tutorial/blob/master/doc/img/2-02.png" width="500"/>
 </p>
 
 The files with the levels descriptions will be kept at the `levels` folder.
