@@ -3,7 +3,7 @@ We'll need an array of some kind to store them.
 In fact, it turns out to be more convenient to create a specialized class for this task — `BricksContainer`.
 
 <p align="center">
-<img src="https://github.com/noooway/love2d_arkanoid_tutorial/blob/master/doc/img/04.png" width="500"/>
+<img src="https://github.com/noooway/love2d_arkanoid_tutorial/blob/c5d74506af9d4e5b1f8023470f7c98b9cff9fdbe/doc/img/04.png" width="500"/>
 </p>
 
 `BricksContainer` is going to serve two basic purposes.
