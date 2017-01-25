@@ -173,9 +173,9 @@ function restart_from_first_level()            --(*4)
    gamestate = "game"   
 end
 ```
-(\*1): `update` part of "gameover" is empty.
-(\*2): in the `draw` part, a "Game Over" message and all the game objects are displayed.
-(\*3): on "Enter", the game restarts from the first level.  
+(\*1): `update` part of "gameover" is empty.  
+(\*2): in the `draw` part, a "Game Over" message and all the game objects are displayed.  
+(\*3): on "Enter", the game restarts from the first level.   
 (\*4): to restart the game, it is necessary to set level counter to 1, clear remaining bricks
 and construct them anew from the first map, reposition the ball, reset lives counter and 
 rewind the music.       
