@@ -23,29 +23,6 @@
 7. [Game Over](https://github.com/noooway/love2d_arkanoid_tutorial/wiki/Game-Over)
 
 <!-- -->
-
-**Deprecated** *Chapter 2: Maintainable Code*  
-Material in this chapter is considered deprecated.
-After the "Chapter 2: Common Features" is finished, this chapter will be removed from the TOC and will be accessible 
-only from the [Archive page](https://github.com/noooway/love2d_arkanoid_tutorial/wiki/Archive).
-
-
-1. [The Ball, The Brick, The Platform](https://github.com/noooway/love2d_arkanoid_tutorial/wiki/Arx-01-The-Ball,-The-Brick,-The-Platform)
-2. [Splitting Code into Several Files](https://github.com/noooway/love2d_arkanoid_tutorial/wiki/Arx-02-Splitting-Code-into-Several-Files)
-3. [Classes](https://github.com/noooway/love2d_arkanoid_tutorial/wiki/Arx-03-Classes)
-4. [Other Bricks and The Walls (Container Classes)](https://github.com/noooway/love2d_arkanoid_tutorial/wiki/Arx-04-Container-Classes)
-5. [Detecting Collisions](https://github.com/noooway/love2d_arkanoid_tutorial/wiki/Arx-05-Detecting-Collisions)
-6. [Resolving Collisions](https://github.com/noooway/love2d_arkanoid_tutorial/wiki/Arx-06-Resolving-Collisions)
-7. [Loading Level From External File](https://github.com/noooway/love2d_arkanoid_tutorial/wiki/Arx-07-Loading-Level-From-External-File)
-8. [Changing Levels](https://github.com/noooway/love2d_arkanoid_tutorial/wiki/Arx-08-Changing-Levels)
-9. [Basic Gamestates: Game and Menu](https://github.com/noooway/love2d_arkanoid_tutorial/wiki/Arx-09-Basic-Gamestates:-Game-and-Menu)
-10. [More Gamestates: Gamepaused and Gamefinished](https://github.com/noooway/love2d_arkanoid_tutorial/wiki/Arx-10-More-Gamestates:-Gamepaused-and-Gamefinished)
-11. [Basic Tiles](https://github.com/noooway/love2d_arkanoid_tutorial/wiki/Arx-11-Basic-Tiles)
-12. [Different Brick Types](https://github.com/noooway/love2d_arkanoid_tutorial/wiki/Arx-12-Different-Brick-Types)  
-13. [Basic Sound](https://github.com/noooway/love2d_arkanoid_tutorial/wiki/Arx-13-Basic-Sound)
-14. [Game Over](https://github.com/noooway/love2d_arkanoid_tutorial/wiki/Arx-14-Game-Over)
-
-<!-- -->
  **Chapter 3: Getting to the Finish Line**
 
 1. Spawning Bonuses ([draft](https://github.com/noooway/love2d_arkanoid_tutorial/wiki/Spawning-Bonuses))
