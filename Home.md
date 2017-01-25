@@ -18,7 +18,7 @@ without relying too much on any external libraries or advanced language features
 I'm deliberately going to try to make 
 articles in this chapter short, only sketching a general idea of what is going on.
 
-**Appendix** demonstrates some additional topics, such as how to use environment to 
+**Appendices** demonstrate some additional topics, such as how to use environment to 
 define lua modules, classes, and so on.
 
 I realize that the length of the tutorial - almost 30 parts -
