@@ -1,7 +1,7 @@
 The next thing I want to show is how to load levels from external files and how to switch between the levels.
 
 <p align="center">
-<img src="https://github.com/noooway/love2d_arkanoid_tutorial/blob/master/doc/img/07.png" width="500"/>
+<img src="https://github.com/noooway/love2d_arkanoid_tutorial/blob/c5d74506af9d4e5b1f8023470f7c98b9cff9fdbe/doc/img/07.png" width="500"/>
 </p>
 
 A common situation is to have a separate file for each level or each distinct location in your game.
