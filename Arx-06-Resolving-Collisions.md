@@ -2,7 +2,7 @@ Ok, we can detect collisions.
 Now it's time to deal with how our objects react on them, i.e. with the collision resolution.
 
 <p align="center">
-<img src="https://github.com/noooway/love2d_arkanoid_tutorial/blob/master/doc/img/06.png" width="500"/>
+<img src="https://github.com/noooway/love2d_arkanoid_tutorial/blob/c5d74506af9d4e5b1f8023470f7c98b9cff9fdbe/doc/img/06.png" width="500"/>
 </p>
 
 In our current setting we have 4 types of collisions: ball-brick, ball-wall, ball-platform, and platform-wall.
