@@ -17,6 +17,7 @@ without relying too much on any external libraries or advanced language features
 **Chapter 3** proceeds to add details to achieve a full-featured game. 
 I'm deliberately going to try to make 
 articles in this chapter short, only sketching a general idea of what is going on.
+*Warning: the code for this chapter requires major rewrite.*
 
 **Appendices** demonstrate some additional topics, such as how to use environments to 
 define Lua modules, classes, and so on.
