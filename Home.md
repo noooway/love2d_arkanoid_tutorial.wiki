@@ -19,7 +19,7 @@ I'm deliberately going to try to make
 articles in this chapter short, only sketching a general idea of what is going on.
 *Warning: the code for this chapter requires major rewrite.*
 
-**Appendices** demonstrate some additional topics, such as how to use environments to 
+**Appendices** - which are not written yet :) - demonstrate some additional topics, such as how to use environments to 
 define Lua modules, classes, and so on.
 
 I realize that the length of the tutorial - almost 30 parts -
