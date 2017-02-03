@@ -30,7 +30,24 @@ function state_event( func_name, ... )
 end
 ```
 
+After that, in the `main.lua`
+```lua
+function love.update( dt )
+   state_event( "update", dt )
+end
 
+function love.draw()
+   state_event( "draw" )
+end
+
+function love.keyreleased( key, code )
+   state_event( "keyreleased", key, code )
+end
+
+function love.quit()
+  print("Thanks for playing! Come back soon!")
+end
+```
 
 
 
