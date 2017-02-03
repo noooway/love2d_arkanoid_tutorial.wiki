@@ -141,5 +141,12 @@ end
 return game
 ```
 
+There are several minor subtleties.
+First one regards the requiring of "gamestates" module. 
+`gamestate` variable is local to this module. 
+Because of that, each time this module is going to be required, the new `gamestate` variable going
+to be created. We don't need this. Therefore, `gamestate` module is required only in the `main.lua`. 
+And it is required before any other gamestates.
+
 
 
