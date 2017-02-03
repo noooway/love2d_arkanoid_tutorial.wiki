@@ -202,5 +202,65 @@ function gamepaused.exit()
 end
 ```
 
+Fourth.
+The "game" gamestate is entered from the "menu", "gamefinished" and "gamepaused" states.
+When it is entered the first time, it is convenient to construct the walls, because they
+do not change during the game.
+```lua
+function game.load( ... )
+   walls.construct_walls()
+end
+```
 
+When "game" is entered from the "menu" or from the "gamefinished" it should start from
+the first level. When it is resumed from the "gamepaused", it should continue from the point
+where it stopped. It is convenient to pass the level number into `game.enter` as an optional argument.
+If it is present, corresponding level is loaded. If it is missing, it is assumed that all objects are
+already in place and it is safe to continue:
+```lua
+function game.enter( ... )
+   args = ...
+   if args.current_level then
+      levels.current_level = args.current_level
+      local level = levels.require_current_level()
+      bricks.construct_level( level )      
+      ball.reposition()   
+   end      
+end
+```
 
+Using such an approach, transitions from the "menu" and "gamefinished" are
+```lua
+function menu.keyreleased( key, code )
+   if key == "return" then
+      set_state( game, { current_level = 1 } )
+   elseif key == 'escape' then
+      love.event.quit()
+   end    
+end
+
+function gamefinished.keyreleased( key, code )
+   if key == "return" then
+      set_state( game, { current_level = 1 } )
+   elseif key == 'escape' then
+      love.event.quit()
+   end    
+end
+```
+
+Is is also convenient to use it to switch between the levels:
+```lua
+function game.switch_to_next_level( bricks, ball, levels )
+   if bricks.no_more_bricks then
+      if levels.current_level < #levels.sequence then
+	 set_state( game, { current_level = levels.current_level + 1 } )
+	 --levels.current_level = levels.current_level + 1
+	 -- level = levels.require_current_level()
+	 -- bricks.construct_level( level )
+	 -- ball.reposition()
+      else
+	 set_state( gamefinished )
+      end
+   end
+end
+``` 
