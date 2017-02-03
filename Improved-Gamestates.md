@@ -49,7 +49,31 @@ function love.quit()
 end
 ```
 
+After that, each gamestate can be moved into a separate file.
+For example, the "menu" state:
+```lua
+--local gamestate = require "gamestate"
 
+local menu = {}
+
+function menu.update( dt )
+end
+
+function menu.draw()
+   love.graphics.print("Menu gamestate. Press Enter to continue.",
+		       280, 250)
+end
+
+function menu.keyreleased( key, code )
+   if key == "return" then
+      set_state( game, {} )
+   elseif key == 'escape' then
+      love.event.quit()
+   end    
+end
+
+return menu
+```
 
 
 
