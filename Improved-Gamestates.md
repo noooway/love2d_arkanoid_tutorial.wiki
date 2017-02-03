@@ -165,5 +165,42 @@ gamepaused = require "gamepaused"
 gamefinished = require "gamefinished"
 ```
 
+Third.
+In the "gamepaused" state the ball, the platform, the bricks are not available.
+It is necessary to pass them as arguments in the `set_state` call.
+```lua
+function game.keyreleased( key, code )
+   .....
+   elseif  key == 'escape' then
+      set_state( gamepaused, { ball, platform, bricks, walls } )
+   end    
+end
+```
+
+In the `gamepaused.lua` it is necessary to store the received game objects somewhere. 
+I use `local game_objects` variable, available to the whole module.
+```lua
+local game_objects = {}
+
+function gamepaused.enter( ... )
+   game_objects = ...
+end
+
+function gamepaused.draw()
+   for _, obj in pairs( game_objects ) do
+      if type(obj) == "table" and obj.draw then
+	 obj.draw()
+      end
+   end
+   love.graphics.print(
+      "Game is paused. Press Enter to continue or Esc to quit",
+      50, 50)
+end
+
+function gamepaused.exit()
+   game_objects = nil 
+end
+```
+
 
 
