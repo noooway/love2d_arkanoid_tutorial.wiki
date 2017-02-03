@@ -148,5 +148,22 @@ Because of that, each time this module is going to be required, the new `gamesta
 to be created. We don't need this. Therefore, `gamestate` module is required only in the `main.lua`. 
 And it is required before any other gamestates.
 
+Second. 
+In menu there is a line to switch to the "game" gamestate: `set_state( game, {} )`. 
+`game` is just an ordinary variable. If it is not defined at the moment of requiring the 
+`menu.lua` it's value will be `nil`. But to correctly switch gamestates it is necessary that 
+it pointed to the table `game` containing all the gamefunctions. To avoid such situation,
+it is necessary to declare table corresponding to gamestates in advance and only then require them.
+```lua
+menu = {}
+game = {}
+gamepaused = {}
+gamefinished = {}
+menu = require "menu"
+game = require "game"
+gamepaused = require "gamepaused"
+gamefinished = require "gamefinished"
+```
+
 
 
