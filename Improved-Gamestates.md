@@ -55,8 +55,6 @@ end
 After that, each gamestate can be moved into a separate file.
 For example, the "menu" state:
 ```lua
---local gamestate = require "gamestate"
-
 local menu = {}
 
 function menu.update( dt )
@@ -69,7 +67,7 @@ end
 
 function menu.keyreleased( key, code )
    if key == "return" then
-      set_state( game, {} )
+      gamestates.set_state( game, { current_level = 1 } )
    elseif key == 'escape' then
       love.event.quit()
    end    
