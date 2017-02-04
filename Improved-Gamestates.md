@@ -53,7 +53,7 @@ end
 ```
 
 After that, each gamestate can be moved into a separate file.
-For example, the "menu" state:
+For example, the `menu.lua` for the "menu" state is:
 ```lua
 local menu = {}
 
