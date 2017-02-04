@@ -4,8 +4,7 @@ In this part I want to introduce such a more sophisticated gamestates system.
 
 *screenshot*
 
-The scheme is following: each gamestate is represented by a table, containing it's own `draw`, `update` and other LÖVE callbacks, as well as all the necessary game objects. Reference to this table is stored in a special variable.
-Each LÖVE callback is redirected to an appropriate gamestate callback. Transition between the gamestates is achieved by changing the variable to point to another gamestate table. 
+The scheme is following: each gamestate is represented by a table, containing it's own `draw`, `update` and other LÖVE callbacks, as well as all the necessary game objects. Reference to this table is stored in a special variable in the main program. Each LÖVE callback is redirected to an appropriate gamestate callback. Transition between the gamestates is achieved by changing the variable to point to another gamestate table. 
 
 Let's start from the `gamestates` module. It defines a variable `current_state` that points to the 
 currently active gamestate, and two functions: `set_state` and `state_event` - 
