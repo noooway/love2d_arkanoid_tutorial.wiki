@@ -1,9 +1,8 @@
-In this part I want to introduce a more sophisticated gamestates system.
-
-*screenshot*
-
 As the number of game objects increases, it becomes cumbersome to use if-else to maintain gamestates.
 It is more convenient to put each gamestate into a separate file.
+In this part I want to introduce such a more sophisticated gamestates system.
+
+*screenshot*
 
 The scheme is following: each gamestate is represented by a table, containing it's own `draw`, `update` and other LÖVE callbacks, as well as all the necessary game objects. Reference to this table is stored in a special variable.
 Each LÖVE callback is redirected to an appropriate gamestate callback. Transition between the gamestates is achieved by changing the variable to point to another gamestate table. 
