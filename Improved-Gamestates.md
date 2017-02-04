@@ -111,7 +111,7 @@ end
 return game
 ```
 
-There are several minor subtleties.
+There are several minor subtleties that require attention to make this scheme work.
 First one regards the requiring of "gamestates" module. 
 `gamestate` variable is local to this module. 
 Because of that, each time this module is going to be required, the new `gamestate` variable going
