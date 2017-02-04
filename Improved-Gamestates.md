@@ -34,7 +34,7 @@ end
 return gamestates
 ```
 
-Redirection of callbacks in the `main.lua` is done with the
+In the `main.lua` LÖVE callbacks are redirected to `gamestates.state_event` according to the
 following definitions: 
 ```lua
 function love.update( dt )
