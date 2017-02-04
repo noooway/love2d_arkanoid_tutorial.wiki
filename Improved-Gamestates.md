@@ -9,7 +9,7 @@ The scheme is following: each gamestate is a table, containing it's own `draw`, 
 as well as all the necessary game objects. Reference to this table is stored in a special variable.
 Each `love.callback` is redirected to `gamestate.callback` in the gamestate table. Transition between the gamestates is achieved by changing the variable to point to another gamestate table. 
 
-Let's start from the `gamestates` module. It stores a variable `current_state` that points to the 
+Let's start from the `gamestates` module. It defines a variable `current_state` that points to the 
 currently active gamestate, and two functions: `set_state` and `state_event` - 
 responsible for switching gamestates and redirecting callbacks. 
 ```lua
