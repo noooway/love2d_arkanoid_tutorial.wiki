@@ -124,8 +124,8 @@ gamepaused = require "gamepaused"
 gamefinished = require "gamefinished"
 ```
 
-Second. 
-In menu there is a line to switch to the "game" gamestate: `set_state( game, {} )`. 
+Second problem concerns gamestate switching. For example, in the "menu" there is a line 
+to switch to the "game" gamestate: `gamestates.set_state( game, {} )`. 
 `game` is just an ordinary variable. If it is not defined at the moment of requiring the 
 `menu.lua` it's value will be `nil`. But to correctly switch gamestates it is necessary that 
 it pointed to the table `game` containing all the gamefunctions. To avoid such situation,
