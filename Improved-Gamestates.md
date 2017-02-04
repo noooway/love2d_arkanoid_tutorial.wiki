@@ -32,9 +32,12 @@ end
 
 return gamestates
 ```
-(\*1):
-
-
+(\*1):  
+(\*2):  
+(\*3):  
+(\*4):  
+(\*5):  
+(\*6):  
 
 In the `main.lua` LÖVE callbacks are redirected to `gamestates.state_event` according to the
 following definitions: 
