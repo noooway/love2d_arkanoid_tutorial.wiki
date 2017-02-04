@@ -79,8 +79,6 @@ return menu
 The usefulness of such approach can be seen in "game" gamestate:
 all game objects are now belong to this state.
 ```lua
---local gamestate = require "gamestate"
-
 local ball = require "ball"
 local platform = require "platform"
 local bricks = require "bricks"
@@ -90,17 +88,7 @@ local levels = require "levels"
 
 local game = {}
 
-function game.load( ... )
-   walls.construct_walls()
-end
-
-function game.enter( ... )
-   args = ...
-   levels.current_level = args.current_level or 1
-   local level = levels.require_current_level()
-   bricks.construct_level( level )
-   ball.reposition()   
-end
+.....
 
 function game.update( dt )
    ball.update( dt )
@@ -118,26 +106,7 @@ function game.draw()
    walls.draw()
 end
 
-function game.keyreleased( key, code )
-   if key == 'c' then
-      bricks.clear_current_level_bricks()
-   elseif  key == 'escape' then
-      set_state( gamepaused, { ball, platform, bricks, walls } )
-   end    
-end
-
-function game.switch_to_next_level( bricks, ball, levels )
-   if bricks.no_more_bricks then
-      if levels.current_level < #levels.sequence then
-	 levels.current_level = levels.current_level + 1
-	 level = levels.require_current_level()
-	 bricks.construct_level( level )
-	 ball.reposition()
-      else
-	 set_state( gamefinished )
-      end
-   end
-end
+.....
 
 return game
 ```
