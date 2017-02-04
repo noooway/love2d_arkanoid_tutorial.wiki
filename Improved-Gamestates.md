@@ -109,8 +109,8 @@ end
 return game
 ```
 
-There are several minor subtleties that require attention to make this scheme work.
-First one regards the requiring of "gamestates" module. 
+There are several minor subtleties that need an attention to make this scheme work.
+The first one regards the requiring of the "gamestates" module. 
 `gamestate` variable is local to this module. 
 Because of that, each time this module is going to be required, the new `gamestate` variable going
 to be created. We don't need this. Therefore, `gamestate` module is required only in the `main.lua`. 
@@ -124,7 +124,7 @@ gamepaused = require "gamepaused"
 gamefinished = require "gamefinished"
 ```
 
-Second problem concerns gamestate switching. For example, in the "menu" there is a line 
+The second problem concerns gamestate switching. For example, in the "menu" there is a line 
 to switch to the "game" gamestate: `gamestates.set_state( game, {} )`. 
 `game` is just an ordinary variable. If it is not defined at the moment of requiring the 
 `menu.lua` it's value will be `nil`. But to correctly switch gamestates it is necessary that 
