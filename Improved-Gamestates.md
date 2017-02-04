@@ -112,11 +112,11 @@ return game
 ```
 
 There are several minor subtleties that need an attention to make this scheme work.
-The first one regards the requiring of the "gamestates" module. 
-`gamestate` variable is local to this module. 
-Because of that, each time this module is going to be required, the new `gamestate` variable going
-to be created. We don't need this. Therefore, `gamestate` module is required only in the `main.lua`. 
-And it is required before any other gamestates. And it has to be global instead of local.
+The first one regards the requiring of the "gamestates" module. This module is
+used by each gamestate, besides it contains the variable that points to the current gamestate.
+It is necessary to make sure that the functions are accessible to each gamestate and that 
+the variable is unique in the program. A way to ensure this is to require `gamestate` module only from the `main.lua`,
+store it in the global variable, and do so before any other gamestates are required.
 ```lua
 gamestate = require "gamestate"
 .....
