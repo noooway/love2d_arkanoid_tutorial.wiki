@@ -36,22 +36,19 @@ end
 return gamestates
 ```
 
-After that, in the `main.lua`
+Redirection of callbacks in the `main.lua` is done with the
+following definitions: 
 ```lua
 function love.update( dt )
-   state_event( "update", dt )
+   gamestates.state_event( "update", dt )
 end
 
 function love.draw()
-   state_event( "draw" )
+   gamestates.state_event( "draw" )
 end
 
 function love.keyreleased( key, code )
-   state_event( "keyreleased", key, code )
-end
-
-function love.quit()
-  print("Thanks for playing! Come back soon!")
+   gamestates.state_event( "keyreleased", key, code )
 end
 ```
 
