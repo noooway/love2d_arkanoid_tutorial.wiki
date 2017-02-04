@@ -76,7 +76,7 @@ end
 return menu
 ```
 
-The usefulness of such an approach can be seen in most clearly for the "game" gamestate: 
+The usefulness of such an approach can be seen most clearly for the "game" gamestate: 
 all the game objects are now local to this state.
 ```lua
 local ball = require "ball"
