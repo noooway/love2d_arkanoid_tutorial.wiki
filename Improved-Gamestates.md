@@ -1,33 +1,37 @@
-In this part I want to introduce a more sophisticated system for gamestates.
+In this part I want to introduce a more sophisticated gamestates system.
 
 *screenshot*
 
-When there are many objects in each state, it becomes cumbersome to use if-else to maintain gamestates.
-It is more convenient to put each state into separate file.
+As the number of game objects increases, it becomes more cumbersome to use if-else to maintain gamestates.
+It is more convenient to put each gamestate into a separate file.
 
-Each gamestate is going to be a table, containing it's own draw, update and other love callbacks as well
-as all the necessary game objects. Reference to this table is going to be stored in a global variable.
-Each callback is going to be redirected to callback in the table. Transition between the gamestates is
-going to be implemented simply by changing the global variable to point to another gamestate table. 
+The scheme is following: each gamestate is a table, containing it's own `draw`, `update` and other love callbacks, 
+as well as all the necessary game objects. Reference to this table is stored in a special variable.
+Each `love.callback` is redirected to `gamestate.callback` in the gamestate table. Transition between the gamestates is achieved by changing the variable to point to another gamestate table. 
 
+Let's start from the `gamestates` module. 
 ```lua
-local gamestate = nil
+local gamestates = {}
 
-function set_state( state_to_switch, ... )
-  state_event('exit')
-  gamestate = state_to_switch
-  if gamestate.load then
-     state_event('load', ... )
-     gamestate.load = nil
+local current_state = nil
+
+function gamestates.set_state( new_state, ... )
+  gamestates.state_event( 'exit' )
+  current_state = new_state
+  if current_state.load then
+     gamestates.state_event( 'load', ... )
+     current_state.load = nil
   end
-  state_event('enter', ... )
+  gamestates.state_event( 'enter', ... )
 end
 
-function state_event( func_name, ... )
-   if gamestate and type( gamestate[func_name] ) == 'function' then
-      gamestate[func_name](...)
+function gamestates.state_event( function_name, ... )
+   if current_state and type( current_state[function_name] ) == 'function' then
+      current_state[function_name](...)
    end
 end
+
+return gamestates
 ```
 
 After that, in the `main.lua`
