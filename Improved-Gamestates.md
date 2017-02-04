@@ -2,7 +2,7 @@ In this part I want to introduce a more sophisticated gamestates system.
 
 *screenshot*
 
-As the number of game objects increases, it becomes more cumbersome to use if-else to maintain gamestates.
+As the number of game objects increases, it becomes cumbersome to use if-else to maintain gamestates.
 It is more convenient to put each gamestate into a separate file.
 
 The scheme is following: each gamestate is a table, containing it's own `draw`, `update` and other love callbacks, 
