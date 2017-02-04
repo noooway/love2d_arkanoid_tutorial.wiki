@@ -14,24 +14,27 @@ local gamestates = {}
 
 local current_state = nil                                   --(*1)
 
-function gamestates.set_state( new_state, ... )
-  gamestates.state_event( 'exit' )
-  current_state = new_state
-  if current_state.load then
-     gamestates.state_event( 'load', ... )
-     current_state.load = nil
-  end
-  gamestates.state_event( 'enter', ... )
+function gamestates.state_event( function_name, ... )       
+   if current_state and type( current_state[function_name] ) == 'function' then
+      current_state[function_name](...)                     --(*2)
+   end
 end
 
-function gamestates.state_event( function_name, ... )       --(*3)
-   if current_state and type( current_state[function_name] ) == 'function' then
-      current_state[function_name](...)
-   end
+function gamestates.set_state( new_state, ... )
+  gamestates.state_event( 'exit' )                          --(*3)
+  current_state = new_state                                 --(*4)
+  if current_state.load then 
+     gamestates.state_event( 'load', ... )                  --(*5)
+     current_state.load = nil
+  end
+  gamestates.state_event( 'enter', ... )                    --(*6)
 end
 
 return gamestates
 ```
+(\*1):
+
+
 
 In the `main.lua` LÖVE callbacks are redirected to `gamestates.state_event` according to the
 following definitions: 
