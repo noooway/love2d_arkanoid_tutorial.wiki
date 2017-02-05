@@ -118,11 +118,10 @@ return game
 ```
 
 There are several minor subtleties that need an attention to make this scheme work.
-The first one regards the requiring of the "gamestates" module. The functions inside this module have to be accessible from each gamestate module. This can be achieved by requiring it in each gamestate, i.e. by placing `local gamestates = require "gamestates"` in each of the `menu.lua`, `game.lua`, etc.
-The problem is, `current_state` variable, storing active gamestate, also has to be the same among each of the 
+The first one regards the requiring of the "gamestates" module. The functions inside this module have to be accessible from each of the gamestate modules. This can be achieved by requiring it in each gamestate, i.e. by placing `local gamestates = require "gamestates"` in each of the `menu.lua`, `game.lua`, etc.
+The problem is, `current_state` variable, storing active gamestate, has to be the same among each of the 
 gamestates. Since this variable is declared `local`, it can be possible that on each `require` a new 
-closure with this variable is created. In practice, the interpreter caches the loaded modules, so it won't happen.
-However, I explicitly load this module only from the `main.lua`, store it in a global variable and do so before any other gamestates are required, so the definitions inside it are accessible from them. 
+closure with this variable is created. In practice it doesn't happen, because the interpreter caches the loaded modules. However, I explicitly load this module only from the `main.lua`, store it in a global variable and do so before any other gamestates are required, so the definitions inside it are accessible from them. 
 ```lua
 gamestate = require "gamestate"
 .....
