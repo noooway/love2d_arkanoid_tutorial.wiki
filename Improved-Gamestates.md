@@ -178,7 +178,9 @@ function gamepaused.draw()
          obj.draw()
       end
    end
-   love.graphics.print( "Game is paused. Press Enter to continue or Esc to quit", 50, 50 )
+   love.graphics.print( 
+      "Game is paused. Press Enter to continue or Esc to quit", 
+      50, 50 )
 end
 ```
 Finally, upon exiting the "gamepaused" it is necessary to delete the references to the used game objects. 
