@@ -136,7 +136,7 @@ closure with this variable is created. In practice this doesn't happen, because 
 
 
 The second problem concerns gamestate switching. For example, to switch from the "menu" to the "game", 
-it is necessary to call `gamestates.set_state( game, ..... )`. When "menu" module is required, `game` is just an ordinary variable. If it is not defined at the moment of requiring the `menu.lua`, it's value will be `nil`. To correctly switch gamestates it is necessary that it pointed to the table `game` containing all the `game` functions. To avoid such situation, it is necessary to declare all tables corresponding to gamestates in advance and only then require them.
+it is necessary to call `gamestates.set_state( game, ..... )`. When "menu" module is required, `game` is just an ordinary variable. If it is not defined at the moment of requiring the `menu.lua`, it's value will be `nil`. However, to correctly switch gamestates it should point to the table `game` containing all the `game` functions. Therefore, it is necessary to declare all the tables corresponding to gamestates in advance and only then require them.
 ```lua
 menu = {}
 game = {}
