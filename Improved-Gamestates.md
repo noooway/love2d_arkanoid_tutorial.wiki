@@ -32,12 +32,15 @@ end
 
 return gamestates
 ```
-(\*1):  
-(\*2):  
-(\*3):  
-(\*4):  
-(\*5):  
-(\*6):  
+(\*1): `current_state` that points to the currently active gamestate  
+(\*2): If function with `function_name` is present in the gamestate, call this function.
+`...` is used to forward arguments of the `state_event` to the `current_state[function_name]`.
+In Lua, `...` is called a vararg expression. In the argument list of a function, it indicates, that the function accepts arbitrary number of arguments. In the body of the function, `...` acts like a multivalued function, returning all the collected arguments.
+(\*3): When changing gamestates, first 'exit' callback of the current state is called (if it is defined).
+(\*4): `current_state` now points to the new gamestate.
+(\*5): If the new state is loaded for the first time, and it has "load" callback, then this callback 
+is called. It is supposed to run only once, so it is deleted from the table after the first use. 
+(\*6): After that, "enter" callback is called.  
 
 In the `main.lua` LÖVE callbacks are redirected to `gamestates.state_event` according to the
 following definitions: 
