@@ -202,7 +202,7 @@ function game.load( ... )
 end
 ```
 
-When "game" is entered from the "menu" or from the "gamefinished" it should start from
+When "game" is entered from the "menu" or from the "gamefinished", it should start from
 the first level. When it is resumed from the "gamepaused", it should continue from the point
 where it has stopped. It is convenient to pass the level number into `game.enter` as an optional argument.
 If it is present, corresponding level is loaded. If it is missing, it is assumed that all objects are
