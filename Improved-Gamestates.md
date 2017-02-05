@@ -122,7 +122,7 @@ return game
 There are several minor subtleties that need an attention to make this scheme work.
 
 The first one regards the requiring of the "gamestates" module. 
-I explicitly load this module only from the `main.lua`, store it in a global variable and do so before any other gamestates are required, so that the "gamestates" definitions are accessible from gamestate modules.
+I explicitly load this module only from the `main.lua`, store it in a global variable and do so before any other gamestates are required, so that the "gamestates" definitions are accessible from the "menu", "game", "gamepaused", "gamefinished" modules.
 ```lua
 gamestates = require "gamestates"
 .....
