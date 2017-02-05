@@ -68,7 +68,7 @@ end
 
 function menu.draw()
    love.graphics.print("Menu gamestate. Press Enter to continue.",
-		       280, 250)
+                       280, 250)
 end
 
 function menu.keyreleased( key, code )
@@ -175,12 +175,10 @@ If any of it's members happens to have `draw` method, this method is called.
 function gamepaused.draw()
    for _, obj in pairs( game_objects ) do
       if type(obj) == "table" and obj.draw then
-	 obj.draw()
+         obj.draw()
       end
    end
-   love.graphics.print(
-      "Game is paused. Press Enter to continue or Esc to quit",
-      50, 50)
+   love.graphics.print( "Game is paused. Press Enter to continue or Esc to quit", 50, 50 )
 end
 ```
 Finally, upon exiting the "gamepaused" it is necessary to delete the references to the used game objects. 
