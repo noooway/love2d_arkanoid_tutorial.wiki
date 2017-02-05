@@ -158,7 +158,7 @@ The solution is to pass them as arguments in the `set_state` call.
 function game.keyreleased( key, code )
    .....
    elseif  key == 'escape' then
-      set_state( gamepaused, { ball, platform, bricks, walls } )
+      gamestates.set_state( gamepaused, { ball, platform, bricks, walls } )
    end    
 end
 ```
