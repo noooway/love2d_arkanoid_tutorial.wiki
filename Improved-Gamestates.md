@@ -236,7 +236,7 @@ function gamefinished.keyreleased( key, code )
 end
 ```
 
-Is is also convenient to use `gamestates.set_state` to switch between the levels: the 
+It is also convenient to use `gamestates.set_state` to switch between the levels: the 
 next level is passed to this function as an optional argument. 
 ```lua
 function game.switch_to_next_level( bricks, ball, levels )
