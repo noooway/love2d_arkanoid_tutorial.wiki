@@ -135,12 +135,8 @@ gamestates. Since this variable is declared `local`, it can be possible that on 
 closure with this variable is created. In practice this doesn't happen, because the interpreter caches the loaded modules. Still, I explicitly make the corresponding table global.*
 
 
-The second problem concerns gamestate switching. For example, in the "menu" there is a line 
-to switch to the "game" gamestate: `gamestates.set_state( game, {} )`. 
-`game` is just an ordinary variable. If it is not defined at the moment of requiring the 
-`menu.lua` it's value will be `nil`. But to correctly switch gamestates it is necessary that 
-it pointed to the table `game` containing all the gamefunctions. To avoid such situation,
-it is necessary to declare table corresponding to gamestates in advance and only then require them.
+The second problem concerns gamestate switching. For example, to switch from the "menu" to the "game", 
+it is necessary to call `gamestates.set_state( game, ..... )`. When "menu" module is required, `game` is just an ordinary variable. If it is not defined at the moment of requiring the `menu.lua`, it's value will be `nil`. To correctly switch gamestates it is necessary that it pointed to the table `game` containing all the `game` functions. To avoid such situation, it is necessary to declare all tables corresponding to gamestates in advance and only then require them.
 ```lua
 menu = {}
 game = {}
