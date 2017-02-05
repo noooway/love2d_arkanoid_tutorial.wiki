@@ -34,7 +34,7 @@ end
 
 return gamestates
 ```
-(\*1): `current_state` that points to the currently active gamestate.  
+(\*1): `current_state` points to the currently active gamestate.  
 (\*2): If function with `function_name` is present in the gamestate, call this function.
 `...` is used to forward arguments of the `state_event` to the `current_state[function_name]`.
 In Lua, `...` is called a vararg expression. In the argument list of a function, it indicates, that the function accepts arbitrary number of arguments. In the body of the function, `...` acts like a multivalued function, returning all the collected arguments.  
