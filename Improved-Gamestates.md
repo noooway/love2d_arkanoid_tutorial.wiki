@@ -149,8 +149,9 @@ gamefinished = require "gamefinished"
 ```
 
 Third.
-In the "gamepaused" state the ball, the platform, the bricks are not available.
-It is necessary to pass them as arguments in the `set_state` call.
+In the "gamepaused" state I want to display the ball, the platform, the bricks and the walls as the background.
+However, these objects are now local to the "game", and are not available in the "gamepaused".
+The solution is to pass them as arguments in the `set_state` call.
 ```lua
 function game.keyreleased( key, code )
    .....
@@ -159,8 +160,7 @@ function game.keyreleased( key, code )
    end    
 end
 ```
-
-In the `gamepaused.lua` it is necessary to store the received game objects somewhere. 
+On entering the "gamepaused", it is necessary to store the received game objects somewhere. 
 I use `local game_objects` variable, available to the whole module.
 ```lua
 local game_objects = {}
@@ -168,7 +168,10 @@ local game_objects = {}
 function gamepaused.enter( ... )
    game_objects = ...
 end
-
+```
+After that, in the `draw` callback it is possible to iterate over the contents of the `game_objects` table.
+If any of it's members happens to have `draw` method, this method is called.  
+```lua
 function gamepaused.draw()
    for _, obj in pairs( game_objects ) do
       if type(obj) == "table" and obj.draw then
@@ -179,10 +182,12 @@ function gamepaused.draw()
       "Game is paused. Press Enter to continue or Esc to quit",
       50, 50)
 end
-
+```
+Finally, upon exiting the "gamepaused" it is necessary to delete the references to the used game objects. 
+```lua
 function gamepaused.exit()
    game_objects = nil 
-end
+end`
 ```
 
 Fourth.
