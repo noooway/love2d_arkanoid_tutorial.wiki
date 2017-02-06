@@ -41,7 +41,7 @@ In Lua, `...` is called a vararg expression. In the argument list of a function,
 (\*3): When gamestates change, "exit" callback of the current state is called (if it is defined).  
 (\*4): `current_state` now points to the new gamestate.  
 (\*5): If the new state is loaded for the first time, and it has a "load" callback, then this callback
-is called. It is supposed to run only once, so it is deleted from the table after the first use.   
+is called. "Load" is supposed to be executed only once, so it is deleted from the table after the first use.   
 (\*6): After that, "enter" callback is called.   
 
 In the `main.lua` LÖVE callbacks are redirected to `gamestates.state_event` according to the
