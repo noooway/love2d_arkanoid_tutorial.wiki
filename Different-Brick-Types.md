@@ -106,7 +106,8 @@ end
 ```
 
 It is also necessary not to forget to remove 'heavyarmored' bricks from the 
-check for next level switch:
+check for next level switch and remove them from the `bricks.current_level_bricks`
+before switching to the next level:
 ```lua
 function bricks.update( dt )
    local no_more_bricks = true
@@ -119,7 +120,15 @@ function bricks.update( dt )
    end
    bricks.no_more_bricks = no_more_bricks
 end
+
+function game.switch_to_next_level( bricks, ball, levels )
+   if bricks.no_more_bricks then
+      bricks.clear_current_level_bricks()                   --(*2)
+      .....
+end
 ```
 (\*1): If there is a brick, but it's type is 'heavyarmored', we ignore it.   
+(\*2): The remaining 'heavyarmored' bricks are removed from the `bricks.current_level_bricks`
+before switching to the next level.  
 
 Also, in the objects' `draw` methods I remove the auxiliary shapes and leave only quads. 
