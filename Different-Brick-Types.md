@@ -121,7 +121,7 @@ function bricks.update( dt )
    bricks.no_more_bricks = no_more_bricks
 end
 
-function game.switch_to_next_level( bricks, ball, levels )
+function switch_to_next_level( bricks, ball, levels )
    if bricks.no_more_bricks then
       bricks.clear_current_level_bricks()                   --(*2)
       .....
