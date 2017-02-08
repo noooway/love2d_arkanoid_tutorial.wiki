@@ -59,7 +59,7 @@ I define a special function `bricks.new_brick` to construct such objects:
 function bricks.new_brick( position_x, position_y, width, height )
    return( { position_x = position_x,
              position_y = position_y,
-             width = width or bricks.brick_width,
+             width = width or bricks.brick_width,           --(*1)
              height = height or bricks.brick_height } )
 end
 ```
