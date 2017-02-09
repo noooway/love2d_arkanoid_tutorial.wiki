@@ -169,7 +169,7 @@ I use `local game_objects` variable, available to the whole module.
 ```lua
 local game_objects = {}
 
-function gamepaused.enter( ... )
+function gamepaused.enter( prev_state, ... )
    game_objects = ...
 end
 ```
@@ -199,7 +199,7 @@ The "game" gamestate can be entered from the "menu", "gamefinished" and "gamepau
 When it is entered for the first time, it is convenient to construct the walls, because they
 do not change during the game.
 ```lua
-function game.load( ... )
+function game.load( prev_state, ... )
    walls.construct_walls()
 end
 ```
@@ -210,7 +210,7 @@ where it has stopped. It is convenient to pass the level number into `game.enter
 If it is present, corresponding level is loaded. If it is missing, it is assumed that all objects are
 already in place and it is safe to continue:
 ```lua
-function game.enter( ... )
+function game.enter( prev_state, ... )
    args = ...
    if args.current_level then
       levels.current_level = args.current_level
