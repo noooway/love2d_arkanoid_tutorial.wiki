@@ -23,13 +23,14 @@ function gamestates.state_event( function_name, ... )
 end
 
 function gamestates.set_state( new_state, ... )
-  gamestates.state_event( 'exit' )                          --(*3)
-  current_state = new_state                                 --(*4)
-  if current_state.load then 
-     gamestates.state_event( 'load', ... )                  --(*5)
-     current_state.load = nil
-  end
-  gamestates.state_event( 'enter', ... )                    --(*6)
+   gamestates.state_event( 'exit' )                          --(*3)
+   local old_state = current_state
+   current_state = new_state                                 --(*4)
+   if current_state.load then
+      gamestates.state_event( 'load', old_state, ... )       --(*5)
+      current_state.load = nil
+   end
+   gamestates.state_event( 'enter', old_state, ... )         --(*6)
 end
 
 return gamestates
@@ -42,7 +43,8 @@ In Lua, `...` is called a vararg expression. In the argument list of a function,
 (\*4): `current_state` now points to the new gamestate.  
 (\*5): If the new state is loaded for the first time, and it has a "load" callback, then this callback
 is called. "Load" is supposed to be executed only once, so it is deleted from the table after the first use.   
-(\*6): After that, "enter" callback is called.   
+(\*6): After that, "enter" callback is called. Both "load" and "enter" receive old gamestate 
+as an argument. This turns out to be surprisingly useful.   
 
 In the `main.lua` LÖVE callbacks are redirected to `gamestates.state_event` according to the
 following definitions: 
