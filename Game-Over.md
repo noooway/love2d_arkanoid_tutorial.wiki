@@ -116,7 +116,7 @@ function game.check_no_more_balls( ball, lives_display )
    end
 end
 
-function lives_display.lose_life()                     --(*3)
+function lives_display.lose_life()                    --(*3)
    lives_display.lives = lives_display.lives - 1
 end
 ```
