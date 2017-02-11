@@ -1,7 +1,7 @@
 **Current Goals**  
-1. Start to advertise to receive feedback on Ch1 and Ch2. 
-2. Proceed to Chapter 3.   
-3. Write a version of Chapter 2 using classes.  
+1. Start to advertise to receive feedback on Ch1 and Ch2.    
+2. Proceed to Chapter 3.      
+3. Write a version of Chapter 2 using classes.   
 4. Update graphics and sound: team up with/commission artist and sound effects guy. 
 
 **Ideas**  
