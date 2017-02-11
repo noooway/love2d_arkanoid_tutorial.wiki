@@ -14,11 +14,11 @@ responsible for switching gamestates and redirecting callbacks.
 ```lua
 local gamestates = {}
 
-local current_state = nil                                   --(*1)
+local current_state = nil                                    --(*1)
 
 function gamestates.state_event( function_name, ... )       
    if current_state and type( current_state[function_name] ) == 'function' then
-      current_state[function_name](...)                     --(*2)
+      current_state[function_name](...)                      --(*2)
    end
 end
 
