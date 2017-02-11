@@ -3,7 +3,7 @@ It is more convenient to put each gamestate into a separate file.
 In this part I want to introduce such a more sophisticated gamestates system.
 
 <p align="center">
-<img src="https://github.com/noooway/love2d_arkanoid_tutorial/blob/master/doc/img/2-03.png" width="500"/>
+<img src="https://github.com/noooway/love2d_arkanoid_tutorial/blob/master/doc/img/2-04.png" width="500"/>
 </p>
 
 The scheme is following: each gamestate is represented by a table, containing it's own `draw`, `update` and other LÖVE callbacks, as well as all the necessary game objects. Reference to this table is stored in a special variable in the main program. Each LÖVE callback is redirected to an appropriate gamestate callback. Transition between the gamestates is achieved by changing the variable to point to another gamestate table. 
