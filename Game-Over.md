@@ -43,11 +43,11 @@ display the lives counter:
 ```lua
 function game.draw()
    .....
-   walls.draw()           --(*1)
-   lives_display.draw()
+   walls.draw()           
+   lives_display.draw()  --(*1)
 end
 ```
-(\*1): lives counter is displayed in the "game" and "gamepaused" states.  
+(\*1): lives counter is displayed in the "game" state.  
 I make similar changes to `love.update` even though the `lives_display.update` does nothing.
 
 It is also necessary to pass `lives_update` to "gamepaused" state along with other game objects,
