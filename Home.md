@@ -12,7 +12,7 @@ and to provide a starting point for further modifications.
 game in the most straightforward way,
 without relying too much on any external libraries or advanced language features. 
 
-**Chapter 2** expands the prototype, introducing simple gamestates, basic graphics and sound.
+**Chapter 2** expands the prototype, introducing gamestates, basic graphics and sound.
 
 **Chapter 3** proceeds to add details to achieve a full-featured game. 
 I'm deliberately going to try to make 
