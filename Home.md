@@ -16,7 +16,7 @@ without relying too much on any external libraries or advanced language features
 At the end of this chapter, the general frame of the game is complete. What is left
 is to fill it with the details. 
 
-**Chapter 3** proceeds to add features to achieve a complete game. 
+**Chapter 3** proceeds to add functionality to achieve a full-featured game. 
 I'm deliberately going to try to make 
 articles in this chapter short, only sketching a general idea of what is going on.
 *Warning: the code for this chapter requires major rewrite.*
