@@ -77,35 +77,35 @@ However, most tracks require a special license for commercial usage.
 
 In terms of the code, the handling of music is similar to the sound effects.
 It is necessary to load the track from the hard drive, store it into some source and after that play it.
-For now, I'll use only a single background track, which I set to loop, so it will automatically restart from the beginning. The source is defined as a local variable in the `main.lua`. 
+For now, I'll use only a single background track, which I set to loop, so it will automatically restart from the beginning. I want music to start playing in the menu, and then I'm going to manipulate it (pause and rewind) in the other gamestates. So instead of defining the source as a local variable to the "menu" state and passing it between gamestates, I define it global in the `main.lua`. 
 ```lua
-local music = love.audio.newSource( "sounds/S31-Night Prowler.ogg" )
+music = love.audio.newSource( "sounds/S31-Night Prowler.ogg" )
 music:setLooping( true )
 ```
 
-The music starts playing in the `love.load`:  
+The music starts playing in the `menu.load`:  
 ```lua
-function love.load()
-   .....
+function menu.load( prev_state, ... )
    music:play()
 end
 ``` 
 
 When the game is paused, I pause the track, and resume it, when the game resumes.
 ```lua
-function love.keyreleased( key, code )
+function game.keyreleased( key, code )
    .....
-   elseif gamestate == "game" then
-      .....
-      elseif  key == 'escape' then
-         music:pause()                  --(*1)
-         gamestate = "gamepaused"        
-      end    
-   elseif gamestate == "gamepaused" then
-      if key == "return" then
-         gamestate = "game"
-         music:resume()                 --(*2)
-      .....
+   elseif  key == 'escape' then
+      music:pause()                         --(*1)
+      gamestates.set_state( gamepaused, { ball, platform, bricks, walls } )
+   end    
+end
+
+function game.enter( prev_state, ... )
+   .....
+   if prev_state == gamepaused then
+      music:resume()                        --(*2)
+   end
+   .....
 end
 ```
 (\*1): the music is paused on transition from the "game" to "gamepaused" state.  
@@ -113,16 +113,12 @@ end
 
 If the game is restarted after the "gamefinished" final screen, the track is rewound to the beginning.
 ```lua
-function love.keyreleased( key, code )
+function game.enter( prev_state, ... )
    .....
-   elseif gamestate == "gamefinished" then
-      if key == "return" then
-         .....
-         music:rewind()                 --(*1)
-         gamestate = "game"
-      elseif key == 'escape' then
-      .....
+   if prev_state == gamefinished then
+      music:rewind()                   --(*1)
    end
+   .....
 end
 ```
 (\*1): the track is rewound. 
