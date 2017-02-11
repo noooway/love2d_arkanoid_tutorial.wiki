@@ -29,7 +29,7 @@ function lives_display.draw()
 end
 ```
 
-The `lives_display` has to be required from the `main.lua`:
+The `lives_display` has to be required from the `game.lua`:
 ```lua
 .....
 local walls = require "walls"
@@ -38,27 +38,30 @@ local collisions = require "collisions"
 .....
 ```
 
-After that, it is necessary to make changes in the `love.draw()` callback to 
+After that, it is necessary to make changes in the `game.draw()` callback to 
 display the lives counter:
 ```lua
-function love.draw()
+function game.draw()
    .....
-   elseif gamestate == "game" then
-      .....
-      walls.draw()
-      lives_display.draw()                 --(*1)
-   elseif gamestate == "gamepaused" then
-      .....
-      lives_display.draw()                 --(*1)
-      love.graphics.print(
-         "Game is paused. Press Enter to continue or Esc to quit",
-         50, 50)
-   elseif 
-   .....
+   walls.draw()           --(*1)
+   lives_display.draw()
 end
 ```
 (\*1): lives counter is displayed in the "game" and "gamepaused" states.  
 I make similar changes to `love.update` even though the `lives_display.update` does nothing.
+
+It is also necessary to pass `lives_update` to "gamepaused" state along with other game objects,
+so that it is displayed properly. 
+```lua
+function game.keyreleased( key, code )
+   .....
+   elseif  key == 'escape' then
+      .....
+      gamestates.set_state( gamepaused,
+                            { ball, platform, bricks, walls, lives_display } )
+   end
+end
+```
 
 Now to the lives decreasing.
 It is possible to implement it by monitoring the ball collision with the currently existing bottom wall. 
