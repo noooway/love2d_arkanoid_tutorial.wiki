@@ -90,10 +90,10 @@ function walls.construct_walls()
    walls.current_level_walls["top"] = top_wall       --(*3)
 end
 ```
-(\*1): ball presence on the screen is checked each update cycle.  
-(\*2): if ball goes through the bottom border of the screen, a corresponding flag is raised.
+(\*1): The ball presence on the screen is checked each update cycle.  
+(\*2): If the ball goes through the bottom border of the screen, a corresponding flag is raised.
 This flag is monitored by `check_no_more_balls` function defined further.  
-(\*3): bottom wall is not created.  
+(\*3): The bottom wall is not created.  
 
 If the ball leaves the screen, lives counter is decreased.
 If the amount of remaining lives drops below zero, the game switches to gameover screen.
