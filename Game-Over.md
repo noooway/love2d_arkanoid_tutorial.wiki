@@ -128,7 +128,7 @@ some lives, the ball is repositioned; if there are none, "gameover" state is act
 The "gameover" gamestate is similar to the "gamepaused" state, except the "Game Over!" message
 and reaction on "Enter" key: the game restars from the first level.
 ```lua
-function gameover.update( dt )                             --(*1)
+function gameover.update( dt )                              --(*1)
 end
 
 function gameover.draw()
