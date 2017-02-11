@@ -13,6 +13,8 @@ game in the most straightforward way,
 without relying too much on any external libraries or advanced language features. 
 
 **Chapter 2** expands the prototype, introducing gamestates, basic graphics and sound.
+At the end of this chapter, the general frame of the game is complete. What is left
+is to fill it with the details. 
 
 **Chapter 3** proceeds to add details to achieve a full-featured game. 
 I'm deliberately going to try to make 
