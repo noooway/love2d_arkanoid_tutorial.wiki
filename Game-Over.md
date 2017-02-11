@@ -98,21 +98,18 @@ This flag is monitored by `check_no_more_balls` function defined further.
 If the ball leaves the screen, lives counter is decreased.
 If the amount of remaining lives drops below zero, the game switches to gameover screen.
 ```lua
-function love.update( dt )
+function game.update( dt )
    .....
-   elseif gamestate == "game" then
-      .....
-      check_no_more_balls( ball, lives_display )       --(*1)
-      switch_to_next_level( bricks, ball, levels )
-   elseif gamestate == "gamepaused" then
-   .....
+   game.check_no_more_balls( ball, lives_display )    --(*1)
+   game.switch_to_next_level( bricks, ball, levels )
 end
 
-function check_no_more_balls( ball, lives_display )
+function game.check_no_more_balls( ball, lives_display )
    if ball.escaped_screen then
-      lives_display.lose_life()                        --(*2)
+      lives_display.lose_life()                       --(*2)
       if lives_display.lives < 0 then
-         gamestate = "gameover"
+         gamestates.set_state( gameover,
+                               { ball, platform, bricks, walls, lives_display } )
       else
          ball.reposition()       
       end
@@ -123,7 +120,7 @@ function lives_display.lose_life()                     --(*3)
    lives_display.lives = lives_display.lives - 1
 end
 ```
-(\*1): `check_no_more_balls` monitors `ball.escaped_screen` flag.  
+(\*1): `game.check_no_more_balls` monitors `ball.escaped_screen` flag.  
 (\*2): if the ball is lost, lives counter is decreased. If there are still
 some lives, the ball is repositioned; if there are none, "gameover" state is activated.  
 (\*3): function to decrease lives counter.  
@@ -131,54 +128,41 @@ some lives, the ball is repositioned; if there are none, "gameover" state is act
 The "gameover" gamestate is similar to the "gamepaused" state, except the "Game Over!" message
 and reaction on "Enter" key: the game restars from the first level.
 ```lua
-function love.update( dt )
-   .....
-   elseif gamestate == "gameover" then        --(*1)
-   elseif gamestate == "gamefinished" then
-   .....
+function gameover.update( dt )                             --(*1)
 end
 
-function love.draw()
-   .....
-   elseif gamestate == "gameover" then        --(*2)
-      ball.draw()
-      platform.draw()
-      bricks.draw()
-      walls.draw()
-      lives_display.draw()
-      love.graphics.print(
-         "Game Over. Press Enter to restart or Esc to quit",
-         50, 50)
-   elseif gamestate == "gamefinished" then
-   .....
+function gameover.draw()
+   for _, obj in pairs( game_objects ) do
+      if type(obj) == "table" and obj.draw then
+         obj.draw()
+      end
+   end
+   love.graphics.print(                                     --(*2)
+      "Game Over. Press Enter to continue or Esc to quit",
+      50, 50)
 end
 
-function love.keyreleased( key, code )
-   .....
-   elseif gamestate == "gameover" then
-      if key == "return" then
-         restart_from_first_level()            --(*3)
-      elseif key == 'escape' then
-         love.event.quit()
-      end    
-   elseif gamestate == "gamefinished" then
-   .....
-end
-
-function restart_from_first_level()            --(*4)
-   levels.current_level = 1
-   level = levels.require_current_level()
-   bricks.clear_current_level_bricks()
-   bricks.construct_level( level )
-   ball.reposition()
-   lives_display.reset()
-   music:rewind()
-   gamestate = "game"   
+function gameover.keyreleased( key, code )
+   if key == "return" then      
+      gamestates.set_state( game, { current_level = 1 } )   --(*3)
+   elseif key == 'escape' then
+      love.event.quit()
+   end    
 end
 ```
 (\*1): `update` part of "gameover" is empty.  
 (\*2): in the `draw` part, a "Game Over" message and all the game objects are displayed.  
-(\*3): on "Enter", the game restarts from the first level.   
-(\*4): to restart the game, it is necessary to set level counter to 1, clear remaining bricks
-and construct them anew from the first map, reposition the ball, reset lives counter and 
-rewind the music.       
+(\*3): on "Enter", the game restarts from the first level.  
+
+When the game restarts from the "gameover" or "gamefinished", it is necessary to reset the 
+lives counter and rewind the music. 
+```lua
+function game.enter( prev_state, ... )
+   .....
+   if prev_state == gameover or prev_state == gamefinished then
+      lives_display.reset()
+      music:rewind()
+   end
+   .....
+end
+```       
