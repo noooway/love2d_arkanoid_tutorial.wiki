@@ -1,7 +1,7 @@
 So far, one important component has been missing - the game over condition.
 
 <p align="center">
-<img src="https://github.com/noooway/love2d_arkanoid_tutorial/blob/master/doc/img/2-07.png" width="500"/>
+<img src="https://github.com/noooway/love2d_arkanoid_tutorial/blob/master/doc/img/2-08.png" width="500"/>
 </p>
 
 The mechanics is simple: it is necessary to add a lives counter 
