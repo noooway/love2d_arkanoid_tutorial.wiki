@@ -116,9 +116,8 @@ If the game is restarted after the "gamefinished" final screen, the track is rew
 function game.enter( prev_state, ... )
    .....
    if prev_state == gamefinished then
-      music:rewind()                   --(*1)
+      music:rewind()
    end
    .....
 end
 ```
-(\*1): the track is rewound. 
