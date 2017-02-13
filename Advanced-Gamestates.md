@@ -134,13 +134,13 @@ return game
 
 There are several minor subtleties that need an attention to make this scheme work.
 
-The first one regards the requiring of the "gamestates" module. 
-I explicitly load this module only from the `main.lua` and store it in a global variable.
+The first one regards the requiring of the "gamestates" module.
+The functions of this module have to be accessible from each of the gamestates. 
+This can be achieved by placing `local gamestates = require "gamestates"` in each of the `menu.lua`, `game.lua`, etc. However, that would result in circular dependencies.
+To avoid that, I explicitly load this module only from the `main.lua` and store it in a global variable.
 ```lua
 gamestates = require "gamestates"
 ```
-*The reason for this is following. The functions inside this module have to be accessible from each of the gamestate modules. This can be achieved by requiring it in each gamestate, i.e. by placing `local gamestates = require "gamestates"` in each of the `menu.lua`, `game.lua`, etc.
-The problem is, it would cause circular dependencies.*
 
 Second.
 In the "gamepaused" state I want to display the ball, the platform, the bricks and the walls as the background.
