@@ -14,23 +14,34 @@ responsible for switching gamestates and redirecting callbacks.
 ```lua
 local gamestates = {}
 
-local current_state = nil                                    --(*1)
+local loaded = {}
+local current_state = nil                                            --(*1)
 
-function gamestates.state_event( function_name, ... )       
+local function get_key_for_value( t, value )
+   for k,v in pairs( t ) do
+      if v == value then
+	 return k
+      end
+   end
+   return nil
+end
+
+function gamestates.state_event( function_name, ... )
    if current_state and type( current_state[function_name] ) == 'function' then
-      current_state[function_name](...)                      --(*2)
+      current_state[function_name](...)                              --(*2)
    end
 end
 
-function gamestates.set_state( new_state, ... )
-   gamestates.state_event( 'exit' )                          --(*3)
-   local old_state = current_state
-   current_state = new_state                                 --(*4)
-   if current_state.load then
-      gamestates.state_event( 'load', old_state, ... )       --(*5)
-      current_state.load = nil
+function gamestates.set_state( state_name, ... )
+   gamestates.state_event( 'exit' )                                  --(*3)
+   local old_state_name = get_key_for_value( loaded, current_state )    
+   current_state = loaded[ state_name ]                              --(*4)
+   if not current_state then
+      current_state = require( state_name )
+      loaded[ state_name ] = current_state
+      gamestates.state_event( 'load', old_state_name, ... )          --(*5)
    end
-   gamestates.state_event( 'enter', old_state, ... )         --(*6)
+   gamestates.state_event( 'enter', old_state_name, ... )            --(*6)
 end
 
 return gamestates
@@ -77,7 +88,7 @@ end
 
 function menu.keyreleased( key, code )
    if key == "return" then
-      gamestates.set_state( game, { current_level = 1 } )
+      gamestates.set_state( "game", { current_level = 1 } )
    elseif key == 'escape' then
       love.event.quit()
    end    
@@ -124,35 +135,14 @@ return game
 There are several minor subtleties that need an attention to make this scheme work.
 
 The first one regards the requiring of the "gamestates" module. 
-I explicitly load this module only from the `main.lua`, store it in a global variable and do so before any other gamestates are required, so that the "gamestates" definitions are accessible from the "menu", "game", "gamepaused", "gamefinished" modules.
+I explicitly load this module only from the `main.lua` and store it in a global variable.
 ```lua
 gamestates = require "gamestates"
-.....
-menu = require "menu"
-game = require "game"
-gamepaused = require "gamepaused"
-gamefinished = require "gamefinished"
 ```
 *The reason for this is following. The functions inside this module have to be accessible from each of the gamestate modules. This can be achieved by requiring it in each gamestate, i.e. by placing `local gamestates = require "gamestates"` in each of the `menu.lua`, `game.lua`, etc.
-The problem is, `current_state` variable, storing active gamestate, has to be the same among each of the 
-gamestates. Since this variable is declared `local`, it can be possible that on each `require` a new 
-closure with this variable is created. In practice this doesn't happen, because the interpreter caches the loaded modules. Still, I explicitly make the corresponding table global.*
+The problem is, it would cause circular dependencies.*
 
-
-The second problem concerns gamestate switching. For example, to switch from the "menu" to the "game", 
-it is necessary to call `gamestates.set_state( game, ..... )`. When "menu" module is required, `game` is just an ordinary variable. If it is not defined at the moment of requiring the `menu.lua`, it's value will be `nil`. However, to correctly switch gamestates it should point to the table `game` containing all the `game` functions. Therefore, it is necessary to declare all the tables corresponding to gamestates in advance and only then require them.
-```lua
-menu = {}
-game = {}
-gamepaused = {}
-gamefinished = {}
-menu = require "menu"
-game = require "game"
-gamepaused = require "gamepaused"
-gamefinished = require "gamefinished"
-```
-
-Third.
+Second.
 In the "gamepaused" state I want to display the ball, the platform, the bricks and the walls as the background.
 However, these objects are now local to the "game", and are not available in the "gamepaused".
 The solution is to pass them as arguments in the `set_state` call.
@@ -160,7 +150,7 @@ The solution is to pass them as arguments in the `set_state` call.
 function game.keyreleased( key, code )
    .....
    elseif  key == 'escape' then
-      gamestates.set_state( gamepaused, { ball, platform, bricks, walls } )
+      gamestates.set_state( "gamepaused", { ball, platform, bricks, walls } )
    end    
 end
 ```
@@ -194,7 +184,7 @@ function gamepaused.exit()
 end`
 ```
 
-Fourth.
+Third.
 The "game" gamestate can be entered from the "menu", "gamefinished" and "gamepaused" states.
 When it is entered for the first time, it is convenient to construct the walls, because they
 do not change during the game.
@@ -212,7 +202,7 @@ already in place and it is safe to continue:
 ```lua
 function game.enter( prev_state, ... )
    args = ...
-   if args.current_level then
+   if args and args.current_level then
       levels.current_level = args.current_level
       local level = levels.require_current_level()
       bricks.construct_level( level )      
@@ -225,14 +215,14 @@ Using such an approach, transitions from the "menu" and "gamefinished" are
 ```lua
 function menu.keyreleased( key, code )
    if key == "return" then
-      gamestates.set_state( game, { current_level = 1 } )
+      gamestates.set_state( "game", { current_level = 1 } )
    .....
    end    
 end
 
 function gamefinished.keyreleased( key, code )
    if key == "return" then
-      gamestates.set_state( game, { current_level = 1 } )
+      gamestates.set_state( "game", { current_level = 1 } )
    .....
    end    
 end
@@ -244,9 +234,9 @@ next level is passed to this function as an optional argument.
 function game.switch_to_next_level( bricks, ball, levels )
    if bricks.no_more_bricks then
       if levels.current_level < #levels.sequence then
-         gamestates.set_state( game, { current_level = levels.current_level + 1 } )
+         gamestates.set_state( "game", { current_level = levels.current_level + 1 } )
       else
-         gamestates.set_state( gamefinished )
+         gamestates.set_state( "gamefinished" )
       end
    end
 end
