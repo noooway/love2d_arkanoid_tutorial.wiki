@@ -19,4 +19,5 @@ Music by:
 * [Section 31 -Tech](http://opengameart.org/content/night-prowler)
 
 **Discussion:**  
-[Ivan, zorg, pgimeno, airstruck, Positive07, Germanunkol from LÖVE forums](https://love2d.org/forums/viewtopic.php?f=14&t=83240) for early critique and discussion.
+[Ivan, zorg, pgimeno, airstruck, Positive07, Germanunkol from LÖVE forums](https://love2d.org/forums/viewtopic.php?f=14&t=83240) for early critique and discussion.  
+Special thanks to ivan, whose advice and suggestions have seriously influenced the content of the tutorial.
