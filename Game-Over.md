@@ -57,7 +57,7 @@ function game.keyreleased( key, code )
    .....
    elseif  key == 'escape' then
       .....
-      gamestates.set_state( gamepaused,
+      gamestates.set_state( "gamepaused",
                             { ball, platform, bricks, walls, lives_display } )
    end
 end
@@ -108,7 +108,7 @@ function game.check_no_more_balls( ball, lives_display )
    if ball.escaped_screen then
       lives_display.lose_life()                       --(*2)
       if lives_display.lives < 0 then
-         gamestates.set_state( gameover,
+         gamestates.set_state( "gameover",
                                { ball, platform, bricks, walls, lives_display } )
       else
          ball.reposition()       
@@ -144,7 +144,7 @@ end
 
 function gameover.keyreleased( key, code )
    if key == "return" then      
-      gamestates.set_state( game, { current_level = 1 } )   --(*3)
+      gamestates.set_state( "game", { current_level = 1 } )   --(*3)
    elseif key == 'escape' then
       love.event.quit()
    end    
@@ -159,7 +159,7 @@ lives counter and rewind the music.
 ```lua
 function game.enter( prev_state, ... )
    .....
-   if prev_state == gameover or prev_state == gamefinished then
+   if prev_state == "gameover" or prev_state == "gamefinished" then
       lives_display.reset()
       music:rewind()
    end
