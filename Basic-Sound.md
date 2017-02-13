@@ -96,13 +96,13 @@ function game.keyreleased( key, code )
    .....
    elseif  key == 'escape' then
       music:pause()                         --(*1)
-      gamestates.set_state( gamepaused, { ball, platform, bricks, walls } )
+      gamestates.set_state( "gamepaused", { ball, platform, bricks, walls } )
    end    
 end
 
 function game.enter( prev_state, ... )
    .....
-   if prev_state == gamepaused then
+   if prev_state == "gamepaused" then
       music:resume()                        --(*2)
    end
    .....
@@ -115,7 +115,7 @@ If the game is restarted after the "gamefinished" final screen, the track is rew
 ```lua
 function game.enter( prev_state, ... )
    .....
-   if prev_state == gamefinished then
+   if prev_state == "gamefinished" then
       music:rewind()
    end
    .....
