@@ -10,7 +10,25 @@ The scheme is following: each gamestate is represented by a table, containing it
 
 Let's start from the `gamestates` module. It defines a variable `current_state` that points to the 
 currently active gamestate, and two functions: `set_state` and `state_event` - 
-responsible for switching gamestates and redirecting callbacks. 
+responsible for switching gamestates and redirecting callbacks. Definition of the 
+`state_event` is:
+```lua
+local gamestates = {}
+
+local current_state = nil                                            --(*1)
+
+function gamestates.state_event( function_name, ... )
+   if current_state and type( current_state[function_name] ) == 'function' then
+      current_state[function_name](...)                              --(*2)
+   end
+end
+```
+(\*1): `current_state` points to the currently active gamestate.  
+(\*2): If function with `function_name` is present in the gamestate, this function is called.
+Ellipsis `...` is used to forward arguments of the `state_event` to the `current_state[function_name]`.
+In Lua, `...` is called a vararg expression. In the argument list of a function, it indicates, that the function accepts arbitrary number of arguments. In the body of the function, `...` acts like a multivalued function, returning all the collected arguments.  
+
+
 ```lua
 local gamestates = {}
 
