@@ -30,7 +30,7 @@ Ellipsis `...` is used to forward arguments of the `state_event` to the `current
 In Lua, `...` is called a vararg expression. In the argument list of a function, it indicates, that the function accepts arbitrary number of arguments. In the body of the function, `...` acts like a multivalued function, returning all the collected arguments.  
 
 The `set_state` function expects a state name as a string. It requires the corresponding 
-gamestate module. To prevent multiple requirement of the same modules, modules are cached
+gamestate module. To prevent multiple requirement of the same modules, they are cached
 in the `loaded` table. 
 ```lua
 local loaded = {}                                                    --(*1)
