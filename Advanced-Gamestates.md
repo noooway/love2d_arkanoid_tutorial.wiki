@@ -28,27 +28,10 @@ end
 Ellipsis `...` is used to forward arguments of the `state_event` to the `current_state[function_name]`.
 In Lua, `...` is called a vararg expression. In the argument list of a function, it indicates, that the function accepts arbitrary number of arguments. In the body of the function, `...` acts like a multivalued function, returning all the collected arguments.  
 
-
+The `set_state` function expects a state name as a string. 
 ```lua
-local gamestates = {}
 
-local loaded = {}
-local current_state = nil                                            --(*1)
-
-local function get_key_for_value( t, value )
-   for k,v in pairs( t ) do
-      if v == value then
-         return k
-      end
-   end
-   return nil
-end
-
-function gamestates.state_event( function_name, ... )
-   if current_state and type( current_state[function_name] ) == 'function' then
-      current_state[function_name](...)                              --(*2)
-   end
-end
+local loaded = {}                                                    --(*1)
 
 function gamestates.set_state( state_name, ... )
    gamestates.state_event( 'exit' )                                  --(*3)
@@ -62,12 +45,19 @@ function gamestates.set_state( state_name, ... )
    gamestates.state_event( 'enter', old_state_name, ... )            --(*6)
 end
 
+local function get_key_for_value( t, value )
+   for k, v in pairs( t ) do
+      if v == value then
+         return k
+      end
+   end
+   return nil
+end
+
 return gamestates
 ```
 (\*1): `current_state` points to the currently active gamestate.  
-(\*2): If function with `function_name` is present in the gamestate, this function is called.
-Ellipsis `...` is used to forward arguments of the `state_event` to the `current_state[function_name]`.
-In Lua, `...` is called a vararg expression. In the argument list of a function, it indicates, that the function accepts arbitrary number of arguments. In the body of the function, `...` acts like a multivalued function, returning all the collected arguments.  
+(\*2):    
 (\*3): When gamestates change, "exit" callback of the current state is called (if it is defined).  
 (\*4): `current_state` now points to the new gamestate.  
 (\*5): If the new state is loaded for the first time, and it has a "load" callback, then this callback
