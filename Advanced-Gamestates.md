@@ -28,40 +28,32 @@ end
 Ellipsis `...` is used to forward arguments of the `state_event` to the `current_state[function_name]`.
 In Lua, `...` is called a vararg expression. In the argument list of a function, it indicates, that the function accepts arbitrary number of arguments. In the body of the function, `...` acts like a multivalued function, returning all the collected arguments.  
 
-The `set_state` function expects a state name as a string. 
+The `set_state` function expects a state name as a string. It requires the corresponding 
+gamestate module. To prevent multiple requirement of the same modules, modules are cached
+in the `loaded` table. 
 ```lua
-
 local loaded = {}                                                    --(*1)
 
 function gamestates.set_state( state_name, ... )
-   gamestates.state_event( 'exit' )                                  --(*3)
-   local old_state_name = get_key_for_value( loaded, current_state )    
+   gamestates.state_event( 'exit' )                                  --(*2)
+   local old_state_name = get_key_for_value( loaded, current_state ) --(*3)   
    current_state = loaded[ state_name ]                              --(*4)
    if not current_state then
-      current_state = require( state_name )
+      current_state = require( state_name )                          --(*5)
       loaded[ state_name ] = current_state
-      gamestates.state_event( 'load', old_state_name, ... )          --(*5)
+      gamestates.state_event( 'load', old_state_name, ... )          
    end
    gamestates.state_event( 'enter', old_state_name, ... )            --(*6)
 end
 
-local function get_key_for_value( t, value )
-   for k, v in pairs( t ) do
-      if v == value then
-         return k
-      end
-   end
-   return nil
-end
-
 return gamestates
 ```
-(\*1): `current_state` points to the currently active gamestate.  
-(\*2):    
-(\*3): When gamestates change, "exit" callback of the current state is called (if it is defined).  
+(\*1): The already required gamestates are stored in the `loaded` table with gamestate names used as keys.  
+(\*2): When gamestates change, "exit" callback of the current state is called (if it is defined).    
+(\*3): `get_key_for_value` traverses `loaded` table and extracts the name corresponding to the `current_state`
+table.  
 (\*4): `current_state` now points to the new gamestate.  
-(\*5): If the new state is loaded for the first time, and it has a "load" callback, then this callback
-is called. "Load" is supposed to be executed only once, so it is deleted from the table after the first use.   
+(\*5): If the new state hasn't been loaded already, it is required and cached in the `loaded` table. After that, 'load' callback of that state is called.  
 (\*6): After that, "enter" callback is called. Both "load" and "enter" receive old gamestate 
 as an argument (this is not used now, but it will turn convenient later).   
 
