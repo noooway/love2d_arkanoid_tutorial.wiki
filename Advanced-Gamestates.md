@@ -12,8 +12,7 @@ Let's start from the `gamestates` module. It defines a variable `current_state` 
 currently active gamestate, and two functions: `set_state` and `state_event` - 
 responsible for switching gamestates and redirecting callbacks. 
 
-The definition of the 
-`state_event` is:
+The definition of the `state_event` is:
 ```lua
 local gamestates = {}
 
