@@ -51,8 +51,8 @@ return gamestates
 ```
 (\*1): The already required gamestates are stored in the `loaded` table with gamestate names used as keys.  
 (\*2): When gamestates change, "exit" callback of the current state is called (if it is defined).    
-(\*3): `get_key_for_value` traverses `loaded` table and extracts the name corresponding to the `current_state`
-table.  
+(\*3): `get_key_for_value` traverses `loaded` table and extracts the name under which the `current_state`
+is stored in that table.  
 (\*4): `current_state` now points to the new gamestate.  
 (\*5): If the new state hasn't been loaded already, it is required and cached in the `loaded` table. After that, 'load' callback of that state is called.  
 (\*6): After that, "enter" callback is called. Both "load" and "enter" receive old gamestate 
