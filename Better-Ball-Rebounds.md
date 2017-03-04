@@ -130,4 +130,6 @@ function ball.min_angle_rebound()
    end
    ball.speed = vector( new_vx, new_vy )
 end
+
+local sign = math.sign or function(x) return x < 0 and -1 or x > 0 and 1 or 0 end
 ```
