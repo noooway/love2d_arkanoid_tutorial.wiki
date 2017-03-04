@@ -102,3 +102,32 @@ function collisions.ball_platform_collision( ball, platform )
    end      
 end
 ```
+
+4. Ball-wall rebound.
+This is also normal rebound.
+Due to platform-ball rebound algorithm, it is possible that ball will rebound almost horizontally.
+This is undesirable.
+To prevent it, I'll define minimal angle to horizontal on wall collision. 
+
+```lua
+function ball.wall_rebound( shift_ball )
+   ball.normal_rebound( shift_ball )
+   ball.min_angle_rebound()
+   ball.increase_collision_counter()
+   ball.increase_speed_after_collision()
+end
+
+function ball.min_angle_rebound()
+   local min_horizontal_rebound_angle = math.rad( 20 )
+   local vx, vy = ball.speed:unpack()
+   local new_vx, new_vy = vx, vy
+   rebound_angle = math.abs( math.atan( vy / vx ) )
+   if rebound_angle < min_horizontal_rebound_angle then
+      new_vx = sign( vx ) * ball.speed:len() *
+         math.cos( min_horizontal_rebound_angle )
+      new_vy = sign( vy ) * ball.speed:len() *
+         math.sin( min_horizontal_rebound_angle )
+   end
+   ball.speed = vector( new_vx, new_vy )
+end
+```
