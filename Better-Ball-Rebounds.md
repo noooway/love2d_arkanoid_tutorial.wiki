@@ -69,7 +69,7 @@ function ball.platform_rebound( shift_ball, platform )
 end
 
 function ball.rotate_speed( shift_ball, platform )
-   local actual_shift = ball.get_actual_shift( shift_ball )
+   local actual_shift = ball.determine_actual_shift( shift_ball )
    if actual_shift.y ~= 0 then
       local max_rotation_degrees = 30
       local ball_center = ball.position
@@ -83,15 +83,16 @@ function ball.rotate_speed( shift_ball, platform )
    end
 end
 
-function ball.get_actual_shift( shift_ball )
+function ball.determine_actual_shift( shift_ball )
+   local actual_shift = vector( 0, 0 )
    local min_shift = math.min( math.abs( shift_ball.x ),
-                               math.abs( shift_ball.y ) )
+                               math.abs( shift_ball.y ) )  
    if math.abs( shift_ball.x ) == min_shift then
-      shift_ball.y = 0
+      actual_shift.x = shift_ball.x
    else
-      shift_ball.x = 0
+      actual_shift.y = shift_ball.y
    end
-   return shift_ball
+   return actual_shift
 end
 
 function collisions.ball_platform_collision( ball, platform )
