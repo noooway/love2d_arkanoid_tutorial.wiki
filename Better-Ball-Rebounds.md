@@ -4,7 +4,7 @@ For each type, I explicitly define a function to handle it's rebound.
 function collisions.ball_platform_collision( ball, platform )
    .....
    if overlap then
-      ball.platform_rebound( shift_ball )
+      ball.platform_rebound( shift_ball, ..... )
    end      
 end
 
