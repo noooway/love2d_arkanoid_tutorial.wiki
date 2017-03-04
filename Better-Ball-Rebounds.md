@@ -93,7 +93,11 @@ function ball.get_actual_shift( shift_ball )
    end
    return shift_ball
 end
-```
 
-
+function collisions.ball_platform_collision( ball, platform )
+   .....
+   if overlap then
+      ball.platform_rebound( shift_ball, platform )
+   end      
+end
 ```
