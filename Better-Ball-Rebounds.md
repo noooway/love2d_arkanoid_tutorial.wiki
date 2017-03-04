@@ -51,3 +51,46 @@ function ball.increase_speed_after_collision()
 end
 ```
 
+3. Ball-platform rebound.
+Rebound angle should depend on the point of ball-platform collision.
+My first attempt was to bind rebound angle to collision point, i.e.
+`ball_speed_direction = collision.x / platform.half_width * max_rebound_angle`.
+However, I don't like such an approach and find it more natural to rotate
+the ball's speed on some angle, depending on collision point.
+```lua
+function ball.platform_rebound( shift_ball )
+   ball.normal_rebound( shift_ball )
+   ball.rotate_speed( shift_ball )
+   ball.increase_collision_counter()
+   ball.increase_speed_after_collision()
+end
+
+function ball.rotate_speed( shift_ball )
+   local actual_shift = ball.get_actual_shift( shift_ball )
+   if actual_shift.y ~= 0 then
+      local max_rotation_degrees = 30
+      local ball_center = ball.position
+      local platform_center = platform.position +
+         vector( platform.width / 2, platform.height / 2  )
+      local separation = ( ball_center - platform_center )
+      local rotation_deg = separation.x / ( platform.width / 2 ) *
+         max_rotation_degrees
+      local rotation_rad = rotation_deg / 180 * math.pi      
+      ball.speed:rotate_inplace( rotation_rad )
+   end
+end
+
+function ball.get_actual_shift( shift_ball )
+   local min_shift = math.min( math.abs( shift_ball.x ),
+                               math.abs( shift_ball.y ) )
+   if math.abs( shift_ball.x ) == min_shift then
+      shift_ball.y = 0
+   else
+      shift_ball.x = 0
+   end
+   return shift_ball
+end
+```
+
+
+```
