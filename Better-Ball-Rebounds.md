@@ -44,8 +44,7 @@ end
 function ball.increase_speed_after_collision()
    local speed_increase = 20
    local each_n_collisions = 10
-   if ball.collision_counter ~= 0 and
-      ball.collision_counter % each_n_collisions == 0 then
+   if ball.collision_counter ~= 0 and ball.collision_counter % each_n_collisions == 0 then
       ball.speed = ball.speed + ball.speed:normalized() * speed_increase
    end
 end
