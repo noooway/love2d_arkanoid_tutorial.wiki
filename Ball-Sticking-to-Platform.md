@@ -45,7 +45,7 @@ Finally, we have to launch the ball on key press. This function just drops stuck
 
 ```lua
 .....
-local first_launch_speed = vector( -250, -250 )
+local first_launch_speed = vector( -150, -300 )
 ball.speed = vector( 0, 0 )
 ball.image = love.graphics.newImage( "img/800x600/ball.png" )
 .....
