@@ -22,9 +22,9 @@ function platform.follow_mouse( dt )
    elseif x < left_wall_plus_half_platform then
       platform.position.x =
          left_wall_plus_half_platform - platform.width / 2
-   elseif x > right_border_minus_half_platform then
+   elseif x > right_wall_minus_half_platform then
       platform.position.x =
-         right_border_minus_half_platform - platform.width / 2
+         right_wall_minus_half_platform - platform.width / 2
    end
 end
 ```
