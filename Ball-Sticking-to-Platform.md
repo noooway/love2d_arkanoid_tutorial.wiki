@@ -40,3 +40,27 @@ function game.update( dt )
    .....
 end
 ```
+
+Finally, we have to launch the ball on key press. This function just drops stuck_to_platform flag and sets nonzero velocity to the ball. Initial velocity have to be stored in the Ball class. For now, we can simply insert a keypress callback in the Ball class, but we'll have to modify this arrangement in the next part.
+
+```lua
+.....
+local first_launch_speed = vector( -250, -250 )
+ball.speed = vector( 0, 0 )
+ball.image = love.graphics.newImage( "img/800x600/ball.png" )
+.....
+
+function ball.launch_from_platform()
+   if ball.stuck_to_platform then
+      ball.stuck_to_platform = false
+      ball.speed = first_launch_speed:clone()
+   end
+end
+
+function game.keyreleased( key, code )
+   .....
+   elseif key == ' ' then
+      ball.launch_from_platform()
+   elseif .....
+end
+```
