@@ -31,3 +31,19 @@ end
 Second: the platform moves to the coursor immediately. It allows cheating: pause the game, position the coursor, continue. But I just ignore it.
 
 Let's also add appropriate callback to launch the ball on mouse press.
+```lua
+function game.mousereleased( x, y, button, istouch )
+   if button == 'l' or button == 1 then
+      ball.launch_from_platform()
+   elseif button == 'r' or button == 2 then
+      music:pause()
+      gamestates.set_state(
+         "gamepaused",
+         { ball, platform, bricks, walls, lives_display } )
+   end
+end
+
+function love.mousereleased( x, y, button, istouch )
+   gamestates.state_event( "mousereleased", x, y, button, istouch )
+end
+```
