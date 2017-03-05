@@ -43,6 +43,13 @@ function game.mousereleased( x, y, button, istouch )
    end
 end
 
+function love.mousereleased( x, y, button, istouch )
+   gamestates.state_event( "mousereleased", x, y, button, istouch )
+end
+```
+
+Transition between the gamestates is also controlled from the mouse:
+```lua
 function gamepaused.mousereleased( x, y, button, istouch )
    if button == 'l' or button == 1 then
       gamestates.set_state( "game" )
@@ -50,9 +57,6 @@ function gamepaused.mousereleased( x, y, button, istouch )
       love.event.quit()
    end   
 end
-
-function love.mousereleased( x, y, button, istouch )
-   gamestates.state_event( "mousereleased", x, y, button, istouch )
-end
 ```
+
 Same for the "menu" and "gamefinished".
