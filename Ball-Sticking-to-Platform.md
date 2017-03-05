@@ -13,3 +13,30 @@ ball.separation_from_platform_center = vector(
 ball.position = platform_starting_pos +
    ball.separation_from_platform_center
 ```
+
+In fact, there is no need to worry about the initial platform coordinates, since the ball will be positioned relative to platform center automatically on first call to update method.
+
+In ball.update we need to insert check of the stuck_to_platform flag. If it is on, we need to set ball position relative to platform position. Unfortunately, to do this, we also have to pass platform coordinates to ball.update. There is no way to avoid this, unfortunately. It is easier to pass whole platform object alltogether instead of just coordinates.
+
+```lua
+function ball.update( dt, platform )
+   ball.position = ball.position + ball.speed * dt
+   if ball.stuck_to_platform then
+      ball.follow_platform( platform )
+   end
+   ball.check_escape_from_screen()   
+end
+
+function ball.follow_platform( platform )   
+   local platform_center = vector(
+      platform.position.x + platform.width / 2,
+      platform.position.y + platform.height / 2 )
+   ball.position = platform_center + ball.separation_from_platform_center
+end
+
+function game.update( dt )
+   ball.update( dt, platform )
+   platform.update( dt )
+   .....
+end
+```
