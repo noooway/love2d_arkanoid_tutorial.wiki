@@ -43,7 +43,16 @@ function game.mousereleased( x, y, button, istouch )
    end
 end
 
+function gamepaused.mousereleased( x, y, button, istouch )
+   if button == 'l' or button == 1 then
+      gamestates.set_state( "game" )
+   elseif button == 'r' or button == 2 then
+      love.event.quit()
+   end   
+end
+
 function love.mousereleased( x, y, button, istouch )
    gamestates.state_event( "mousereleased", x, y, button, istouch )
 end
 ```
+Same for the "menu" and "gamefinished".
