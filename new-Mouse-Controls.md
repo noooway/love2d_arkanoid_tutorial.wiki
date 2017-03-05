@@ -28,3 +28,6 @@ function platform.follow_mouse( dt )
    end
 end
 ```
+Second: the platform moves to the coursor immediately. It allows cheating: pause the game, position the coursor, continue. But I just ignore it.
+
+Let's also add appropriate callback to launch the ball on mouse press.
