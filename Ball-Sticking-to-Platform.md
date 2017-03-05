@@ -64,3 +64,14 @@ function game.keyreleased( key, code )
    elseif .....
 end
 ```
+
+When the ball is lost, it is necessary to reposition it on the platform.
+The ball position relative to the platform will be set automatically at the ball.update.
+```lua
+function ball.reposition()
+   ball.escaped_screen = false
+   ball.collision_counter = 0
+   ball.stuck_to_platform = true
+   ball.speed = vector( 0, 0 )
+end
+```
