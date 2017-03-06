@@ -60,3 +60,26 @@ function bonuses.is_decrease( single_bonus )
    return ( col == 6 )
 end
 ```
+
+3) Accelerate-decelerate ball
+
+```lua
+function bonuses.bonus_collected( i, bonus, ball, platform )
+   if bonuses.is_slowdown( bonus ) then
+      ball.react_on_slow_down_bonus()
+   elseif bonuses.is_accelerate( bonus ) then
+      ball.react_on_accelerate_bonus()
+   elseif 
+   .....
+end
+
+function ball.react_on_slow_down_bonus()
+   local slowdown = 0.7
+   ball.speed = ball.speed * slowdown
+end
+
+function ball.react_on_accelerate_bonus()
+   local accelerate = 1.3
+   ball.speed = ball.speed * accelerate
+end
+```
