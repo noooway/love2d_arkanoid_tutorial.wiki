@@ -14,3 +14,34 @@ function bonuses.is_glue( single_bonus )
 end
 ```
 
+2) When glue bonus is caught, platform tile is changed and `glued` flag is raised.
+```lua
+function platform.react_on_glue_bonus()
+   platform.glued = true
+   if platform.size == "small" then
+      platform.quad = love.graphics.newQuad(
+         platform.small_tile_x_pos + platfrom.glued_x_pos_shift,
+         platform.small_tile_y_pos,
+         platform.small_tile_width,
+         platform.small_tile_height,
+         platform.tileset_width,
+         platform.tileset_height )
+   elseif platform.size == "norm" then
+      platform.quad = love.graphics.newQuad(
+         platform.norm_tile_x_pos + platfrom.glued_x_pos_shift,
+         platform.norm_tile_y_pos,
+         platform.norm_tile_width,
+         platform.norm_tile_height,
+         platform.tileset_width,
+         platform.tileset_height )
+   elseif platform.size == "large" then
+      platform.quad = love.graphics.newQuad(
+         platform.large_tile_x_pos + platfrom.glued_x_pos_shift,
+         platform.large_tile_y_pos,
+         platform.large_tile_width,
+         platform.large_tile_height,
+         platform.tileset_width,
+         platform.tileset_height )
+   end   
+end
+```
