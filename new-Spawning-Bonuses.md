@@ -188,3 +188,20 @@ end
 ```
 
 4.2) New bonus is added on brick destruction.
+```lua
+function bricks.brick_hit_by_ball( i, brick, shift_ball, bonuses )
+   if bricks.is_simple( brick ) then
+      bonuses.new_bonus( brick.position, brick.bonustype )
+      table.remove( bricks.current_level_bricks, i )
+      simple_break_sound:play()
+   elseif 
+   .....
+   elseif bricks.is_cracked( brick ) then
+      bonuses.new_bonus( brick.position, brick.bonustype )
+      table.remove( bricks.current_level_bricks, i )
+      armored_break_sound:play()
+   elseif 
+   .....
+   end
+end
+```
