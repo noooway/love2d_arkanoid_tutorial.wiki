@@ -144,3 +144,35 @@ function platform.react_on_increase_bonus()
    end
 end
 ```
+
+5) Care should be taken regarding platform sizes if next level is reached or the ball is lost.
+```lua
+function game.enter( prev_state, ... )
+   .....
+   if args and args.current_level then
+      .....
+      ball.reposition()
+      platform.reset_size_to_norm()
+   end      
+end
+
+
+function game.check_no_more_balls( ball, lives_display )
+   if ball.escaped_screen then
+      .....
+         ball.reposition()
+         platform.reset_size_to_norm()
+      .....
+   end
+end
+
+function platform.reset_size_to_norm()
+   platform.width = platform.norm_tile_width
+   platform.height = platform.norm_tile_height
+   platform.quad = love.graphics.newQuad(
+      platform.norm_tile_x_pos, platform.norm_tile_y_pos,
+      platform.norm_tile_width, platform.norm_tile_height,
+      platform.tileset_width, platform.tileset_height )
+   platform.size = "norm"   
+end
+```
