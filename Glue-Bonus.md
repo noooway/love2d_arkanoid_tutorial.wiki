@@ -48,3 +48,34 @@ end
 
 5) The glued effect is removed if any other bonus is caught, the ball is lost, or the next level is reached.
 ...
+
+```lua
+function platform.remove_glued_effect()
+   platform.glued = false
+   if platform.size == "small" then
+      platform.quad = love.graphics.newQuad(
+         platform.small_tile_x_pos,
+         platform.small_tile_y_pos,
+         platform.small_tile_width,
+         platform.small_tile_height,
+         platform.tileset_width,
+         platform.tileset_height )
+   elseif platform.size == "norm" then
+      platform.quad = love.graphics.newQuad(
+         platform.norm_tile_x_pos,
+         platform.norm_tile_y_pos,
+         platform.norm_tile_width,
+         platform.norm_tile_height,
+         platform.tileset_width,
+         platform.tileset_height )
+   elseif platform.size == "large" then
+      platform.quad = love.graphics.newQuad(
+         platform.large_tile_x_pos,
+         platform.large_tile_y_pos,
+         platform.large_tile_width,
+         platform.large_tile_height,
+         platform.tileset_width,
+         platform.tileset_height )
+   end      
+end
+```
