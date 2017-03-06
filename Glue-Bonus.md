@@ -45,3 +45,6 @@ function platform.react_on_glue_bonus()
    end   
 end
 ```
+
+5) The glued effect is removed if any other bonus is caught, the ball is lost, or the next level is reached.
+...
