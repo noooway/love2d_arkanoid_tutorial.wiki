@@ -46,6 +46,8 @@ function platform.react_on_glue_bonus()
 end
 ```
 
+3) Ball-platform collision depends on the value of the `glued` flag.
+
 5) The glued effect is removed if any other bonus is caught, the ball is lost, or the next level is reached.
 ...
 
