@@ -128,3 +128,35 @@ return {
    }
 }
 ```
+
+3.2) Bind bonus type to brick. 
+```lua
+function bricks.construct_level( level )
+   .....
+   for row_index, row in pairs( level.bricks ) do
+      for col_index, bricktype in pairs( row ) do
+         if bricktype ~= 0 then
+            .....
+            local new_brick_position = vector( new_brick_position_x,
+                                               new_brick_position_y )
+            local bonustype = level.bonuses[ row_index ][ col_index ]
+            local new_brick = bricks.new_brick( new_brick_position,
+                                                bricks.brick_width,
+                                                bricks.brick_height,
+                                                bricktype,
+                                                bonustype )
+            table.insert( bricks.current_level_bricks, new_brick )
+         end
+      end
+   end
+end
+
+function bricks.new_brick( position, width, height, bricktype, bonustype )
+   return( { position = position,
+             width = width or bricks.brick_width,
+             height = height or bricks.brick_height,
+             bricktype = bricktype,          
+             quad = bricks.bricktype_to_quad( bricktype ),
+             bonustype = bonustype } )
+end
+```
