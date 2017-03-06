@@ -25,3 +25,38 @@ function collisions.platform_bonuses_collision( platform, bonuses, ball )
 end
 ```
 
+2) Determine bonus type
+```lua
+function bonuses.bonus_collected( i, bonus, ball, platform )
+   if bonuses.is_slowdown( bonus ) then
+      .....
+   elseif bonuses.is_accelerate( bonus ) then
+      .....
+   elseif bonuses.is_increase( bonus ) then
+      .....
+   elseif bonuses.is_decrease( bonus ) then
+      .....
+   end
+   table.remove( bonuses.current_level_bonuses, i )
+end
+
+function bonuses.is_slowdown( single_bonus )
+   local col = single_bonus.bonustype % 10
+   return ( col == 1 )
+end
+
+function bonuses.is_accelerate( single_bonus )
+   local col = single_bonus.bonustype % 10
+   return ( col == 5 )
+end
+
+function bonuses.is_increase( single_bonus )
+   local col = single_bonus.bonustype % 10
+   return ( col == 3 )
+end
+
+function bonuses.is_decrease( single_bonus )
+   local col = single_bonus.bonustype % 10
+   return ( col == 6 )
+end
+```
