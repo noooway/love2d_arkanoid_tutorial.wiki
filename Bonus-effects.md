@@ -13,8 +13,8 @@ function collisions.platform_bonuses_collision( platform, bonuses, ball )
                width = platform.width,
                height = platform.height }
    for i, bonus in pairs( bonuses.current_level_bonuses ) do
-      local a = { x = bonus.position.x,
-                  y = bonus.position.y,
+      local a = { x = bonus.position.x - bonuses.radius,
+                  y = bonus.position.y - bonuses.radius,
                   width = 2 * bonuses.radius,
                   height = 2 * bonuses.radius }      
       overlap = collisions.check_rectangles_overlap( a, b )
