@@ -30,7 +30,7 @@
 2. Ball Launch From Platform (Two Objects Moving Together) ([draft](https://github.com/noooway/love2d_arkanoid_tutorial/wiki/Ball-Launch-From-Platform))
 3. Mouse Controls ([draft](https://github.com/noooway/love2d_arkanoid_tutorial/wiki/Mouse-Controls))
 4. Spawning Bonuses ([draft](https://github.com/noooway/love2d_arkanoid_tutorial/wiki/Spawning-Bonuses))
-5. Bonus Effects ([deprecated](https://github.com/noooway/love2d_arkanoid_tutorial/wiki/Bonus-effects))
+5. Bonus Effects ([draft](https://github.com/noooway/love2d_arkanoid_tutorial/wiki/Bonus-effects))
 6. Details: Add-New-Ball Bonus ([deprecated](https://github.com/noooway/love2d_arkanoid_tutorial/wiki/Details:-Add-New-Ball-Bonus))
 7. Details: Glue Bonus ([deprecated](https://github.com/noooway/love2d_arkanoid_tutorial/wiki/Details:-Glue-Bonus))
 8. Details: Random Bonuses ([deprecated](https://github.com/noooway/love2d_arkanoid_tutorial/wiki/Details:-Random-Bonuses))
