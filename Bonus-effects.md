@@ -2,10 +2,7 @@
 ```lua
 function collisions.resolve_collisions( ball, platform,
                                         walls, bricks, bonuses )
-   collisions.ball_platform_collision( ball, platform )
-   collisions.ball_walls_collision( ball, walls )
-   collisions.ball_bricks_collision( ball, bricks, bonuses )
-   collisions.platform_walls_collision( platform, walls )
+   .....
    collisions.platform_bonuses_collision( platform, bonuses, ball )
 end
 
