@@ -83,3 +83,64 @@ function ball.react_on_accelerate_bonus()
    ball.speed = ball.speed * accelerate
 end
 ```
+
+4) Platfrom increase-decrease
+```lua
+function bonuses.bonus_collected( i, bonus, ball, platform )
+   if 
+      .....
+   elseif bonuses.is_increase( bonus ) then
+      platform.react_on_decrease_bonus()
+   elseif bonuses.is_decrease( bonus ) then
+      platform.react_on_increase_bonus()
+   end
+   table.remove( bonuses.current_level_bonuses, i )
+end
+```
+
+```lua
+...
+platform.width = platform.norm_tile_width
+platform.height = platform.norm_tile_height
+platform.size = "norm"
+
+function platform.react_on_decrease_bonus()
+   if platform.size == "norm" then
+      platform.width = platform.small_tile_width
+      platform.height = platform.small_tile_height
+      platform.quad = love.graphics.newQuad(
+         platform.small_tile_x_pos, platform.small_tile_y_pos,
+         platform.small_tile_width, platform.small_tile_height,
+         platform.tileset_width, platform.tileset_height )
+      platform.size = "small"
+   elseif platform.size == "large" then
+      platform.width = platform.norm_tile_width
+      platform.height = platform.norm_tile_height
+      platform.quad = love.graphics.newQuad(
+         platform.norm_tile_x_pos, platform.norm_tile_y_pos,
+         platform.norm_tile_width, platform.norm_tile_height,
+         platform.tileset_width, platform.tileset_height )
+      platform.size = "norm"     
+   end
+end
+
+function platform.react_on_increase_bonus()
+   if platform.size == "small" then
+      platform.width = platform.norm_tile_width
+      platform.height = platform.norm_tile_height
+      platform.quad = love.graphics.newQuad(
+         platform.norm_tile_x_pos, platform.norm_tile_y_pos,
+         platform.norm_tile_width, platform.norm_tile_height,
+         platform.tileset_width, platform.tileset_height )
+      platform.size = "norm"
+   elseif platform.size == "norm" then
+      platform.width = platform.large_tile_width
+      platform.height = platform.large_tile_height
+      platform.quad = love.graphics.newQuad(
+         platform.large_tile_x_pos, platform.large_tile_y_pos,
+         platform.large_tile_width, platform.large_tile_height,
+         platform.tileset_width, platform.tileset_height )
+      platform.size = "large"
+   end
+end
+```
