@@ -160,3 +160,31 @@ function bricks.new_brick( position, width, height, bricktype, bonustype )
              bonustype = bonustype } )
 end
 ```
+
+4) Spawn bonus on brick destruction.
+4.1) Bonuses are passed into brick-ball collision.
+```lua
+function game.update( dt )
+   .....
+   collisions.resolve_collisions( ball, platform, walls, bricks, bonuses )
+   .....
+end
+
+function collisions.resolve_collisions( ball, platform,
+					walls, bricks, bonuses )
+   .....
+   collisions.ball_bricks_collision( ball, bricks, bonuses )
+   .....
+end
+
+function collisions.ball_bricks_collision( ball, bricks, bonuses )
+   .....
+      if overlap then    
+         ball.brick_rebound( shift_ball )
+         bricks.brick_hit_by_ball( i, brick, shift_ball, bonuses )
+      end
+   .....
+end
+```
+
+4.2) New bonus is added on brick destruction.
