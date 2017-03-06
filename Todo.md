@@ -38,3 +38,5 @@ Consider to avoid OOP altogether: https://love2d.org/forums/viewtopic.php?p=2070
 4) After pt.8 in mousereleased callback: button == 'l' or button == 1  ( for love.0.10.* )
 
 5) After 1.05 in levels.switch_to_next_level replace elseif with else
+
+6) Remove ball from switch_to_next_level
