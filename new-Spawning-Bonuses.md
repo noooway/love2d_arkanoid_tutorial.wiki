@@ -64,6 +64,10 @@ function bonuses.draw()
    end
 end
 
+function bonuses.add_bonus( bonus )
+   table.insert( bonuses.current_level_bonuses, bonus )
+end
+
 function bonuses.clear_current_level_bonuses()
    for i in pairs( bonuses.current_level_bonuses ) do
       bonuses.current_level_bonuses[i] = nil
@@ -191,17 +195,27 @@ end
 ```lua
 function bricks.brick_hit_by_ball( i, brick, shift_ball, bonuses )
    if bricks.is_simple( brick ) then
-      bonuses.new_bonus( brick.position, brick.bonustype )
+      bonuses.add_bonus(
+         bonuses.new_bonus(
+            vector( brick.position.x + brick.width / 2,
+                    brick.position.y + brick.height / 2 ),
+            brick.bonustype )
+      )
       table.remove( bricks.current_level_bricks, i )
       simple_break_sound:play()
    elseif 
-   .....
+      .....
    elseif bricks.is_cracked( brick ) then
-      bonuses.new_bonus( brick.position, brick.bonustype )
+      bonuses.add_bonus(
+         bonuses.new_bonus(
+            vector( brick.position.x + brick.width / 2,
+                    brick.position.y + brick.height / 2 ),
+            brick.bonustype )
+      )
       table.remove( bricks.current_level_bricks, i )
       armored_break_sound:play()
    elseif 
-   .....
+      .....
    end
 end
 ```
