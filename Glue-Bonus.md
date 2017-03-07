@@ -47,6 +47,40 @@ end
 ```
 
 3) Ball-platform collision depends on the value of the `glued` flag.
+```lua
+local first_launch_speed = vector( -150, -300 )
+ball.platform_launch_speed = first_launch_speed:clone()
+
+function ball.platform_rebound( shift_ball, platform )
+   ball.increase_collision_counter()
+   ball.increase_speed_after_collision()
+   if not platform.glued then
+      ball.normal_rebound( shift_ball )
+      ball.rotate_speed( shift_ball, platform )
+   else
+      ball.normal_rebound( shift_ball )
+      ball.rotate_speed( shift_ball, platform )
+      ball.platform_launch_speed = ball.speed:clone()
+      ball.stuck_to_platform = true      
+      ball.speed = vector( 0, 0 )
+      local platform_center = vector(
+         platform.position.x + platform.width / 2,
+         platform.position.y + platform.height / 2 )
+      local ball_center = ball.position:clone()
+      ball.separation_from_platform_center =
+         ball_center - platform_center
+      print( ball.separation_from_platform_center )
+   end
+end
+
+function ball.launch_from_platform()
+   if ball.stuck_to_platform then
+      ball.stuck_to_platform = false
+      ball.speed = ball.platform_launch_speed:clone()
+   end
+end
+```
+
 
 5) The glued effect is removed if any other bonus is caught, the ball is lost, or the next level is reached.
 ...
