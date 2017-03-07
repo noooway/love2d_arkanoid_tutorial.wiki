@@ -39,4 +39,5 @@ Consider to avoid OOP altogether: https://love2d.org/forums/viewtopic.php?p=2070
 
 5) After 1.05 in levels.switch_to_next_level replace elseif with else
 
-6) Remove ball from switch_to_next_level
+6) Remove ball from switch_to_next_level  
+7) local small_shift_to_prevent_overlap = 0.1 in check_rectangles_overlap
