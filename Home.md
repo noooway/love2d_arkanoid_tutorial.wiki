@@ -40,7 +40,7 @@ The code can be downloaded using `git`
 cd /your-path/
 git clone https://github.com/noooway/love2d_arkanoid_tutorial
 ```
-or by Github's "Clone or download" -> "Download ZIP" button.
+or by Github's ["Clone or download->Download ZIP"](https://github.com/noooway/love2d_arkanoid_tutorial/archive/master.zip) button.
 
 Each step can be run with the LÖVE interpreter by issuing a `love` 
 command followed by the folder name, for example
