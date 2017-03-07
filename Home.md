@@ -40,7 +40,7 @@ The code can be downloaded using `git`
 cd /your-path/
 git clone https://github.com/noooway/love2d_arkanoid_tutorial
 ```
-or by Github's ["Clone or download->Download ZIP"](https://github.com/noooway/love2d_arkanoid_tutorial/archive/master.zip) button.
+or by Github's ["Clone or download -> Download ZIP"](https://github.com/noooway/love2d_arkanoid_tutorial/archive/master.zip) button.
 
 Each step can be run with the LÖVE interpreter by issuing a `love` 
 command followed by the folder name, for example
@@ -83,8 +83,8 @@ Contents:
 3. Mouse Controls ([draft](https://github.com/noooway/love2d_arkanoid_tutorial/wiki/Mouse-Controls))
 4. Spawning Bonuses ([draft](https://github.com/noooway/love2d_arkanoid_tutorial/wiki/Spawning-Bonuses))
 5. Bonus Effects ([draft](https://github.com/noooway/love2d_arkanoid_tutorial/wiki/Bonus-effects))
-6. Details: Add-New-Ball Bonus ([deprecated](https://github.com/noooway/love2d_arkanoid_tutorial/wiki/Details:-Add-New-Ball-Bonus))
-7. Details: Glue Bonus ([deprecated](https://github.com/noooway/love2d_arkanoid_tutorial/wiki/Details:-Glue-Bonus))
+6. Glue Bonus ([draft](https://github.com/noooway/love2d_arkanoid_tutorial/wiki/Glue-Bonus))
+7. Details: Add-New-Ball Bonus ([deprecated](https://github.com/noooway/love2d_arkanoid_tutorial/wiki/Details:-Add-New-Ball-Bonus))
 8. Details: Random Bonuses ([deprecated](https://github.com/noooway/love2d_arkanoid_tutorial/wiki/Details:-Random-Bonuses))
 9. Menu Buttons ([deprecated](https://github.com/noooway/love2d_arkanoid_tutorial/wiki/Menu-Buttons))
 10. Lives and Score ([deprecated](https://github.com/noooway/love2d_arkanoid_tutorial/wiki/Lives-and-Score))
