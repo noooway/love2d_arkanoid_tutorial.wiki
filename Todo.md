@@ -1,11 +1,11 @@
 **Current Goals**  
 1. Proceed to Chapter 3.    
 2. Start to advertise to receive feedback on Ch1 and Ch2.         
-3. Update graphics and sound: team up with/commission artist and sound effects guy. 
+3. Update graphics and sound: team up with/commission artist and sound effects guy.    
 4. Start writing appendices.
 
 **Ideas**  
-1) Appendices:
+1) Appendices:  
 A-1: Modules Using Environment  
 B-1: Intro to Classes  
 B-2: Rewrite 2-08 using classes  
