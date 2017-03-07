@@ -85,7 +85,7 @@ end
 4) The glued effect is removed if any other bonus is caught.
 ```lua
 function bonuses.bonus_collected( i, bonus, ball, platform )
-   if platform.glued and ( not bonuses.is_glue( bonus ) ) then
+   if not bonuses.is_glue( bonus ) then
       platform.remove_glued_effect()
       ball.launch_from_platform()
    end
@@ -94,32 +94,34 @@ function bonuses.bonus_collected( i, bonus, ball, platform )
 end
 
 function platform.remove_glued_effect()
-   platform.glued = false
-   if platform.size == "small" then
-      platform.quad = love.graphics.newQuad(
-         platform.small_tile_x_pos,
-         platform.small_tile_y_pos,
-         platform.small_tile_width,
-         platform.small_tile_height,
-         platform.tileset_width,
-         platform.tileset_height )
-   elseif platform.size == "norm" then
-      platform.quad = love.graphics.newQuad(
-         platform.norm_tile_x_pos,
-         platform.norm_tile_y_pos,
-         platform.norm_tile_width,
-         platform.norm_tile_height,
-         platform.tileset_width,
-         platform.tileset_height )
-   elseif platform.size == "large" then
-      platform.quad = love.graphics.newQuad(
-         platform.large_tile_x_pos,
-         platform.large_tile_y_pos,
-         platform.large_tile_width,
-         platform.large_tile_height,
-         platform.tileset_width,
-         platform.tileset_height )
-   end      
+   if platform.glued then
+      platform.glued = false
+      if platform.size == "small" then
+         platform.quad = love.graphics.newQuad(
+            platform.small_tile_x_pos,
+            platform.small_tile_y_pos,
+            platform.small_tile_width,
+            platform.small_tile_height,
+            platform.tileset_width,
+            platform.tileset_height )
+      elseif platform.size == "norm" then
+         platform.quad = love.graphics.newQuad(
+            platform.norm_tile_x_pos,
+            platform.norm_tile_y_pos,
+            platform.norm_tile_width,
+            platform.norm_tile_height,
+            platform.tileset_width,
+            platform.tileset_height )
+      elseif platform.size == "large" then
+         platform.quad = love.graphics.newQuad(
+            platform.large_tile_x_pos,
+            platform.large_tile_y_pos,
+            platform.large_tile_width,
+            platform.large_tile_height,
+            platform.tileset_width,
+            platform.tileset_height )
+      end
+   end
 end
 ```
 
