@@ -82,10 +82,17 @@ end
 ```
 
 
-5) The glued effect is removed if any other bonus is caught, the ball is lost, or the next level is reached.
-...
-
+4) The glued effect is removed if any other bonus is caught.
 ```lua
+function bonuses.bonus_collected( i, bonus, ball, platform )
+   if platform.glued and ( not bonuses.is_glue( bonus ) ) then
+      platform.remove_glued_effect()
+      ball.launch_from_platform()
+   end
+   .....
+   table.remove( bonuses.current_level_bonuses, i )
+end
+
 function platform.remove_glued_effect()
    platform.glued = false
    if platform.size == "small" then
@@ -113,5 +120,31 @@ function platform.remove_glued_effect()
          platform.tileset_width,
          platform.tileset_height )
    end      
+end
+```
+
+5) The effect is also removed if the ball is lost, or the next level is reached.
+```lua
+function game.enter( prev_state, ... )
+   .....
+   if args and args.current_level then
+      .....
+      ball.reposition()
+      platform.remove_bonuses_effects()
+   end      
+end
+
+function game.check_no_more_balls( ball, lives_display )
+   if ball.escaped_screen then
+         .....
+         ball.reposition()
+         platform.remove_bonuses_effects()
+         .....
+   end
+end
+
+function platform.remove_bonuses_effects()
+   platform.remove_glued_effect()
+   platform.reset_size_to_norm()
 end
 ```
