@@ -312,7 +312,7 @@ end
 
 5.2) Glue and launch from platform
 ```lua
-function balls.launch_from_platform()
+function balls.launch_single_ball_from_platform()
    for _, single_ball in pairs( balls.current_balls ) do
       if single_ball.stuck_to_platform then
          single_ball.stuck_to_platform = false
@@ -330,7 +330,7 @@ function bonuses.bonus_collected( i, bonus, balls, platform )
    .....
 end
 
-function balls.launch_all_glued_balls()
+function balls.launch_all_balls_from_platform()
    for _, single_ball in pairs( balls.current_balls ) do
       if single_ball.stuck_to_platform then
          single_ball.stuck_to_platform = false
