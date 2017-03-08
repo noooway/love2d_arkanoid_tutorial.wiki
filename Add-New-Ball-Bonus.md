@@ -257,6 +257,21 @@ function balls.check_balls_escaped_from_screen()
 end
 ```
 
+4.2) Construct the ball at level start a.k.a. reset
+```lua
+function balls.reset()
+   balls.no_more_balls = false
+   for i in pairs( balls.current_balls ) do
+      balls.current_balls[i] = nil
+   end
+   local position = platform_starting_pos +
+      ball_separation_from_platform_center_on_start
+   local speed = vector( 0, 0 )
+   local platform_launch_speed = first_launch_speed:clone()
+   local stuck_to_platform = true
+   balls.new_ball( position, speed, platform_launch_speed, stuck_to_platform )
+end
+```
 
 5) Reaction on bonuses
 
