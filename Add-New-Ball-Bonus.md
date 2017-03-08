@@ -311,6 +311,33 @@ end
 
 
 5.2) Glue and launch from platform
+```lua
+function balls.launch_from_platform()
+   for _, single_ball in pairs( balls.current_balls ) do
+      if single_ball.stuck_to_platform then
+         single_ball.stuck_to_platform = false
+         single_ball.speed = single_ball.platform_launch_speed:clone()
+      end
+      break
+   end
+end
 
+function bonuses.bonus_collected( i, bonus, balls, platform )
+   if not bonuses.is_glue( bonus ) then
+      platform.remove_glued_effect()
+      balls.launch_all_glued_balls()
+   end
+   .....
+end
+
+function balls.launch_all_glued_balls()
+   for _, single_ball in pairs( balls.current_balls ) do
+      if single_ball.stuck_to_platform then
+         single_ball.stuck_to_platform = false
+         single_ball.speed = single_ball.platform_launch_speed:clone()
+      end
+   end
+end
+```
 
 5.3) Add new ball bonus!!!
