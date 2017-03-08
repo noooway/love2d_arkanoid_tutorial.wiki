@@ -1,5 +1,5 @@
 1) Storage for the balls and constructor for a single one. 
-```
+```lua
 balls.current_balls = {}
 balls.no_more_balls = false
 
