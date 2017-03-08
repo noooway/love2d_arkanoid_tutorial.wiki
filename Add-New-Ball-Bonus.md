@@ -180,3 +180,33 @@ function balls.min_angle_rebound( single_ball )
 end
 ```
 
+3.4) Balls-bricks.
+```lua
+function collisions.balls_bricks_collision( balls, bricks, bonuses )
+   local overlap, shift_ball
+   for _, ball in pairs( balls.current_balls ) do
+      local b = { x = ball.position.x - ball.radius,
+                  y = ball.position.y - ball.radius,
+                  width = 2 * ball.radius,
+                  height = 2 * ball.radius }
+      for i, brick in pairs( bricks.current_level_bricks ) do   
+         local a = { x = brick.position.x,
+                     y = brick.position.y,
+                     width = brick.width,
+                     height = brick.height }
+         overlap, shift_ball =
+            collisions.check_rectangles_overlap( a, b )
+         if overlap then         
+            balls.brick_rebound( ball, shift_ball )
+            bricks.brick_hit_by_ball( i, brick, shift_ball, bonuses )
+         end
+      end
+   end
+end
+
+function balls.brick_rebound( single_ball, shift_ball )
+   balls.normal_rebound( single_ball, shift_ball )
+   balls.increase_collision_counter( single_ball )
+   balls.increase_speed_after_collision( single_ball )
+end
+```
