@@ -44,7 +44,8 @@ end
 ```
 
 3) Collisions
-3.1) Balls instead of a single ball.
+
+3.1) In general: balls instead of a single ball.
 ```lua
 function collisions.resolve_collisions( balls, platform,
                                         walls, bricks, bonuses )
@@ -139,3 +140,43 @@ function balls.increase_speed_after_collision( single_ball )
    end
 end
 ```
+
+3.3) Balls-walls.
+Double loop in the `collisions.balls_walls_collision`
+```lua
+function collisions.balls_walls_collision( balls, walls )
+   local overlap, shift_ball
+   for _, ball in pairs( balls.current_balls ) do
+      local b = { x = ball.position.x - ball.radius,
+                  y = ball.position.y - ball.radius,
+                  width = 2 * ball.radius,
+                  height = 2 * ball.radius }
+      for _, wall in pairs( walls.current_level_walls ) do
+         local a = { x = wall.position.x,
+                     y = wall.position.y,
+                     width = wall.width,
+                     height = wall.height }      
+         overlap, shift_ball =
+            collisions.check_rectangles_overlap( a, b )
+         if overlap then
+            balls.wall_rebound( ball, shift_ball )
+         end
+      end
+   end
+end
+
+function balls.min_angle_rebound( single_ball )
+   local min_horizontal_rebound_angle = math.rad( 20 )
+   local vx, vy = single_ball.speed:unpack()
+   local new_vx, new_vy = vx, vy
+   rebound_angle = math.abs( math.atan( vy / vx ) )
+   if rebound_angle < min_horizontal_rebound_angle then
+      new_vx = sign( vx ) * single_ball.speed:len() *
+         math.cos( min_horizontal_rebound_angle )
+      new_vy = sign( vy ) * single_ball.speed:len() *
+         math.sin( min_horizontal_rebound_angle )
+   end
+   single_ball.speed = vector( new_vx, new_vy )
+end
+```
+
