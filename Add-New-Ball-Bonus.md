@@ -216,7 +216,7 @@ end
 function collisions.platform_bonuses_collision( platform, bonuses, balls )
    .....
       if overlap then
-	 bonuses.bonus_collected( i, bonus, balls, platform )
+         bonuses.bonus_collected( i, bonus, balls, platform )
       end
    .....
 end
