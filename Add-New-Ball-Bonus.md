@@ -43,5 +43,99 @@ function balls.draw()
 end
 ```
 
+3) Collisions
+3.1) Balls instead of a single ball.
+```lua
+function collisions.resolve_collisions( balls, platform,
+                                        walls, bricks, bonuses )
+   collisions.balls_platform_collision( balls, platform )
+   collisions.balls_walls_collision( balls, walls )
+   collisions.balls_bricks_collision( balls, bricks, bonuses )
+   collisions.platform_walls_collision( platform, walls )
+   collisions.platform_bonuses_collision( platform, bonuses, balls )
+end
+```
 
+3.2) Balls-platform. Loop over balls.
+```lua
+function collisions.balls_platform_collision( balls, platform )
+   local overlap, shift_ball
+   local a = { x = platform.position.x,
+               y = platform.position.y,
+               width = platform.width,
+               height = platform.height }
+   for _, ball in pairs( balls.current_balls ) do
+      local b = { x = ball.position.x - ball.radius,
+                  y = ball.position.y - ball.radius,
+                  width = 2 * ball.radius,
+                  height = 2 * ball.radius }
+      overlap, shift_ball =
+         collisions.check_rectangles_overlap( a, b )   
+      if overlap then
+         balls.platform_rebound( ball, shift_ball, platform )
+      end
+   end
+end
 
+function balls.platform_rebound( single_ball, shift_ball, platform )
+   balls.increase_collision_counter( single_ball )
+   balls.increase_speed_after_collision( single_ball )
+   if not platform.glued then
+      balls.normal_rebound( single_ball, shift_ball )
+      balls.rotate_speed( single_ball, shift_ball, platform )
+   else
+      balls.normal_rebound( single_ball, shift_ball )
+      balls.rotate_speed( single_ball, shift_ball, platform )
+      single_ball.platform_launch_speed = single_ball.speed:clone()
+      single_ball.stuck_to_platform = true      
+      single_ball.speed = vector( 0, 0 )
+      local platform_center = vector(
+         platform.position.x + platform.width / 2,
+         platform.position.y + platform.height / 2 )
+      local ball_center = single_ball.position:clone()
+      single_ball.separation_from_platform_center =
+         ball_center - platform_center
+      print( ball.separation_from_platform_center )
+   end
+end
+
+function balls.normal_rebound( single_ball, shift_ball )
+   local actual_shift = balls.determine_actual_shift( shift_ball )
+   single_ball.position = single_ball.position + actual_shift
+   if actual_shift.x ~= 0 then
+      single_ball.speed.x = -single_ball.speed.x
+   end
+   if actual_shift.y ~= 0 then
+      single_ball.speed.y = -single_ball.speed.y
+   end
+end
+
+function balls.rotate_speed( single_ball, shift_ball, platform )
+   local actual_shift = balls.determine_actual_shift( shift_ball )
+   if actual_shift.y ~= 0 then
+      local max_rotation_degrees = 30
+      local ball_center = single_ball.position
+      local platform_center = platform.position +
+         vector( platform.width / 2, platform.height / 2  )
+      local separation = ( ball_center - platform_center )
+      local rotation_deg = separation.x / ( platform.width / 2 ) *
+         max_rotation_degrees
+      local rotation_rad = rotation_deg / 180 * math.pi      
+      single_ball.speed:rotate_inplace( rotation_rad )
+   end
+end
+
+function balls.increase_collision_counter( single_ball )
+   single_ball.collision_counter = single_ball.collision_counter + 1
+end
+
+function balls.increase_speed_after_collision( single_ball )
+   local speed_increase = 20
+   local each_n_collisions = 10
+   if single_ball.collision_counter ~= 0 and
+      single_ball.collision_counter % each_n_collisions == 0 then
+         single_ball.speed = single_ball.speed +
+            single_ball.speed:normalized() * speed_increase
+   end
+end
+```
