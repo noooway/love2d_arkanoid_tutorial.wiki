@@ -26,7 +26,7 @@ function balls.update( dt, platform )
    for _, ball in pairs( balls.current_balls ) do
       balls.update_ball( ball, dt, platform )
    end
-   balls.check_escape_from_screen()
+   balls.check_balls_escaped_from_screen()
 end
 
 function balls.draw_ball( single_ball )
@@ -210,6 +210,53 @@ function balls.brick_rebound( single_ball, shift_ball )
    balls.increase_speed_after_collision( single_ball )
 end
 ```
+4) Changes in "game".
+```lua
+local balls = require "balls"
+local platform = require "platform"
+local bricks = require "bricks"
+.....
+
+function game.update( dt )
+   balls.update( dt, platform )
+   .....
+   game.check_no_more_balls( balls, lives_display )
+   .....
+end
+```
+and so on.
+
+
+4.1) Check no more balls.
+```lua
+function game.check_no_more_balls( balls, lives_display )
+   if balls.no_more_balls then
+      lives_display.lose_life()      
+      if lives_display.lives < 0 then
+         gamestates.set_state( "gameover",
+                               { balls, platform, bricks,
+                                 bonuses, walls, lives_display } )
+      else
+         balls.reset()
+         platform.remove_bonuses_effects()
+      end
+   end
+end
+
+function balls.check_balls_escaped_from_screen()
+   for i, single_ball in pairs( balls.current_balls ) do
+      local x, y = single_ball.position:unpack()
+      local ball_top = y - single_ball.radius
+      if ball_top > love.graphics.getHeight() then
+         table.remove( balls.current_balls, i )
+      end
+   end
+   if next( balls.current_balls ) == nil then
+      balls.no_more_balls = true
+   end
+end
+```
+
 
 5) Reaction on accelerate-decelerate bonuses.
 ```lua
