@@ -210,3 +210,37 @@ function balls.brick_rebound( single_ball, shift_ball )
    balls.increase_speed_after_collision( single_ball )
 end
 ```
+
+5) Reaction on accelerate-decelerate bonuses.
+```lua
+function collisions.platform_bonuses_collision( platform, bonuses, balls )
+   .....
+      if overlap then
+	 bonuses.bonus_collected( i, bonus, balls, platform )
+      end
+   .....
+end
+
+function bonuses.bonus_collected( i, bonus, balls, platform )
+   .....
+   if bonuses.is_slowdown( bonus ) then
+      balls.react_on_slow_down_bonus()
+   elseif bonuses.is_accelerate( bonus ) then
+      balls.react_on_accelerate_bonus()
+   elseif .....
+end
+
+function balls.react_on_slow_down_bonus()
+   local slowdown = 0.7
+   for _, single_ball in pairs( balls.current_balls ) do
+      single_ball.speed = single_ball.speed * slowdown
+   end
+end
+
+function balls.react_on_accelerate_bonus()
+   local accelerate = 1.3
+   for _, single_ball in pairs( balls.current_balls ) do
+      single_ball.speed = single_ball.speed * accelerate
+   end
+end
+```
