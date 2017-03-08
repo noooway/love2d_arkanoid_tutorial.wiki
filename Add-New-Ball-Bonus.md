@@ -258,7 +258,9 @@ end
 ```
 
 
-5) Reaction on accelerate-decelerate bonuses.
+5) Reaction on bonuses
+
+5.1) Accelerate-decelerate
 ```lua
 function collisions.platform_bonuses_collision( platform, bonuses, balls )
    .....
@@ -291,3 +293,9 @@ function balls.react_on_accelerate_bonus()
    end
 end
 ```
+
+
+5.2) Glue and launch from platform
+
+
+5.3) Add new ball bonus!!!
