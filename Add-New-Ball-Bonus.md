@@ -11,6 +11,10 @@ function balls.new_ball( position, speed, stuck_to_platform )
              stuck_to_platform = stuck_to_platform,
              quad = balls.quad } )
 end
+
+function balls.add_ball( single_ball )
+   table.insert( balls.current_balls, single_ball )
+end
 ```
 
 2) Update and draw
@@ -269,7 +273,9 @@ function balls.reset()
    local speed = vector( 0, 0 )
    local platform_launch_speed = first_launch_speed:clone()
    local stuck_to_platform = true
-   balls.new_ball( position, speed, platform_launch_speed, stuck_to_platform )
+   balls.add_ball( 
+      balls.new_ball( 
+         position, speed, platform_launch_speed, stuck_to_platform ) )
 end
 ```
 
@@ -361,7 +367,8 @@ function balls.react_on_add_new_ball_bonus()
    local new_ball_speed = first_ball.speed:rotated( math.pi / 4 )
    local new_ball_launch_speed = first_ball.platform_launch_speed:clone()
    local new_ball_stuck = first_ball.stuck_to_platform
-   balls.new_ball( new_ball_position, new_ball_speed,
-                   new_ball_launch_speed, new_ball_stuck )
+   balls.add_ball(
+      balls.new_ball( new_ball_position, new_ball_speed,
+                      new_ball_launch_speed, new_ball_stuck )
 end
 ```
