@@ -341,3 +341,27 @@ end
 ```
 
 5.3) Add new ball bonus!!!
+```lua
+function bonuses.bonus_collected( i, bonus, balls, platform )
+   .....
+   elseif bonuses.is_add_new_ball( bonus ) then
+      balls.react_on_add_new_ball_bonus()
+   end
+   .....
+end
+
+function bonuses.is_add_new_ball( single_bonus )
+   local col = single_bonus.bonustype % 10
+   return ( col == 4 )
+end
+
+function balls.react_on_add_new_ball_bonus()
+   local first_ball = balls.current_balls[1]
+   local new_ball_position = first_ball.position:clone()
+   local new_ball_speed = first_ball.speed:rotated( math.pi / 4 )
+   local new_ball_launch_speed = first_ball.platform_launch_speed:clone()
+   local new_ball_stuck = first_ball.stuck_to_platform
+   balls.new_ball( new_ball_position, new_ball_speed,
+                   new_ball_launch_speed, new_ball_stuck )
+end
+```
