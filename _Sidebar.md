@@ -33,7 +33,7 @@
 5. Bonus Effects ([draft](https://github.com/noooway/love2d_arkanoid_tutorial/wiki/Bonus-effects))
 6. Glue Bonus ([draft](https://github.com/noooway/love2d_arkanoid_tutorial/wiki/Glue-Bonus))
 7. Add New Ball Bonus ([draft](https://github.com/noooway/love2d_arkanoid_tutorial/wiki/Add-New-Ball-Bonus))
-8. Life and Next Level Bonuses ([draft])(https://github.com/noooway/love2d_arkanoid_tutorial/wiki/Life-and-Next-Level-Bonuses)  
+8. Life and Next Level Bonuses ([draft])(https://github.com/noooway/love2d_arkanoid_tutorial/wiki/Life-and-Next-Level-Bonuses))  
 9. Details: Random Bonuses ([deprecated](https://github.com/noooway/love2d_arkanoid_tutorial/wiki/Details:-Random-Bonuses))
 10. Menu Buttons ([deprecated](https://github.com/noooway/love2d_arkanoid_tutorial/wiki/Menu-Buttons))
 11. Lives and Score ([deprecated](https://github.com/noooway/love2d_arkanoid_tutorial/wiki/Lives-and-Score))
