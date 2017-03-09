@@ -103,8 +103,6 @@ end
 
 3.2) The display of the wall is changed.
 ```lua
-
-```
 function walls.draw_wall( single_wall )
    .....
    love.graphics.setColor( 255, 0, 0, 100 )
