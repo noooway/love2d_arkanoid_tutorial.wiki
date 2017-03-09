@@ -139,14 +139,7 @@ end
 
 function game.switch_to_next_level( bricks, levels )
    if bricks.no_more_bricks or platform.activated_next_level_bonus then
-      bricks.clear_current_level_bricks()
-      bonuses.clear_current_level_bonuses()
-      if levels.current_level < #levels.sequence then
-         gamestates.set_state(
-            "game", { current_level = levels.current_level + 1 } )
-      else
-         gamestates.set_state( "gamefinished" )
-      end
+      .....
    end
 end
 ```
