@@ -51,3 +51,25 @@ function bonuses.valid_bonustype( bonustype )
 end
 ```
 
+3) Generate random bonustype
+```lua
+local bonustype_rng = love.math.newRandomGenerator( os.time() )
+
+function bonuses.random_bonustype()
+   -- once in 5 levels (~400 blocks): L or N
+   -- once in 10 blocks - any others with roughly equal prob
+   local bonustype
+   local common_bonuses = { 11, 12, 13, 14, 15, 16 }
+   local prob = bonustype_rng:random( 402 )
+   if prob == 402 then
+      bonustype = 18
+   elseif prob == 401 then
+      bonustype = 17
+   elseif prob > 360 then
+      bonustype = common_bonuses[ math.ceil( (prob - 360) / 7 ) ]
+   else
+      bonustype = nil
+   end
+   return bonustype
+end
+```
