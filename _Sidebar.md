@@ -35,7 +35,7 @@
 7. Add New Ball Bonus ([draft](https://github.com/noooway/love2d_arkanoid_tutorial/wiki/Add-New-Ball-Bonus))
 8. Life and Next Level Bonuses ([draft](https://github.com/noooway/love2d_arkanoid_tutorial/wiki/Life-and-Next-Level-Bonuses))  
 9. Random Bonuses ([draft](https://github.com/noooway/love2d_arkanoid_tutorial/wiki/Random-Bonuses))
-10. Menu Buttons ([deprecated](https://github.com/noooway/love2d_arkanoid_tutorial/wiki/Menu-Buttons))
+10. Menu Buttons ([draft](https://github.com/noooway/love2d_arkanoid_tutorial/wiki/Menu-Buttons))
 11. Lives and Score ([deprecated](https://github.com/noooway/love2d_arkanoid_tutorial/wiki/Lives-and-Score))
 12. Wall Tiles ([deprecated](https://github.com/noooway/love2d_arkanoid_tutorial/wiki/Wall-Tiles))
 13. Side Panel Background ([deprecated](https://github.com/noooway/love2d_arkanoid_tutorial/wiki/Side-Panel-Background)
