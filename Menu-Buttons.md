@@ -5,8 +5,9 @@ function buttons.new_button( o )
              width = o.width or 100,         
              height = o.height or 50,
              text = o.text or "hello",
-             quad = o.quad or nil
-             quad_when_selected = o.quad_when_selected or nil
+             image = o.image or nil,
+             quad = o.quad or nil,
+             quad_when_selected = o.quad_when_selected or nil,
              selected = false } )
 end
 ```
