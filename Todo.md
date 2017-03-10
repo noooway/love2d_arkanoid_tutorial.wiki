@@ -25,4 +25,6 @@ Take a look at different libraries, choose one.
 **Propagating changes:**  
 1) Remove `ball` from `switch_to_next_level`  
 2) `local small_shift_to_prevent_overlap = 0.1` in `check_rectangles_overlap`  
-3) Use `local` functions in modules (since 2-01 at least).
+3) Use `local` functions in modules (since 2-01 at least).   
+4) Starting from 'spawning bonuses', use `generate_bonus` in brick_hit_by_ball ( see Random Bonuses );
+In this function, insert check on correctness of bonustype.   
