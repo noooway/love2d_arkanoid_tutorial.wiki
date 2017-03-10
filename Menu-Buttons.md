@@ -26,7 +26,7 @@ end
 function buttons.draw_button( single_button )
    if single_button.selected then
       if single_button.quad_when_selected then
-         love.graphics.draw( buttons.image,
+         love.graphics.draw( single_button.image,
                              single_button.quad_when_selected, 
                              single_button.position.x,
                              single_button.position.y )
@@ -45,7 +45,7 @@ function buttons.draw_button( single_button )
       end
    else
       if single_button.quad then
-         love.graphics.draw( buttons.image,
+         love.graphics.draw( single_button.image,
                              single_button.quad, 
                              single_button.position.x,
                              single_button.position.y )
