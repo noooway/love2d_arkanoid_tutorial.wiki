@@ -70,3 +70,66 @@ function buttons.inside( single_button, pos )
       pos.y < ( single_button.position.y + single_button.height )
 end
 ```
+
+3) In the "menu" state create start and quit buttons:
+```lua
+local menu_buttons_image = love.graphics.newImage( "img/800x600/buttons.png" )
+local button_tile_width = 128
+local button_tile_height = 64
+local play_button_tile_x_pos = 0
+local play_button_tile_y_pos = 0
+local quit_button_tile_x_pos = 0
+local quit_button_tile_y_pos = 64
+local selected_x_shift = 128
+local tileset_width = 256
+local tileset_height = 128
+local play_button_quad = love.graphics.newQuad(
+   play_button_tile_x_pos + selected_x_shift,
+   play_button_tile_y_pos,
+   button_tile_width,
+   button_tile_height,
+   tileset_width,
+   tileset_height )
+local play_button_selected_quad = love.graphics.newQuad(
+   play_button_tile_x_pos,
+   play_button_tile_y_pos,
+   button_tile_width,
+   button_tile_height,
+   tileset_width,
+   tileset_height )
+local quit_button_quad = love.graphics.newQuad(
+   quit_button_tile_x_pos,
+   quit_button_tile_y_pos,
+   button_tile_width,
+   button_tile_height,
+   tileset_width,
+   tileset_height )
+local quit_button_selected_quad = love.graphics.newQuad(
+   quit_button_tile_x_pos,
+   quit_button_tile_y_pos,
+   button_tile_width,
+   button_tile_height,
+   tileset_width,
+   tileset_height )
+
+function menu.load( prev_state, ... )
+   start_button = buttons.new_button{
+      text = "New game",
+      position = vector( (800 - button_tile_width) / 2, 200),
+      width = button_tile_width,
+      height = button_tile_height,
+      image = menu_buttons_image,
+      quad = play_button_quad,
+      quad_when_selected = play_button_selected_quad
+   }
+   quit_button = buttons.new_button{
+      text = "Quit",
+      position = vector( (800 - Button.button_tile_width) / 2, 310),
+      width = button_tile_width,
+      height = button_tile_height,
+      quad = quit_button_quad,
+      quad_when_selected = quit_button_selected_quad
+   }
+   music:play()
+end
+```
