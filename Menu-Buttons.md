@@ -133,3 +133,35 @@ function menu.load( prev_state, ... )
    music:play()
 end
 ```
+
+4) Draw and update the buttons
+```lua
+function menu.update( dt )
+   buttons.update_button( start_button, dt )
+   buttons.update_button( quit_button, dt )
+end
+
+function menu.draw()
+   buttons.draw_button( start_button )
+   buttons.draw_button( quit_button )
+end
+```
+
+5) On mousepress quit or activate gamestate
+```lua
+function menu.mousereleased( x, y, button, istouch )
+   if button == 'l' or button == 1 then
+      if buttons.mousereleased( start_button, x, y, button ) then
+         gamestates.set_state( "game", { current_level = 1 } )
+      elseif buttons.mousereleased( quit_button, x, y, button ) then
+         love.event.quit()
+      end
+   elseif button == 'r' or button == 2 then
+      love.event.quit()
+   end    
+end
+
+function buttons.mousereleased( single_button, x, y, button )
+   return single_button.selected 
+end
+```
