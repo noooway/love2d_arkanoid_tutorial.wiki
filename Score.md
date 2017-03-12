@@ -16,7 +16,10 @@ function score_display.draw()
 end
 ```
 
-2) Modifications to `side_panel`
+2) 
+
+
+3) Modifications to `side_panel`
 ```lua
 side_panel.lives_display = lives_display
 side_panel.score_display = score_display
@@ -37,3 +40,5 @@ function side_panel.reset()
    side_panel.score_display.reset()
 end
 ```
+
+4) Modifications to "game"
