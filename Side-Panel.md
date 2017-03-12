@@ -60,3 +60,21 @@ function side_panel.draw_background()
    love.graphics.setColor( r, g, b, a )      
 end
 ```
+
+2) Side panel as a container for "lives_display".
+```lua
+local lives_display = require "lives_display"
+
+side_panel.lives_display = lives_display
+
+function side_panel.update( dt )
+   side_panel.lives_display.update( dt )
+end
+
+function side_panel.draw()
+   side_panel.draw_background()
+   side_panel.lives_display.draw()
+end
+```
+
+3) Appropriate changes in "game".
