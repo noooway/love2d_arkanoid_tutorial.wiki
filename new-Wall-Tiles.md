@@ -78,3 +78,70 @@ function walls.construct_walls()
    walls.current_level_walls["top"] = top_wall
 end
 ```
+
+3) Change `walls.draw_wall` accordingly.
+```lua
+function walls.draw_wall( single_wall )
+   if ( single_wall.layout == 'top' ) then 
+      love.graphics.draw(
+         image, topleft_corner_quad,
+         single_wall.position.x, single_wall.position.y )
+      love.graphics.draw(
+         image, topright_corner_quad,                     
+         single_wall.position.x + single_wall.width -
+            topleft_corner_tile_width / 2,
+         single_wall.position.y )
+      local repeat_n_times = 4
+      for i = 0, repeat_n_times do
+         shift_x = topleft_corner_tile_width +
+            i * wall_horizontal_tile_width
+         love.graphics.draw(
+            image, horizontal_quad,
+            single_wall.position.x + shift_x, single_wall.position.y )
+      end
+   elseif single_wall.layout == 'left' then 
+      local repeat_n_times = math.floor(
+         (single_wall.height - topright_corner_tile_height) /
+            wall_vertical_tile_height )
+      for i = 0, repeat_n_times do
+         shift_y = topright_corner_tile_height +
+            i * wall_vertical_tile_height
+         love.graphics.draw( image,
+                             vertical_quad,
+                             single_wall.position.x,
+                             single_wall.position.y + shift_y )
+      end
+   elseif single_wall.layout == 'right' then
+      local repeat_n_times = math.floor(
+         (single_wall.height - topright_corner_tile_height) /
+            wall_vertical_tile_height )
+      for i = 0, repeat_n_times do
+         if not ( single_wall.next_level_bonus and
+                  i == repeat_n_times - 1 ) then
+            shift_y = topright_corner_tile_height +
+               i * wall_vertical_tile_height
+            love.graphics.draw( image,
+                                vertical_quad,
+                                single_wall.position.x,
+                                single_wall.position.y + shift_y )
+         end
+      end
+   end
+   love.graphics.rectangle( 'line',
+                            single_wall.position.x,
+                            single_wall.position.y,
+                            single_wall.width,
+                            single_wall.height )
+   local r, g, b, a = love.graphics.getColor( )   
+   love.graphics.setColor( 255, 0, 0, 100 )
+   if single_wall.next_level_bonus then
+      love.graphics.setColor( 0, 0, 255, 100 )
+   end
+   love.graphics.rectangle( 'fill',
+                            single_wall.position.x,
+                            single_wall.position.y,
+                            single_wall.width,
+                            single_wall.height )
+   love.graphics.setColor( r, g, b, a )
+end
+```
