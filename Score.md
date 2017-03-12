@@ -16,7 +16,71 @@ function score_display.draw()
 end
 ```
 
-2) 
+2) Reaction on collision
+```lua
+function score_display.add_score_for_simple_brick()
+   score_display.score = score_display.score + 10
+end
+
+function score_display.add_score_for_cracked_brick()
+   score_display.score = score_display.score + 30
+end
+
+function bricks.brick_hit_by_ball( i, brick, shift_ball, bonuses, score_display )
+   if bricks.is_simple( brick ) then
+      bonuses.generate_bonus(
+         vector( brick.position.x + brick.width / 2,
+                 brick.position.y + brick.height / 2 ),
+         brick.bonustype )
+      score_display.add_score_for_simple_brick()
+      table.remove( bricks.current_level_bricks, i )
+      simple_break_sound:play()
+   elseif bricks.is_armored( brick ) then
+      bricks.armored_to_scrathed( brick )
+      armored_hit_sound:play()
+   elseif bricks.is_scratched( brick ) then
+      bricks.scrathed_to_cracked( brick )
+      armored_hit_sound:play()
+   elseif bricks.is_cracked( brick ) then
+      bonuses.generate_bonus(
+         vector( brick.position.x + brick.width / 2,
+                 brick.position.y + brick.height / 2 ),
+         brick.bonustype )
+      score_display.add_score_for_cracked_brick()
+      table.remove( bricks.current_level_bricks, i )
+      armored_break_sound:play()
+   elseif bricks.is_heavyarmored( brick ) then
+      ball_heavyarmored_sound:play()
+   end
+end
+
+function collisions.resolve_collisions( balls, platform,
+                                        walls, bricks,
+                                        bonuses, side_panel )
+   collisions.balls_platform_collision( balls, platform )
+   collisions.balls_walls_collision( balls, walls )
+   collisions.balls_bricks_collision( balls, bricks, bonuses,
+                                      side_panel.score_display )
+   collisions.platform_walls_collision( platform, walls )
+   collisions.platform_bonuses_collision( platform, bonuses,
+                                          balls, walls,
+                                          side_panel.lives_display )
+end
+
+function game.update( dt )
+   balls.update( dt, platform )
+   platform.update( dt )
+   bricks.update( dt )
+   bonuses.update( dt )
+   walls.update( dt )
+   side_panel.update( dt )
+   collisions.resolve_collisions( balls, platform,
+                                  walls, bricks,
+                                  bonuses, side_panel )
+   game.check_no_more_balls( balls, side_panel.lives_display )
+   game.switch_to_next_level( bricks, levels )
+end
+```
 
 
 3) Modifications to `side_panel`
