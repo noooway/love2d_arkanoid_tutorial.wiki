@@ -28,3 +28,4 @@ Take a look at different libraries, choose one.
 3) Use `local` functions in modules (since 2-01 at least).   
 4) Starting from 'spawning bonuses', use `generate_bonus` in brick_hit_by_ball ( see Random Bonuses );
 In this function, insert check on correctness of bonustype.   
+5) In Mouse Control add reaction on mouse in gamefinished state
