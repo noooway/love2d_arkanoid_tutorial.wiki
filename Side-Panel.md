@@ -2,13 +2,13 @@
 ```lua
 local side_panel = {}
 local position_x = 608
-local width = o.width or 200
+local width = 200
 local height_top = 160
 local height_middle = 288
 local height_bottom = 160
 local position_top = vector( position_x, 0 )   
-local position_middle = vector( position_x, o.height_top )
-local position_bottom = vector( position_x, o.height_top + o.height_middle )
+local position_middle = vector( position_x, height_top )
+local position_bottom = vector( position_x, height_top + height_middle )
 
 function side_panel.draw()
    side_panel.draw_background()
