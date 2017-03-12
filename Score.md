@@ -128,3 +128,32 @@ function game.enter( prev_state, ... )
    end      
 end
 ```
+
+5) Add life if score milestone is reached.
+```lua
+function game.update( dt )
+   .....
+   side_panel.lives_display.add_life_if_score_reached(
+      side_panel.score_display.score )
+   game.check_no_more_balls( balls, side_panel.lives_display )
+   .....
+end
+
+local lives_display = {}
+lives_display.position = vector( 680, 500 )
+lives_display.lives = 5
+lives_display.lives_added_from_score = 0
+
+function lives_display.add_life_if_score_reached( score )
+   local score_milestone = (lives_display.lives_added_from_score + 1) * 3000
+   if score >= score_milestone then
+      lives_display.add_life()
+      lives_display.lives_added_from_score = lives_display.lives_added_from_score + 1
+   end
+end
+   
+function lives_display.reset()
+   lives_display.lives = 5
+   lives_display.lives_added_from_score = 0
+end
+```
