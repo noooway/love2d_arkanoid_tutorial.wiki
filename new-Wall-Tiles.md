@@ -44,3 +44,37 @@ local topleft_corner_quad = love.graphics.newQuad(
    topleft_corner_tile_height,
    tileset_width, tileset_height )
 ```
+
+2) Add layout fields to each of the walls.
+```lua
+function walls.new_wall( position, width, height, layout )
+   return( { position = position,
+             width = width,
+             height = height,
+             layout = layout } )
+end
+
+function walls.construct_walls()
+   local left_wall = walls.new_wall(
+      vector( 0, 0 ),
+      walls.side_walls_thickness,
+      love.graphics.getHeight(),
+      "left"
+   )
+   local right_wall = walls.new_wall(
+      vector( walls.right_border_x_pos, 0 ),
+      walls.side_walls_thickness,
+      love.graphics.getHeight(),
+      "right"
+   )
+   local top_wall = walls.new_wall(
+      vector( 0, 0 ),
+      walls.right_border_x_pos,
+      walls.top_wall_thickness,
+      "top"
+   )
+   walls.current_level_walls["left"] = left_wall
+   walls.current_level_walls["right"] = right_wall
+   walls.current_level_walls["top"] = top_wall
+end
+```
