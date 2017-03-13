@@ -53,4 +53,41 @@ local ball_wall_sound = love.audio.newSource(
    "static")
 ```
 
+2) Select and play one of the sounds:
+Bricks.
+```lua
+local snd_rng = love.math.newRandomGenerator( os.time() )
 
+function bricks.brick_hit_by_ball( i, brick, shift_ball, bonuses, score_display )
+   if bricks.is_simple( brick ) then
+      bonuses.generate_bonus(
+         vector( brick.position.x + brick.width / 2,
+                 brick.position.y + brick.height / 2 ),
+         brick.bonustype )
+      score_display.add_score_for_simple_brick()
+      table.remove( bricks.current_level_bricks, i )
+      local snd = simple_break_sound[ snd_rng:random( #simple_break_sound ) ]
+      snd:play()
+   elseif bricks.is_armored( brick ) then
+      bricks.armored_to_scrathed( brick )
+      local snd = armored_hit_sound[ snd_rng:random( #armored_hit_sound ) ]
+      snd:play()
+   elseif bricks.is_scratched( brick ) then
+      bricks.scrathed_to_cracked( brick )
+      local snd = armored_hit_sound[ snd_rng:random( #armored_hit_sound ) ]
+      snd:play()
+   elseif bricks.is_cracked( brick ) then
+      bonuses.generate_bonus(
+         vector( brick.position.x + brick.width / 2,
+                 brick.position.y + brick.height / 2 ),
+         brick.bonustype )
+      score_display.add_score_for_cracked_brick()
+      table.remove( bricks.current_level_bricks, i )
+      local snd = armored_break_sound[ snd_rng:random( #armored_break_sound ) ]
+      snd:play()
+   elseif bricks.is_heavyarmored( brick ) then
+      local snd = ball_heavyarmored_sound[ snd_rng:random( #ball_heavyarmored_sound ) ]
+      snd:play()
+   end
+end
+```
