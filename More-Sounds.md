@@ -87,7 +87,8 @@ function bricks.brick_hit_by_ball( i, brick, shift_ball, bonuses, score_display 
       local snd = armored_break_sound[ snd_rng:random( #armored_break_sound ) ]
       snd:play()
    elseif bricks.is_heavyarmored( brick ) then
-      local snd = ball_heavyarmored_sound[ snd_rng:random( #ball_heavyarmored_sound ) ]
+      local snd = 
+         ball_heavyarmored_sound[ snd_rng:random( #ball_heavyarmored_sound ) ]
       snd:play()
    end
 end
