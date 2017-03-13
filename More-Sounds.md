@@ -107,4 +107,14 @@ function bonuses.bonus_collected( i, bonus,
    snd:play()
 end
 ```
+
+Ball-wall
+```lua
+function balls.wall_rebound( single_ball, shift_ball )
+   balls.normal_rebound( single_ball, shift_ball )
+   balls.min_angle_rebound( single_ball )
+   balls.increase_collision_counter( single_ball )
+   balls.increase_speed_after_collision( single_ball )
+   ball_wall_sound:play()
+end
 ```
