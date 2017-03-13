@@ -54,6 +54,7 @@ local ball_wall_sound = love.audio.newSource(
 ```
 
 2) Select and play one of the sounds:
+
 Bricks.
 ```lua
 local snd_rng = love.math.newRandomGenerator( os.time() )
@@ -90,4 +91,19 @@ function bricks.brick_hit_by_ball( i, brick, shift_ball, bonuses, score_display 
       snd:play()
    end
 end
+```
+
+Bonuses:
+```lua
+local snd_rng = love.math.newRandomGenerator( os.time() )
+
+function bonuses.bonus_collected( i, bonus,
+                                  balls, platform,
+                                  walls, lives_display )
+   .....
+   table.remove( bonuses.current_level_bonuses, i )
+   local snd = bonus_collected_sound[ snd_rng:random( #bonus_collected_sound ) ]
+   snd:play()
+end
+```
 ```
