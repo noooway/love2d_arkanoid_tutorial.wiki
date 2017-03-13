@@ -91,7 +91,7 @@ Contents:
 11. Wall Tiles ([draft](https://github.com/noooway/love2d_arkanoid_tutorial/wiki/Wall-Tiles))
 12. Side Panel ([draft](https://github.com/noooway/love2d_arkanoid_tutorial/wiki/Side-Panel))  
 13. Score ([draft](https://github.com/noooway/love2d_arkanoid_tutorial/wiki/Score))
-14. Fonts in Lives and Score ([deprecated](https://github.com/noooway/love2d_arkanoid_tutorial/wiki/Fonts-in-Lives-and-Score))
+14. Fonts ([draft](https://github.com/noooway/love2d_arkanoid_tutorial/wiki/Fonts))
 15. Sound ([deprecated](https://github.com/noooway/love2d_arkanoid_tutorial/wiki/Sound))
 16. Final Screen ([deprecated](https://github.com/noooway/love2d_arkanoid_tutorial/wiki/Final-Screen))
 17. Game Over ([deprecated](https://github.com/noooway/love2d_arkanoid_tutorial/wiki/Final-Game-Over))
