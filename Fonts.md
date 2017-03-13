@@ -55,3 +55,35 @@ function lives_display.draw()
    love.graphics.setColor( r, g, b, a )
 end
 ```
+
+3) Gamepaused
+```lua
+bungee_font = love.graphics.newFont(
+   "/fonts/Bungee_Inline/BungeeInline-Regular.ttf", 40 )
+
+function gamepaused.draw()
+   for _, obj in pairs( game_objects ) do
+      if type(obj) == "table" and obj.draw then
+         obj.draw()
+      end
+   end
+   gamepaused.cast_shadow()
+
+   local oldfont = love.graphics.getFont()
+   love.graphics.setFont( bungee_font )
+   love.graphics.printf( "Game Paused...",
+                         108, 110, 400, "center" )
+   love.graphics.setFont( oldfont )
+end
+
+function gamepaused.cast_shadow()
+   local r, g, b, a = love.graphics.getColor( )
+   love.graphics.setColor( 10, 10, 10, 100 )
+   love.graphics.rectangle("fill",
+                           0,
+                           0,
+                           love.graphics.getWidth(),
+                           love.graphics.getHeight() )
+   love.graphics.setColor( r, g, b, a )
+end
+```
