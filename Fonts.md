@@ -87,3 +87,20 @@ function gamepaused.cast_shadow()
    love.graphics.setColor( r, g, b, a )
 end
 ```
+
+4) Gamefinished
+```lua
+bungee_font = love.graphics.newFont(
+   "/fonts/Bungee_Inline/BungeeInline-Regular.ttf", 30 )
+
+function gamefinished.draw()
+   local oldfont = love.graphics.getFont()
+   love.graphics.setFont( bungee_font )
+   love.graphics.printf( "Congratulations!",
+                         235, 200, 350, "center" )
+   love.graphics.printf( "You have finished the game!",
+                         100, 240, 600, "center" )
+   love.graphics.setFont( oldfont )
+end
+```
+```
