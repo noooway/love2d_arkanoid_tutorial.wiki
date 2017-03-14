@@ -22,7 +22,7 @@ all: love
 
 love:
 		zip -r ${NAME}.love *.lua \
-				fonts HC img levels sounds \
+				fonts img levels sounds \
 				credits.txt Makefile \
 				../LICENSE ../README.md
 
