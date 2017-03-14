@@ -95,19 +95,12 @@ function gamefinished.load( prev_state, ... )
       width = 260,
       height = 50      
    }
-   hump_button = buttons_with_url.new_button{
-      text = "Gamestate and Vector libraries from HUMP by vrld",
+   vector_button = buttons_with_url.new_button{
+      text = "Vector library from HUMP by vrld",
       url = "https://github.com/vrld/hump",
       position = vector( 10, 410 ),
       width = 260,
       height = 80
-   }
-   hc_button = buttons_with_url.new_button{
-      text = "HC collision detection library by vrld",
-      url = "https://github.com/vrld/HC",
-      position = vector( 10, 500 ),
-      width = 260,
-      height = 50
    }
    tileset_button = buttons_with_url.new_button{
       text = "Game Tileset by noway",
@@ -188,8 +181,7 @@ function gamefinished.draw()
    love.graphics.setFont( bungee_font_links )
    buttons_with_url.draw_button( gamecode_button )
    buttons_with_url.draw_button( love_button )
-   buttons_with_url.draw_button( hump_button )
-   buttons_with_url.draw_button( hc_button )
+   buttons_with_url.draw_button( vector_button )
 
    love.graphics.setFont( bungee_font )
    love.graphics.printf( "Visuals",
@@ -225,8 +217,7 @@ end
 function gamefinished.update( dt )
    buttons_with_url.update_button( gamecode_button, dt )
    buttons_with_url.update_button( love_button, dt )
-   buttons_with_url.update_button( hump_button, dt )
-   buttons_with_url.update_button( hc_button, dt )
+   buttons_with_url.update_button( vector_button, dt )
    buttons_with_url.update_button( tileset_button, dt )
    buttons_with_url.update_button( bungeefont_button, dt )
    buttons_with_url.update_button( cmusounddesign_button, dt )
@@ -244,8 +235,7 @@ function gamefinished.mousereleased( x, y, button, istouch )
    end
    buttons_with_url.mousereleased( gamecode_button, x, y, button )
    buttons_with_url.mousereleased( love_button, x, y, button )
-   buttons_with_url.mousereleased( hump_button, x, y, button )
-   buttons_with_url.mousereleased( hc_button, x, y, button )
+   buttons_with_url.mousereleased( vector_button, x, y, button )
    buttons_with_url.mousereleased( tileset_button, x, y, button )
    buttons_with_url.mousereleased( bungeefont_button, x, y, button )
    buttons_with_url.mousereleased( cmusounddesign_button, x, y, button )
