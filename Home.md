@@ -93,7 +93,7 @@ Contents:
 13. Score ([draft](https://github.com/noooway/love2d_arkanoid_tutorial/wiki/Score))
 14. Fonts ([draft](https://github.com/noooway/love2d_arkanoid_tutorial/wiki/Fonts))
 15. More Sounds ([draft](https://github.com/noooway/love2d_arkanoid_tutorial/wiki/More-Sounds))
-16. Final Screen ([deprecated](https://github.com/noooway/love2d_arkanoid_tutorial/wiki/Final-Screen))
+16. Final Screen ([draft](https://github.com/noooway/love2d_arkanoid_tutorial/wiki/Final-Screen))
 17. Game Over ([deprecated](https://github.com/noooway/love2d_arkanoid_tutorial/wiki/Final-Game-Over))
 18. Packaging and Distribution ([deprecated](https://github.com/noooway/love2d_arkanoid_tutorial/wiki/Packaging-and-Distribution))
 
