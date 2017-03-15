@@ -29,3 +29,4 @@ Take a look at different libraries, choose one.
 4) Starting from 'spawning bonuses', use `generate_bonus` in brick_hit_by_ball ( see Random Bonuses );
 In this function, insert check on correctness of bonustype.   
 5) In Mouse Control add reaction on mouse in gamefinished state
+6) Defect when 2 'glue' in a row: launch_from_platfrom speed would be 0.
