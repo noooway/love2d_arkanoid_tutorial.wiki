@@ -35,6 +35,7 @@ function collisions.ball_bricks_collision( ball, bricks )
 end
 ```
 
+
 The ball-brick rebound is the simplest of the three.
 I leave it as the normal rebound. 
 However, I also want to increase the ball's speed after some number of collisions.
