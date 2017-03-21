@@ -61,10 +61,11 @@ function ball.increase_speed_after_collision()
 end
 ```
 
-3. Ball-platform rebound.
-Rebound angle should depend on the point of ball-platform collision.
+As for the ball-platform collision, the rebound angle should depend on the point where the ball hit the platform.
 My first attempt was to bind rebound angle to collision point, i.e.
-`ball_speed_direction = collision.x / platform.half_width * max_rebound_angle`.
+```lua
+ball_rebound_angle = (ball_center.x - platform_center.x) / platform.half_width * max_rebound_angle
+```
 However, I don't like such an approach and find it more natural to rotate
 the ball's speed on some angle, depending on collision point.
 Since the rotation angle depends on the separation between the 
