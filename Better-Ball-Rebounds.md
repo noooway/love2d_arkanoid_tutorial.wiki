@@ -4,9 +4,10 @@ _In particular, I want more control over ball direction on ball-platform collisi
 _the ball to accelerate after certain amount of collisions and_
 
 
+_<scrshot>_
 
 
-1) The ball participates in 3 types of collisions.
+The ball participates in 3 types of collisions.
 For each type, I explicitly define a function to handle it's rebound. 
 ```lua
 function collisions.ball_platform_collision( ball, platform )
@@ -34,10 +35,10 @@ function collisions.ball_bricks_collision( ball, bricks )
 end
 ```
 
-2. Brick rebound is the simplest of 3.
-It is normal rebound.
-I also want to increase the ball's speed after some number of
-collisions. 
+The ball-brick rebound is the simplest of the three.
+I leave it as the normal rebound. 
+However, I also want to increase the ball's speed after some number of collisions.
+To implement this, it is necessary to maintain a collision counter inside the ball table. 
 ```lua
 function ball.brick_rebound( shift_ball )
    ball.normal_rebound( shift_ball )
