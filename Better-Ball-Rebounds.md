@@ -1,4 +1,12 @@
-1. The ball participates in 3 types of collisions.
+_So far I've been using a very simple rebound algorithm for the ball collisions with the other objects._
+_It has served it's purpose for a prototype but _
+_In particular, I want more control over ball direction on ball-platform collision._
+_the ball to accelerate after certain amount of collisions and_
+
+
+
+
+1) The ball participates in 3 types of collisions.
 For each type, I explicitly define a function to handle it's rebound. 
 ```lua
 function collisions.ball_platform_collision( ball, platform )
