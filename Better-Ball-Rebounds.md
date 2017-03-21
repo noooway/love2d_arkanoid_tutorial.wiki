@@ -64,7 +64,8 @@ end
 As for the ball-platform collision, the rebound angle should depend on the point where the ball hit the platform.
 My first attempt was to bind rebound angle to collision point, i.e.
 ```lua
-ball_rebound_angle = (ball_center.x - platform_center.x) / platform.half_width * max_rebound_angle
+ball_rebound_angle = (ball_center.x - platform_center.x) / platform.half_width 
+   * max_rebound_angle
 ```
 However, I don't like such an approach and find it more natural to rotate
 the ball's speed on some angle, depending on collision point.
