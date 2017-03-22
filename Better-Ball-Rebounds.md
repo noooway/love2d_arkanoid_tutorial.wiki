@@ -3,9 +3,9 @@ _It has served it's purpose for a prototype but _
 _In particular, I want more control over ball direction on ball-platform collision._
 _the ball to accelerate after certain amount of collisions and_
 
-
-_<scrshot>_
-
+<p align="center">
+<img src="https://github.com/noooway/love2d_arkanoid_tutorial/blob/master/doc/img/3-01.png" width="500"/>
+</p>
 
 The ball participates in 3 types of collisions.
 For each type, I explicitly define a function to handle it's rebound. 
