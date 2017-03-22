@@ -1,4 +1,4 @@
-So far the ball rebound algorithm upon collisions with other objects has been very simple.
+So far the ball rebound upon collisions with other objects has been very simple.
 _It has served it's purpose for a prototype but _
 _In particular, I want more control over ball direction on ball-platform collision._
 _the ball to accelerate after certain amount of collisions and_
