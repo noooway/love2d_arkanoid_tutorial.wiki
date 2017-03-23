@@ -11,15 +11,13 @@ At first sight, to glue the ball to the platform, it is possible to set it's vel
 ```lua
 local ball_x_shift = -28
 local platform_height = 16
-local platform_starting_pos = vector( 300, 500 )
+local platform_starting_pos = vector( 300, 500 )              --(*1)
 ball.stuck_to_platform = true
 ball.separation_from_platform_center = vector(
    ball_x_shift, -1 * platform_height / 2 - ball.radius - 1 )
-ball.position = platform_starting_pos +
-   ball.separation_from_platform_center
+ball.position = platform_starting_pos + ball.separation_from_platform_center  --(*1)
 ```
-
-In fact, there is no need to worry about the initial platform coordinates, since the ball will be positioned relative to platform center automatically on first call to update method.
+(\*1): In fact, there is no need to worry about the initial platform coordinates, since the ball will be positioned relative to the platform center automatically on the first call to the update method.
 
 In ball.update we need to insert check of the stuck_to_platform flag. If it is on, we need to set ball position relative to platform position. Unfortunately, to do this, we also have to pass platform coordinates to ball.update. There is no way to avoid this, unfortunately. It is easier to pass whole platform object alltogether instead of just coordinates.
 
