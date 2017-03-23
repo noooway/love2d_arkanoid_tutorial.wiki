@@ -44,8 +44,7 @@ end
 ```
 
 Finally, the ball has to be launched on a key press. 
-An appropriate function is put into `game.keyreleased` callback.
-It drops the `stuck_to_platform` flag and sets nonzero velocity to the ball (some initial velocity has to be stored in the `ball` table).
+An appropriate function in the `game.keyreleased` callback drops the `stuck_to_platform` flag and sets nonzero velocity to the ball (some initial velocity has to be stored in the `ball` table).
 ```lua
 .....
 local first_launch_speed = vector( -150, -300 )
