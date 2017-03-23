@@ -1,12 +1,11 @@
 In this part I want to implement mouse controls for the game.
+We need to make the platform follow the mouse coursor and launch the ball on mouse keypress.
 
 <p align="center">
 <img src="https://github.com/noooway/love2d_arkanoid_tutorial/blob/master/doc/img/3-03.gif" width="500"/>
 </p>
 
-We need to make the platform follow the mouse coursor and launch the ball on mouse keypress.
-
-To make platform follow the mouse we can read the coursor position and then move the platform in it's direction. The first problem is that mouse controls confilct with keyboard. We can't move platform to the coursor and make it react on arrow keys simultaneously. It could be possible to retain keyboard controls if the coursor is outside the game window. Unfortunately, love doesn't provide an easy way to check it. Keyboard controls have to be dropped:
+To make the platform follow the mouse we can read the coursor position and then move the platform in it's direction. The first problem is that mouse controls conflict with keyboard. We can't move platform to the coursor and make it react on arrow keys simultaneously. It could be possible to retain keyboard controls if the coursor is outside the game window. Unfortunately, love doesn't provide an easy way to check it. Keyboard controls have to be dropped:
 
 ```lua
 function platform.update( dt )
