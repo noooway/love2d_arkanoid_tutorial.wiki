@@ -1,5 +1,5 @@
 Traditionally, in arkanoid a level is started with the ball glued to the platform. 
-The ball is launched, when the player presses a key.
+When the player presses a key, the ball is launched.
 In this part, I want to implement such a behavior. 
 
 <p align="center">
