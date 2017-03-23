@@ -1,6 +1,6 @@
 So far a ball rebound upon collisions with the other objects has been very simple.
 In particular, there was little control over the ball direction after collision with the platform.
-In this part, I want to improve this situation and also introduce some other changes to rebound algorithms.
+In this part, I want to improve this situation and introduce some other changes to rebound algorithms.
 
 <p align="center">
 <img src="https://github.com/noooway/love2d_arkanoid_tutorial/blob/master/doc/img/3-01.png" width="500"/>
