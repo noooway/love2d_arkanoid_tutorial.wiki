@@ -117,7 +117,7 @@ end
 
 Finally, the ball-wall rebound also remains the normal rebound, but with some modifications.
 Changes in the platform-ball rebound algorithm made it possible for the ball to fly almost horizontally.
-This is undesirable, and to prevent it, on a ball-wall collision, the ball's speed angle to the horizontal is checked and set no less than some minimal angle. 
+This is undesirable, and to prevent it, during a ball-wall collision, the ball's speed angle to the horizontal is checked and set no less than some minimal angle. 
 ```lua
 function ball.wall_rebound( shift_ball )
    ball.normal_rebound( shift_ball )
