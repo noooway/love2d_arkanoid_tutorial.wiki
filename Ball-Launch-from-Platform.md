@@ -1,5 +1,6 @@
-Traditionally, level is started with ball glued to platform and launched on key press. 
-In this part, I'm going to deal with such a behavior. 
+Traditionally, in arkanoid a level is started with the ball glued to the platform. 
+The ball is launched, when the player presses a key.
+In this part, I want to implement such a behavior. 
 
 <p align="center">
 <img src="https://github.com/noooway/love2d_arkanoid_tutorial/blob/master/doc/img/3-02.png" width="500"/>
