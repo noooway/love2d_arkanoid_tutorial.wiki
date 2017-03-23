@@ -43,7 +43,9 @@ function game.update( dt )
 end
 ```
 
-Finally, the ball has to be launched on key press. It is necessary to drop the `stuck_to_platform` flag and set nonzero velocity to the ball (some initial velocity has to be stored in the `ball` table).
+Finally, the ball has to be launched on key press. 
+An appropriate function has to be put into `game.keyreleased` callback.
+It drops the `stuck_to_platform` flag and sets nonzero velocity to the ball (some initial velocity has to be stored in the `ball` table).
 ```lua
 .....
 local first_launch_speed = vector( -150, -300 )
