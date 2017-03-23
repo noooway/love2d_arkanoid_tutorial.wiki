@@ -43,7 +43,7 @@ function game.update( dt )
 end
 ```
 
-Finally, the ball has to be launched on key press. It is necessary to drop the `stuck_to_platform` flag and set nonzero velocity to the ball. Some initial velocity has to be stored in the `ball` table.
+Finally, the ball has to be launched on key press. It is necessary to drop the `stuck_to_platform` flag and set nonzero velocity to the ball (some initial velocity has to be stored in the `ball` table).
 ```lua
 .....
 local first_launch_speed = vector( -150, -300 )
@@ -67,7 +67,7 @@ end
 ```
 
 When the ball is lost, it is necessary to reposition it on the platform.
-The ball position relative to the platform will be set automatically at the ball.update.
+The ball position relative to the platform will be set automatically during the first call to the `ball.update`.
 ```lua
 function ball.reposition()
    ball.escaped_screen = false
