@@ -19,7 +19,7 @@ ball.position = platform_starting_pos + ball.separation_from_platform_center  --
 ```
 (\*1): In fact, there is no need to worry about the initial platform coordinates, since the ball will be positioned relative to the platform center automatically on the first call to the update method.
 
-In ball.update we need to insert check of the stuck_to_platform flag. If it is on, we need to set ball position relative to platform position. Unfortunately, to do this, we also have to pass platform coordinates to ball.update. There is no way to avoid this, unfortunately. It is easier to pass whole platform object alltogether instead of just coordinates.
+In `ball.update` it is necessary to insert a check for the `stuck_to_platform` flag. If it is on, the ball position should be set relative to the platform position. This requires to pass platform coordinates into the `ball.update`. It is easier to pass the whole platform object altogether instead of just coordinates.
 
 ```lua
 function ball.update( dt, platform )
