@@ -38,7 +38,7 @@ end
 The ball-brick rebound is the simplest of the three.
 I leave it as the normal rebound. 
 However, I also want to increase the ball's speed after some number of collisions.
-To implement this, it is necessary to maintain a collision counter inside the ball table. 
+To implement this, it is necessary to maintain a collision counter inside the `ball` table. 
 ```lua
 function ball.brick_rebound( shift_ball )
    ball.normal_rebound( shift_ball )
