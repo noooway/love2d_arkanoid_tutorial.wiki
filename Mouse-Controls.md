@@ -13,7 +13,8 @@ function platform.update( dt )
 end
 ```
 
-
+`Follow_mouse` implementation: speed vs move; cursor outside the walls. 
+Second: the platform moves to the coursor immediately. It allows cheating: pause the game, position the coursor, continue. But I just ignore it.
 ```lua
 function platform.follow_mouse( dt )
    local x, y = love.mouse.getPosition()
@@ -31,7 +32,6 @@ function platform.follow_mouse( dt )
    end
 end
 ```
-Second: the platform moves to the coursor immediately. It allows cheating: pause the game, position the coursor, continue. But I just ignore it.
 
 Let's also add appropriate callback to launch the ball on mouse press.
 ```lua
