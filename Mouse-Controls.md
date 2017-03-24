@@ -11,8 +11,21 @@ function platform.update( dt )
 end
 ```
 
-`Follow_mouse` implementation: speed vs move; cursor outside the walls. 
-Second: the platform moves to the coursor immediately. It allows cheating: pause the game, position the coursor, continue. But I just ignore it.
+The platform can move toward the cursor with a fixed speed, or it can be repositioned to the cursor
+immediately. I don't like the delay between the platform and the cursor, so I use the second variant. 
+It allows cheating: pause the game, position the cursor, continue. But I just ignore it.
+```lua
+function platform.follow_mouse( dt )
+   local x, y = love.mouse.getPosition()
+   .....
+      platform.position.x = x - platform.width / 2
+   .....
+end
+```
+
+It is also necessary to take the walls into account. 
+When the cursor is outside of the bricks area, the platform should be positioned to touch the walls, but
+not overlap them. 
 ```lua
 function platform.follow_mouse( dt )
    local x, y = love.mouse.getPosition()
