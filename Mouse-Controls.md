@@ -1,5 +1,5 @@
 In this part I want to implement mouse controls for the game.
-We need to make the platform follow the mouse coursor and launch the ball on mouse keypress.
+The platform should follow the mouse cursor, left click should launch the ball, and right click - pause the game.
 
 <p align="center">
 <img src="https://github.com/noooway/love2d_arkanoid_tutorial/blob/master/doc/img/3-03.gif" width="500"/>
