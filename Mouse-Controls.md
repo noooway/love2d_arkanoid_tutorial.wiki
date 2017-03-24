@@ -5,7 +5,7 @@ The platform should follow the mouse cursor, left click should launch the ball, 
 <img src="https://github.com/noooway/love2d_arkanoid_tutorial/blob/master/doc/img/3-03.gif" width="500"/>
 </p>
 
-To make the platform follow the mouse we can read the coursor position and then move the platform in it's direction. The first problem is that mouse controls conflict with keyboard. We can't move platform to the coursor and make it react on arrow keys simultaneously. It could be possible to retain keyboard controls if the coursor is outside the game window. Unfortunately, love doesn't provide an easy way to check it. Keyboard controls have to be dropped:
+In general, to make the platform follow the mouse it is necessary to read the cursor position and then move the platform toward it. The first problem of the mouse controls is that it conflicts with the keyboard: it is going to be confusing if the platform follows the cursor and reacts on arrow keys simultaneously. It could be possible to retain keyboard controls when the cursor is outside the game window. Unfortunately, LÖVE doesn't provide any easy ways to check it. Keyboard controls have to be dropped:
 
 ```lua
 function platform.update( dt )
