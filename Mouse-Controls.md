@@ -22,7 +22,8 @@ function platform.follow_mouse( dt )
 end
 ```
 
-It is also necessary to take the walls into account. 
+The platform will follow the cursor even if it is on the side panel, outside of the area with the bricks. 
+It is necessary to take this situation into account. 
 When the cursor is outside of the bricks area, the platform should be positioned to touch the walls, but
 not overlap them. 
 ```lua
