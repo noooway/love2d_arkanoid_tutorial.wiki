@@ -41,7 +41,7 @@ function platform.follow_mouse( dt )
 end
 ```
 
-To launch the ball on a mouse press, it is necessary to add an appropriate callback.
+To launch the ball on a mouse press, it is necessary to define an appropriate callback.
 The function to launch the ball `ball.launch_from_platform` is the same as with the keyboard controls.
 ```lua
 function game.mousereleased( x, y, button, istouch )
@@ -60,8 +60,7 @@ function love.mousereleased( x, y, button, istouch )
 end
 ```
 
-
-Transition between the gamestates is also controlled from the mouse:
+Finally, the game is paused on right mouse click.
 ```lua
 function game.mousereleased( x, y, button, istouch )
    if button == 'l' or button == 1 then
@@ -73,8 +72,10 @@ function game.mousereleased( x, y, button, istouch )
          { ball, platform, bricks, walls, lives_display } )
    end
 end
+```
 
-
+In the "gamepaused" state the left click resumes the game, and the right terminates it. 
+```lua
 function gamepaused.mousereleased( x, y, button, istouch )
    if button == 'l' or button == 1 then
       gamestates.set_state( "game" )
@@ -83,5 +84,4 @@ function gamepaused.mousereleased( x, y, button, istouch )
    end   
 end
 ```
-
-Same for the "menu" and "gamefinished".
+In the "menu" and "gamefinished" the reaction on the mouse keys is similar.
