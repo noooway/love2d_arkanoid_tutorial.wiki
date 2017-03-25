@@ -22,10 +22,7 @@ function platform.follow_mouse( dt )
 end
 ```
 
-The platform will follow the cursor even if it is on the side panel, outside of the area with the bricks. 
-It is necessary to take this situation into account. 
-When the cursor is outside of the bricks area, the platform should be positioned to touch the walls, but
-not overlap them. 
+The platform will follow the cursor even outside of the area with the bricks, i.e. on a side panel beyond the right wall. It is necessary to correct this situation. When the cursor is outside of the bricks area, the platform should be positioned to touch the walls without overlapping them.
 ```lua
 function platform.follow_mouse( dt )
    local x, y = love.mouse.getPosition()
@@ -44,7 +41,27 @@ function platform.follow_mouse( dt )
 end
 ```
 
-Let's also add appropriate callback to launch the ball on mouse press.
+To launch the ball on a mouse press, it is necessary to add an appropriate callback.
+The function to launch the ball `ball.launch_from_platform` is the same as with the keyboard controls.
+```lua
+function game.mousereleased( x, y, button, istouch )
+   if button == 'l' or button == 1 then
+      ball.launch_from_platform()
+   elseif 
+      .....
+   end
+end
+```
+
+It is also necessary to register the `mousereleased` callback in the "gamestates" module.
+```lua
+function love.mousereleased( x, y, button, istouch )
+   gamestates.state_event( "mousereleased", x, y, button, istouch )
+end
+```
+
+
+Transition between the gamestates is also controlled from the mouse:
 ```lua
 function game.mousereleased( x, y, button, istouch )
    if button == 'l' or button == 1 then
@@ -57,13 +74,7 @@ function game.mousereleased( x, y, button, istouch )
    end
 end
 
-function love.mousereleased( x, y, button, istouch )
-   gamestates.state_event( "mousereleased", x, y, button, istouch )
-end
-```
 
-Transition between the gamestates is also controlled from the mouse:
-```lua
 function gamepaused.mousereleased( x, y, button, istouch )
    if button == 'l' or button == 1 then
       gamestates.set_state( "game" )
