@@ -42,7 +42,7 @@ end
 ```
 
 To launch the ball on a mouse press, it is necessary to define an appropriate callback.
-The function to launch the ball `ball.launch_from_platform` is the same as with the keyboard controls.
+The function to launch the ball `ball.launch_from_platform` is the same as for the keyboard controls.
 ```lua
 function game.mousereleased( x, y, button, istouch )
    if button == 'l' or button == 1 then
