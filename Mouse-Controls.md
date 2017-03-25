@@ -11,9 +11,8 @@ function platform.update( dt )
 end
 ```
 
-The platform can move toward the cursor with a fixed speed, or it can be repositioned to the cursor
-immediately. I don't like the delay between the platform and the cursor, so I use the second variant. 
-It allows cheating: pause the game, position the cursor, continue. But I just ignore it.
+The platform can move toward the cursor with a fixed speed (as was the case with the keyboard controls), 
+or it can be repositioned under the cursor immediately. I don't like the delay between the cursor and the platform trying to catch up with it, so I use the second variant. It allows cheating: pause the game, position the cursor, continue. I just ignore it.
 ```lua
 function platform.follow_mouse( dt )
    local x, y = love.mouse.getPosition()
