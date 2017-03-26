@@ -60,7 +60,7 @@ function love.mousereleased( x, y, button, istouch )
 end
 ```
 
-Finally, the game is paused on right mouse click.
+Finally, the game is paused on the right mouse click.
 ```lua
 function game.mousereleased( x, y, button, istouch )
    if button == 'l' or button == 1 then
