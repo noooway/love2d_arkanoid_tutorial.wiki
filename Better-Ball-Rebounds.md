@@ -1,4 +1,4 @@
-So far a ball rebound upon collisions with the other objects has been very simple.
+So far the ball rebound upon collisions with the other objects has been very simple.
 In particular, there was little control over the ball direction after collision with the platform.
 In this part, I want to improve this situation and introduce some other changes to rebound algorithms.
 
