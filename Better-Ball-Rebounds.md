@@ -71,7 +71,7 @@ ball.speed = ball.speed:len() * vector( math.sin( ball_rebound_angle ),
 ```
 (\*1): `ball_rebound_angle` is counted from the vertical, 0-angle direction is up.
 
-However, I don't like such an approach. While simple, it results in somewhat awkward mechanics (IMO). 
+However, I don't like such an approach. While simple, it results in counterintuitive mechanics (IMO). 
 I use a different method. (*explain*)
 
 <p align="center">
