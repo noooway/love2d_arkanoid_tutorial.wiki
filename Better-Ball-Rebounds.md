@@ -82,8 +82,8 @@ the direction of the normal at the point of the collision can be set as **n** = 
 </p>
 
 Since the normal direction depends on the separation between the 
-platform and the ball centers, it is necessary to pass the platform center 
-coordinates into that function. I simply pass the whole platform object.
+centers of the platform and the ball, it is necessary to pass the coordinates of the 
+platform center into that function. I simply pass the whole platform object.
 ```lua
 function ball.platform_rebound( shift_ball, platform )
    ball.bounce_from_sphere( shift_ball, platform )
