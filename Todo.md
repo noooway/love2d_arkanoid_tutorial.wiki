@@ -30,3 +30,4 @@ Take a look at different libraries, choose one.
 In this function, insert check on correctness of bonustype.   
 5) In Mouse Control add reaction on mouse in gamefinished state
 6) Defect when 2 'glue' in a row: launch_from_platfrom speed would be 0.
+7) 3-01+: ball sphere_rebound instead of rotate_speed
