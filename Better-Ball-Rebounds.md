@@ -7,7 +7,7 @@ In this part, I want to improve this situation and introduce some other changes 
 </p>
 
 The ball participates in 3 types of collisions.
-For each type, I explicitly define a function to handle it's rebound. 
+For each type, I explicitly define a function to handle the corresponding rebound. 
 ```lua
 function collisions.ball_platform_collision( ball, platform )
    .....
