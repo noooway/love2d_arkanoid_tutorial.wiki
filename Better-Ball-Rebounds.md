@@ -60,9 +60,9 @@ function ball.increase_speed_after_collision()
 end
 ```
 
-In the ball-platform collision, the rebound angle should depend on the point where the ball hits the platform.
-The first attempt might be to bind the rebound angle to a distance between the platform and ball centers, 
-i.e. something like
+In the ball-platform collision, the speed after the rebound should depend on the point 
+where the ball hits the platform. The first attempt might be to bind the rebound angle to a distance 
+between the platform and ball centers, i.e. something like
 ```lua
 ball_rebound_angle = (ball_center.x - platform_center.x) / platform.half_width 
    * max_rebound_angle
