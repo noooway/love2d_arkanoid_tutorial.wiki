@@ -66,6 +66,7 @@ between the platform and ball centers, i.e. something like
 ```lua
 ball_rebound_angle = (ball_center.x - platform_center.x) / platform.half_width 
    * max_rebound_angle
+ball.speed = ball.speed:len() * vector(  math.sin( ball_rebound_angle ), math.cos( ball_rebound_angle ) ) 
 ```
 However, I don't like such an approach and prefer a different one. (*explain*)
 
