@@ -69,6 +69,11 @@ ball_rebound_angle = (ball_center.x - platform_center.x) / platform.half_width
 ```
 However, I don't like such an approach and find it is more natural to rotate
 the ball's speed on some angle, depending on the collision point.
+
+<p align="center">
+<img src="https://github.com/noooway/love2d_arkanoid_tutorial/blob/master/doc/img/rebound_from_sphere_details.png" width="500"/>
+</p>
+
 Since the rotation angle depends on the separation between the 
 platform and the ball centers, it is necessary to pass the platform center 
 coordinates into that function. I simply pass the whole platform object.
