@@ -24,9 +24,9 @@ Take a look at different libraries, choose one.
 
 **Propagating changes:**  
 1) Remove `ball` from `switch_to_next_level` (probably, starting from 1-05)  
-2) `local small_shift_to_prevent_overlap = 0.1` in `check_rectangles_overlap`  
+2) `local small_shift_to_prevent_overlap = 0.1` in `check_rectangles_overlap` (starting from ch1)
 3) Use `local` functions in modules (since 2-01 at least).   
-4) Starting from 'spawning bonuses', use `generate_bonus` in brick_hit_by_ball ( see Random Bonuses );
+4) Starting from '3-04 spawning bonuses', use `generate_bonus` in brick_hit_by_ball ( see Random Bonuses );
 In this function, insert check on correctness of bonustype.   
 5) In Mouse Control add reaction on mouse in gamefinished state
 6) Defect when 2 'glue' in a row: launch_from_platfrom speed would be 0.
