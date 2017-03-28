@@ -67,7 +67,7 @@ i.e. something like
 ball_rebound_angle = (ball_center.x - platform_center.x) / platform.half_width 
    * max_rebound_angle
 ```
-However, I don't like such an approach and prefer a different one.
+However, I don't like such an approach and prefer a different one. (*explain*)
 
 <p align="center">
 <img src="https://github.com/noooway/love2d_arkanoid_tutorial/blob/master/doc/img/rebound_from_sphere_details.png" width="500"/>
