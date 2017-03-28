@@ -66,8 +66,11 @@ between the platform and ball centers, i.e. something like
 ```lua
 ball_rebound_angle = (ball_center.x - platform_center.x) / platform.half_width 
    * max_rebound_angle
-ball.speed = ball.speed:len() * vector(  math.sin( ball_rebound_angle ), math.cos( ball_rebound_angle ) ) 
+ball.speed = ball.speed:len() * vector( math.sin( ball_rebound_angle ),    
+                                       -math.cos( ball_rebound_angle ) )  --(*1)
 ```
+(\*1): `ball_rebound_angle` is counted from the vertical, 0-angle direction is up.
+
 However, I don't like such an approach and prefer a different one. (*explain*)
 
 <p align="center">
