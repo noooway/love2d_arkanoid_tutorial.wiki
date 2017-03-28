@@ -72,9 +72,7 @@ ball.speed = ball.speed:len() * vector( math.sin( ball_rebound_angle ),
 (\*1): `ball_rebound_angle` is counted from the vertical, 0-angle direction is up.
 
 However, I don't like this approach. While simple, it results in counterintuitive mechanics and makes it hard to precisely control the direction of the ball (IMO). 
-Instead, a more complicated method is used. An idea is to make the ball rebound from the platform mimic a rebound from a spherical surface. 
-
-Similarly to normal rebound, the tangential component of the speed is conserved, whereas the normal is reversed.
+Instead, a more complicated method is used. An idea is to make the ball rebound from the platform mimic a rebound from a spherical surface. To determine the ball speed, it is possible to use the same rule as for the normal rebound: the tangential component of the speed is conserved, whereas the normal is reversed.
 The major difference, however, is the direction of the normal to the surface of the platform.
 For a plane horizontal platform the normal is always oriented up of down. To imitate a spherical surface, 
 the direction of the normal can be set as **n** = ( sin( alpha ), -cos( alpha ) ) ~ ( x / R, 1 )
