@@ -74,8 +74,9 @@ ball.speed = ball.speed:len() * vector( math.sin( ball_rebound_angle ),
 However, I don't like this approach. While simple, it results in counterintuitive mechanics and makes it hard to precisely control the direction of the ball (IMO). 
 Instead, a more complicated method is used. An idea is to make the ball rebound from the platform mimic a rebound from a spherical surface. To determine the ball speed, it is possible to use the same rule as for the normal rebound: the tangential component of the speed is conserved, whereas the normal is reversed.
 The major difference, however, is the direction of the normal to the surface of the platform.
-For a plane horizontal platform the normal is always oriented up of down. To imitate a spherical surface, 
-the direction of the normal can be set as **n** = ( sin( alpha ), -cos( alpha ) ) ~ ( x / R, 1 )
+For a plane horizontal platform the normal is always oriented vertical. To imitate a spherical surface, 
+the direction of the normal can be set as **n** = ( sin( alpha ), -cos( alpha ) ) (see the figure below).
+For the present purposes, it can be approximated as **n** ~ ( x / R, -1 ).
 
 <p align="center">
 <img src="https://github.com/noooway/love2d_arkanoid_tutorial/blob/master/doc/img/rebound_from_sphere_details.png" width="500"/>
