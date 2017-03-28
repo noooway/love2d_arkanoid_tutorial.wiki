@@ -28,6 +28,5 @@ Take a look at different libraries, choose one.
 3) Use `local` functions in modules (since 2-01 at least).   
 4) Starting from '3-04 spawning bonuses', use `generate_bonus` in brick_hit_by_ball ( see Random Bonuses );
 In this function, insert check on correctness of bonustype.   
-5) In Mouse Control add reaction on mouse in gamefinished state
-6) Defect when 2 'glue' in a row: launch_from_platfrom speed would be 0.
-7) 3-01+: ball sphere_rebound instead of rotate_speed
+5) Defect when 2 'glue' in a row: launch_from_platfrom speed would be 0.
+6) 3-01+: ball sphere_rebound instead of rotate_speed
