@@ -1,5 +1,5 @@
 So far the ball rebounds upon collisions with the other objects have been very simple.
-In particular, there was little control over the ball direction after a collision with the platform.
+In particular, there was little control over a ball direction after a collision with the platform.
 In this part, I want to improve this situation and introduce some other changes to rebound algorithms.
 
 <p align="center">
