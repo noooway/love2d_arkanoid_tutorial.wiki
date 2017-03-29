@@ -1,7 +1,7 @@
-So far the game has been somewhat dull. It lacks gameplay diversity. To compensate for it, 
-bonuses are introduced. They provide additional challenge and create minor modifications to the gameplay.
+So far the game has been somewhat dull. To add some variety and diversity, bonuses are introduced. 
+They provide additional challenge and create minor modifications to the gameplay.
 Parts 3-04 -- 3-09 are dedicated to the bonuses. 
-This part opens that sequence by addressing a question of how bonuses appear in the game and 
+This part opens the sequence by addressing a question of how bonuses appear in the game and 
 their basic behavior. 
 
 <p align="center">
