@@ -221,7 +221,11 @@ function collisions.ball_bricks_collision( ball, bricks, bonuses )
 end
 ```
 
-4.2) New bonus is added on brick destruction.
+If the brick is to be destroyed, `bonuses.generate_bonus` is called. 
+It is supplied with the bonus position and the bonustype.
+This function checks the validity of the bonustype and if it is valid, adds the 
+corresponding bonus into the `bonuses.current_level_bonuses` table with a call
+to `bonuses.add_bonus` function.
 ```lua
 function bricks.brick_hit_by_ball( i, brick, shift_ball, bonuses )
    if bricks.is_simple( brick ) then
