@@ -14,18 +14,13 @@ If we catch it with the platform, i.e. on bonus-platform collision, the effect o
 
 There could be several bonuses on a screen simultaneously. 
 For that reason, the basic definitions for the bonuses are similar to the bricks.
-```lua
-local vector = require "vector"
 
+Functions for a single bonus.
+```lua
 local bonuses = {}
-bonuses.image = love.graphics.newImage( "img/800x600/bonuses.png" )
-bonuses.tile_width = 64
-bonuses.tile_height = 32
-bonuses.tileset_width = 512
-bonuses.tileset_height = 32
+
 bonuses.radius = 14
 bonuses.speed = vector( 0, 100 )
-bonuses.current_level_bonuses = {}
 
 function bonuses.new_bonus( position, bonustype )
    return( { position = position,
@@ -53,19 +48,13 @@ function bonuses.draw_bonus( single_bonus )
                          segments_in_circle )
 end
 
-function bonuses.bonustype_to_quad( bonustype )
-   if bonustype == nil or bonustype <= 10 or bonustype >= 20 then
-      return nil
-   end
-   local row = math.floor( bonustype / 10 )
-   local col = bonustype % 10
-   local x_pos = bonuses.tile_width * ( col - 1 )
-   local y_pos = bonuses.tile_height * ( row - 1 )
-   return love.graphics.newQuad(
-      x_pos, y_pos,
-      bonuses.tile_width, bonuses.tile_height,
-      bonuses.tileset_width, bonuses.tileset_height )
-end
+.....
+return bonuses
+```
+
+Functions that apply to bonus container
+```lua
+bonuses.current_level_bonuses = {}
 
 function bonuses.update( dt )
    for _, bonus in pairs( bonuses.current_level_bonuses ) do
@@ -88,8 +77,29 @@ function bonuses.clear_current_level_bonuses()
       bonuses.current_level_bonuses[i] = nil
    end
 end
+```
 
-return bonuses
+And a tileset definition
+```lua
+bonuses.image = love.graphics.newImage( "img/800x600/bonuses.png" )
+bonuses.tile_width = 64
+bonuses.tile_height = 32
+bonuses.tileset_width = 512
+bonuses.tileset_height = 32
+
+function bonuses.bonustype_to_quad( bonustype )
+   if bonustype == nil or bonustype <= 10 or bonustype >= 20 then
+      return nil
+   end
+   local row = math.floor( bonustype / 10 )
+   local col = bonustype % 10
+   local x_pos = bonuses.tile_width * ( col - 1 )
+   local y_pos = bonuses.tile_height * ( row - 1 )
+   return love.graphics.newQuad(
+      x_pos, y_pos,
+      bonuses.tile_width, bonuses.tile_height,
+      bonuses.tileset_width, bonuses.tileset_height )
+end
 ```
 
 
