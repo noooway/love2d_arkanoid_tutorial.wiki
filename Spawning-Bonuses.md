@@ -1,3 +1,16 @@
+So far the game has been somewhat dull. It lacks gameplay diversity. To compensate for it, 
+bonuses are introduced. They provide additional challenge and create minor modifications to the gameplay.
+Parts 3-04 -- 3-09 are dedicated to the bonuses. 
+This part opens that sequence by addressing a question of how bonuses appear in the game and 
+their basic behavior. 
+
+
+
+A bonus is an object that is spawned on destruction of a brick.
+It falls down with constant velocity. 
+If we catch it with the platfom, i.e. on bonus-platform collision, bonus effect is applied.
+
+
 1) Bonuses definition is similar to bricks. 
 ```lua
 local vector = require "vector"
