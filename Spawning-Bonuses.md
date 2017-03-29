@@ -225,27 +225,37 @@ end
 ```lua
 function bricks.brick_hit_by_ball( i, brick, shift_ball, bonuses )
    if bricks.is_simple( brick ) then
-      bonuses.add_bonus(
-         bonuses.new_bonus(
-            vector( brick.position.x + brick.width / 2,
-                    brick.position.y + brick.height / 2 ),
-            brick.bonustype )
-      )
+      bonuses.generate_bonus(
+         vector( brick.position.x + brick.width / 2,
+                 brick.position.y + brick.height / 2 ),
+         brick.bonustype )
       table.remove( bricks.current_level_bricks, i )
       simple_break_sound:play()
    elseif 
       .....
    elseif bricks.is_cracked( brick ) then
-      bonuses.add_bonus(
-         bonuses.new_bonus(
-            vector( brick.position.x + brick.width / 2,
-                    brick.position.y + brick.height / 2 ),
-            brick.bonustype )
-      )
+      bonuses.generate_bonus(
+         vector( brick.position.x + brick.width / 2,
+                 brick.position.y + brick.height / 2 ),
+         brick.bonustype )
       table.remove( bricks.current_level_bricks, i )
       armored_break_sound:play()
-   elseif 
+   elseif bricks.is_heavyarmored( brick ) then
       .....
+   end
+end
+
+function bonuses.generate_bonus( position, bonustype )
+   if bonuses.valid_bonustype( bonustype ) then
+      bonuses.add_bonus( bonuses.new_bonus( position, bonustype ) )
+   end
+end
+
+function bonuses.valid_bonustype( bonustype )
+   if bonustype and bonustype > 10 and bonustype < 19 then
+      return true
+   else
+      return false
    end
 end
 ```
