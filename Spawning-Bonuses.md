@@ -7,8 +7,8 @@ their basic behavior.
 
 
 A bonus is an object that is spawned on destruction of a brick.
-It falls down with constant velocity. 
-If we catch it with the platfom, i.e. on bonus-platform collision, bonus effect is applied.
+After is is created, it falls down with constant velocity. 
+If we catch it with the platform, i.e. on bonus-platform collision, the effect of the bonus is applied.
 
 
 1) Bonuses definition is similar to bricks. 
