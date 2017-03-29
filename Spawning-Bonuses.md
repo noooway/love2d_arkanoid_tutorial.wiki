@@ -123,8 +123,11 @@ end
 ```
 
 3) Spawning bonuses.
-
-3.1) Map of the same size as bricks with bonustypes.
+Now it is necessary to address a question of how to actually add new bonuses into the game.
+So, it means that each brick should be associated with a certain bonustype. 
+The bricks are defined in level files in a form of a table. It is natural to add into the level
+file a table with bonustypes. It should have the same size as the bricks table and should 
+hold bonustypes for each brick. 
 ```lua
 return {
    bricks = {
@@ -156,7 +159,11 @@ return {
 }
 ```
 
-3.2) Bind bonus type to brick. 
+Since the bonustype is going to be stored inside the brick, it is necessary to add 
+an appropriate argument to bricks constructor `bricks.new_brick( ....., bonustype )`.
+The bricks for the level are constructed in a `bricks.construct_level` function.
+Now apart from parsing brick types, it is also necessary to extract bonustypes and
+pass it to bricks constructor.
 ```lua
 function bricks.construct_level( level )
    .....
