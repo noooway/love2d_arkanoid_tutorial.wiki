@@ -9,11 +9,11 @@ their basic behavior.
 </p>
 
 A bonus is an object that is spawned on destruction of a brick.
-After is is created, it falls down with constant velocity. 
+After it is created, it falls down with constant velocity. 
 If we catch it with the platform, i.e. on bonus-platform collision, the effect of the bonus is applied.
 
-
-1) Bonuses definition is similar to bricks. 
+There could be several bonuses on a screen simultaneously. 
+For that reason, the basic definitions for the bonuses are similar to the bricks.
 ```lua
 local vector = require "vector"
 
