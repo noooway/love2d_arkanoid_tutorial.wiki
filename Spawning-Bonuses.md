@@ -4,7 +4,9 @@ Parts 3-04 -- 3-09 are dedicated to the bonuses.
 This part opens that sequence by addressing a question of how bonuses appear in the game and 
 their basic behavior. 
 
-
+<p align="center">
+<img src="https://github.com/noooway/love2d_arkanoid_tutorial/blob/master/doc/img/3-04.png" width="500"/>
+</p>
 
 A bonus is an object that is spawned on destruction of a brick.
 After is is created, it falls down with constant velocity. 
