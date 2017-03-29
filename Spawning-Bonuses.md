@@ -72,6 +72,20 @@ function bonuses.add_bonus( bonus )
    table.insert( bonuses.current_level_bonuses, bonus )
 end
 
+function bonuses.generate_bonus( position, bonustype )
+   if bonuses.valid_bonustype( bonustype ) then
+      bonuses.add_bonus( bonuses.new_bonus( position, bonustype ) )
+   end
+end
+
+function bonuses.valid_bonustype( bonustype )
+   if bonustype and bonustype > 10 and bonustype < 19 then
+      return true
+   else
+      return false
+   end
+end
+
 function bonuses.clear_current_level_bonuses()
    for i in pairs( bonuses.current_level_bonuses ) do
       bonuses.current_level_bonuses[i] = nil
@@ -246,20 +260,6 @@ function bricks.brick_hit_by_ball( i, brick, shift_ball, bonuses )
       armored_break_sound:play()
    elseif bricks.is_heavyarmored( brick ) then
       .....
-   end
-end
-
-function bonuses.generate_bonus( position, bonustype )
-   if bonuses.valid_bonustype( bonustype ) then
-      bonuses.add_bonus( bonuses.new_bonus( position, bonustype ) )
-   end
-end
-
-function bonuses.valid_bonustype( bonustype )
-   if bonustype and bonustype > 10 and bonustype < 19 then
-      return true
-   else
-      return false
    end
 end
 ```
