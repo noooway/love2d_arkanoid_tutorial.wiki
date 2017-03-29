@@ -103,9 +103,7 @@ end
 ```
 
 
-2) It is necessary to add bonuses in the "game" state. 
-They occur in the same places as bricks.
-
+When this is done, it is necessary to incorporate the bonuses in the "game" state: insert the calls to the `bonuses.update` and `bonuses.draw` methods into corresponding gamestate callbacks and so on. To avoid missing something, it helps to trace the occurrences of the `bricks` table in the "game" functions. Since the bricks and the bonuses are alike, bonuses occur mostly in the same places as the bricks.
 ```lua
 .....
 local bricks = require "bricks"
