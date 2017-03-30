@@ -111,7 +111,10 @@ and the resulting object can be inserted into the `bonuses.current_level_bonuses
 (\*4): On transitions between the levels, it is necessary to clear the table with active bonuses.  
 
 <p align="center">
-<img src="https://github.com/noooway/love2d_arkanoid_tutorial/blob/master/3-04_SpawningBonuses/img/800x600/bonuses.png" width="400"/>
+<br>
+<img src="https://github.com/noooway/love2d_arkanoid_tutorial/blob/master/3-04_SpawningBonuses/img/800x600/bonuses.png" width="500"/>
+<br>
+<br>
 </p>
 
 A tileset definition for the bonuses is analogous to the bricks. 
