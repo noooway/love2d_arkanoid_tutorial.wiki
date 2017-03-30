@@ -142,8 +142,7 @@ function bonuses.bonustype_to_quad( bonustype )
 end
 ```
 
-
-When this is done, it is necessary to incorporate the bonuses in the "game" state: insert the calls to the `bonuses.update` and `bonuses.draw` methods into corresponding gamestate callbacks and so on. To avoid missing something, it helps to trace the occurrences of the `bricks` table in the "game" functions. Since the bricks and the bonuses are alike, bonuses occur mostly in the same places as the bricks.
+After the basic definitions are ready, it is necessary to incorporate the bonuses into the game: insert the calls to the `bonuses.update` and `bonuses.draw` methods into the corresponding gamestates callbacks and so on. To avoid missing something, it helps to trace the occurrences of the `bricks` table in the gamestate modules. Since the bricks and the bonuses are alike, bonuses occur mostly in the same places as the bricks. It turns out, that only the "game" state needs modifications.
 ```lua
 .....
 local bricks = require "bricks"
@@ -162,7 +161,6 @@ end
 .....
 ```
 
-3) Spawning bonuses.
 Now it is necessary to address a question of how to actually add new bonuses into the game.
 So, it means that each brick should be associated with a certain bonustype. 
 The bricks are defined in level files in a form of a table. It is natural to add into the level
