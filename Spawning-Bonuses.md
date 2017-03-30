@@ -8,31 +8,29 @@ their basic behavior.
 <img src="https://github.com/noooway/love2d_arkanoid_tutorial/blob/master/doc/img/3-04.png" width="500"/>
 </p>
 
-A bonus is an object that is spawned on destruction of a brick.
-After it is created, it falls down with constant velocity. 
-If we catch it with the platform, i.e. on bonus-platform collision, the effect of the bonus is applied.
+A bonus is an object that emerges on destruction of a brick.
+After it appears, it falls down with constant velocity. 
+If the player catches it with the platform, i.e. on bonus-platform collision, the effect of the bonus is applied.
 
-There could be several bonuses on a screen simultaneously. 
-For that reason, the basic definitions for the bonuses are similar to the bricks.
+There could be several bonuses on the screen simultaneously. 
+For that reason, basic definitions for the bonuses are similar to the bricks.
 
-Functions for a single bonus.
+Functions, responsible for behavior of a single bonus are shown below.
 ```lua
 local bonuses = {}
 
-bonuses.radius = 14
-bonuses.speed = vector( 0, 100 )
+.....
+bonuses.radius = 14                                           --(*2)
+bonuses.speed = vector( 0, 100 )                              --(*3)
+.....
 
-function bonuses.new_bonus( position, bonustype )
+function bonuses.new_bonus( position, bonustype )             --(*1)
    return( { position = position,
              bonustype = bonustype,
              quad = bonuses.bonustype_to_quad( bonustype ) } )
 end
 
-function bonuses.update_bonus( single_bonus )
-   single_bonus.position = single_bonus.position + bonuses.speed * dt
-end
-
-function bonuses.draw_bonus( single_bonus )
+function bonuses.draw_bonus( single_bonus )                   --(*2)
    if single_bonus.quad then
       love.graphics.draw(
          bonuses.image,
@@ -48,9 +46,21 @@ function bonuses.draw_bonus( single_bonus )
                          segments_in_circle )
 end
 
+function bonuses.update_bonus( single_bonus )                 --(*3)
+   single_bonus.position = single_bonus.position + bonuses.speed * dt
+end
+
 .....
 return bonuses
 ```
+(\*1): To create a single bonus, it necessary to provide to the constructor a position and a bonus type. 
+Similarly to the bricks, a quad is inferred from the provided bonustype.  
+(\*2): A bonus is represented as a sphere with the radius defined by `bonuses.radius` variable. 
+In the drawing function, apart from the quad, the circle is drawn 
+with the `love.graphics.circle` for testing purposes.  
+(\*3): The bonuses fall down with a constant speed, defined by `bonuses.speed` variable.    
+
+
 
 Functions that apply to bonus container
 ```lua
