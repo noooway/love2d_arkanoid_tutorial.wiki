@@ -61,34 +61,33 @@ with the `love.graphics.circle` for testing purposes.
 (\*3): A bonus falls down with a constant speed, defined by `bonuses.speed` variable.    
 
 
-
 Functions that apply to bonus container
 ```lua
-bonuses.current_level_bonuses = {}
+bonuses.current_level_bonuses = {}                             --(*1)
 
-function bonuses.update( dt )
+function bonuses.update( dt )                                  --(*2)
    for _, bonus in pairs( bonuses.current_level_bonuses ) do
       bonuses.update_bonus( bonus )
    end
 end
 
-function bonuses.draw()
+function bonuses.draw()                                        --(*2)
    for _, bonus in pairs( bonuses.current_level_bonuses ) do
       bonuses.draw_bonus( bonus )
    end
 end
 
-function bonuses.add_bonus( bonus )
+function bonuses.add_bonus( bonus )                            --(*3)
    table.insert( bonuses.current_level_bonuses, bonus )
 end
 
-function bonuses.generate_bonus( position, bonustype )
+function bonuses.generate_bonus( position, bonustype )         --(*3)
    if bonuses.valid_bonustype( bonustype ) then
       bonuses.add_bonus( bonuses.new_bonus( position, bonustype ) )
    end
 end
 
-function bonuses.valid_bonustype( bonustype )
+function bonuses.valid_bonustype( bonustype )                  --(*3)
    if bonustype and bonustype > 10 and bonustype < 19 then
       return true
    else
@@ -96,12 +95,19 @@ function bonuses.valid_bonustype( bonustype )
    end
 end
 
-function bonuses.clear_current_level_bonuses()
+function bonuses.clear_current_level_bonuses()                --(*4)
    for i in pairs( bonuses.current_level_bonuses ) do
       bonuses.current_level_bonuses[i] = nil
    end
 end
 ```
+(\*1): The presently active bonuses are stored in the `bonuses.current_level_bonuses` table.  
+(\*2): `draw` and `update` methods iterate over the currently active bonuses and call 
+the corresponding functions for the each individual bonus.  
+(\*3): To create a bonus at the given position with a given bonustype, first it is necessary to check
+the validity of the bonustype. After that, the constructor for a single bonus can be called,
+and the resulting object can be inserted into the `bonuses.current_level_bonuses` table.  
+(\*4): On transitions between the levels, it is necessary to clear the table with active bonuses.  
 
 And a tileset definition
 ```lua
