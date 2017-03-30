@@ -198,11 +198,11 @@ return {
 }
 ```
 
-Since the bonustype is going to be stored inside the brick, it is necessary to add 
-an appropriate argument to bricks constructor `bricks.new_brick( ....., bonustype )`.
-The bricks for the level are constructed in a `bricks.construct_level` function.
-Now apart from parsing brick types, it is also necessary to extract bonustypes and
-pass it to bricks constructor.
+Since each brick is going to hold an associated bonustype, it is necessary to add 
+an appropriate argument to the bricks constructor `bricks.new_brick( ....., bonustype )`.
+The bricks for the current level are constructed in the `bricks.construct_level` function.
+Apart from parsing the brick types from the level file, now it is also necessary to extract the 
+bonustypes and pass them to the bricks constructor.
 ```lua
 function bricks.construct_level( level )
    .....
