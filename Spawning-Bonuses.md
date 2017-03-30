@@ -61,7 +61,8 @@ with the `love.graphics.circle` for testing purposes.
 (\*3): A bonus falls down with a constant speed, defined by `bonuses.speed` variable.    
 
 
-Functions that apply to bonus container
+There can be several bonus objects in the game simultaneously, and the functions that 
+manage them are following:
 ```lua
 bonuses.current_level_bonuses = {}                             --(*1)
 
