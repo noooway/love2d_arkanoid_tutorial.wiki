@@ -110,7 +110,11 @@ the validity of the bonustype. After that, the constructor for a single bonus ca
 and the resulting object can be inserted into the `bonuses.current_level_bonuses` table.  
 (\*4): On transitions between the levels, it is necessary to clear the table with active bonuses.  
 
-And a tileset definition
+<p align="center">
+<img src="https://github.com/noooway/love2d_arkanoid_tutorial/blob/master/3-04_SpawningBonuses/img/800x600/bonuses.png" width="400"/>
+</p>
+
+A tileset definition for the bonuses is analogous to the bricks. 
 ```lua
 bonuses.image = love.graphics.newImage( "img/800x600/bonuses.png" )
 bonuses.tile_width = 64
