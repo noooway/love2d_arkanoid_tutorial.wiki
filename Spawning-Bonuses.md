@@ -117,7 +117,7 @@ and the resulting object can be inserted into the `bonuses.current_level_bonuses
 <br>
 </p>
 
-A tileset definition for the bonuses is analogous to the bricks. 
+A tileset definition for the bonuses is analogous to the bricks:
 ```lua
 bonuses.image = love.graphics.newImage( "img/800x600/bonuses.png" )
 bonuses.tile_width = 64
