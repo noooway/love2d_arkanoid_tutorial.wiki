@@ -263,8 +263,7 @@ end
 If the brick is to be destroyed, `bonuses.generate_bonus` is called. 
 It receives the bonus position and the bonustype, extracted from the brick properties.
 This function checks the validity of the bonustype and if it is valid, adds the 
-corresponding bonus into the `bonuses.current_level_bonuses` table with a call
-to `bonuses.add_bonus` function.
+corresponding bonus into the `bonuses.current_level_bonuses` table.
 ```lua
 function bricks.brick_hit_by_ball( i, brick, shift_ball, bonuses )
    if bricks.is_simple( brick ) then
