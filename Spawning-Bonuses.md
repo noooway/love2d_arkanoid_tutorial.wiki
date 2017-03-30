@@ -58,7 +58,7 @@ Similarly to the bricks, a quad is inferred from the provided bonustype.
 (\*2): A bonus is represented as a sphere with the radius defined by `bonuses.radius` variable. 
 In the drawing function, apart from the quad, the circle is drawn 
 with the `love.graphics.circle` for testing purposes.  
-(\*3): The bonuses fall down with a constant speed, defined by `bonuses.speed` variable.    
+(\*3): A bonus falls down with a constant speed, defined by `bonuses.speed` variable.    
 
 
 
