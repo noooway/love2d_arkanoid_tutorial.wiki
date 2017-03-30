@@ -112,7 +112,7 @@ and the resulting object can be inserted into the `bonuses.current_level_bonuses
 
 <p align="center">
 <br>
-<img src="https://github.com/noooway/love2d_arkanoid_tutorial/blob/master/3-04_SpawningBonuses/img/800x600/bonuses.png" width="500"/>
+<img src="https://github.com/noooway/love2d_arkanoid_tutorial/blob/master/3-04_SpawningBonuses/img/800x600/bonuses.png" width="450"/>
 <br>
 <br>
 </p>
