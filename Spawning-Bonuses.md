@@ -235,7 +235,7 @@ end
 ```
 
 After the bonustypes are associated with the bricks, it is necessary to spawn the corresponding bonuses 
-on bricks destruction. Since the brick destruction is done in the `bricks.brick_hit_by_ball` function, it needs an access to the `bonuses` table. I provide as an argument, which results in necessity to add it to several other collisions-related functions.
+on bricks destruction. Since the brick destruction is done in the `bricks.brick_hit_by_ball` function, it needs an access to the `bonuses` table. I provide it as an argument, which results in necessity to add it to several other collisions-related functions.
 ```lua
 function game.update( dt )
    .....
@@ -261,7 +261,7 @@ end
 ```
 
 If the brick is to be destroyed, `bonuses.generate_bonus` is called. 
-It is supplied with the bonus position and the bonustype.
+It receives the bonus position and the bonustype, extracted from the brick properties.
 This function checks the validity of the bonustype and if it is valid, adds the 
 corresponding bonus into the `bonuses.current_level_bonuses` table with a call
 to `bonuses.add_bonus` function.
