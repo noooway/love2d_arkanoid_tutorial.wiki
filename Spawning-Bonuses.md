@@ -162,10 +162,11 @@ end
 ```
 
 Now it is necessary to address a question of how to actually add new bonuses into the game.
-So, it means that each brick should be associated with a certain bonustype. 
-The bricks are defined in level files in a form of a table. It is natural to add into the level
-file a table with bonustypes. It should have the same size as the bricks table and should 
-hold bonustypes for each brick. 
+Depending on a desired game mechanics, this could be done in a variety of different ways.
+I want the bonuses to appear only after a destruction of a brick. 
+A simple way to do it is to associate each brick with a certain bonustype and call the bonus constructor
+when the brick is destroyed. The bricks are defined in the level files in a form of a table.
+It is natural to add a table with the bonustypes into the level file. It should have the same size as the bricks table and should hold bonustypes for each brick. 
 ```lua
 return {
    bricks = {
