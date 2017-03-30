@@ -234,8 +234,8 @@ function bricks.new_brick( position, width, height, bricktype, bonustype )
 end
 ```
 
-Now, when the bonustypes are associated with bricks, it is necessary to spawn the corresponding bonuses 
-on brick destruction. First, it is necessary to pass `bonuses` table into a function that resolves brick-ball collision. Since the brick destruction is done in the `bricks.brick_hit_by_ball` function, and bonuses are created only on brick destruction, it is necessary to pass `bonuses` table into that function as an argument.
+After the bonustypes are associated with the bricks, it is necessary to spawn the corresponding bonuses 
+on bricks destruction. Since the brick destruction is done in the `bricks.brick_hit_by_ball` function, it needs an access to the `bonuses` table. I provide as an argument, which results in necessity to add it to several other collisions-related functions.
 ```lua
 function game.update( dt )
    .....
