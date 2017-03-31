@@ -35,8 +35,19 @@ end
 (\*2): A bonus-platform overlap is checked similarly to the platform-ball. If an overlap is detected,
 a function `bonuses.bonus_collected` that applies bonus effect is called.
 
+<p align="center">
+<br>
+<img src="https://github.com/noooway/love2d_arkanoid_tutorial/blob/master/3-04_SpawningBonuses/img/800x600/bonuses.png" width="450"/>
+<br>
+Bonustypes from left to right: 11 - slowdown, 12 - glue, 13 - increase, 14 - new ball, 15 - accelerate,
+16 - decrease, 17 - next level , 18 - new life.
+<br>
+</p>
+
 To apply bonus effect, first it is necessary to determine the bonus type.
-The procedure is analogous to the bricks. 
+The procedure is analogous to the bricks. Slowdown and accelerate are 11 and 15, 
+increase and decrease are 13 and 16.
+
 ```lua
 function bonuses.bonus_collected( i, bonus, ball, platform )
    if bonuses.is_slowdown( bonus ) then
