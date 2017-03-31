@@ -126,10 +126,10 @@ end
 ```
 
 Their actual implementation is a bit more complicated, that ball acceleration and deceleration.
+To change the platform size, it is necessary to change it's width and change the tile that represents it.
 There are three sizes of the platform: "small", "norm", and "large".
 The "increase" bonus can enlarge the platform size from "norm" to "large" or from "small" to "norm".
-But it has no effect, if the platform is "large" already. To change the platform size, it is necessary
-to change it's width and change the tile that represents it.
+But it has no effect, if the platform is "large" already. 
 ```lua
 .....
 platform.width = platform.norm_tile_width
