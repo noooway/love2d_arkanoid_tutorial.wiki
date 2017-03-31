@@ -1,3 +1,7 @@
+<p align="center">
+<img src="https://github.com/noooway/love2d_arkanoid_tutorial/blob/master/3-06_GlueBonus/img/800x600/platform.png" width="400"/>
+</p>
+
 1) Detect collision with 'glue' bonus
 ```lua
 function bonuses.bonus_collected( i, bonus, ball, platform )
