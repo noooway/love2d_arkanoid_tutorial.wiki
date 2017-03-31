@@ -110,7 +110,8 @@ end
 (\*1): Acceleration or deceleration of the ball simply changes it's speed.
 The actual way it is done can be adjusted; I simply scale it by some constant.
 
-4) Platfrom increase-decrease
+To implement the platform increase-decrease effects, it is also necessary to put 
+call to the appropriate `platform` methods into the `bonuses.bonus_collected`.
 ```lua
 function bonuses.bonus_collected( i, bonus, ball, platform )
    if 
@@ -124,31 +125,16 @@ function bonuses.bonus_collected( i, bonus, ball, platform )
 end
 ```
 
+Their actual implementation is a bit more complicated, that ball acceleration and deceleration.
+There are three sizes of the platform: "small", "norm", and "large".
+The "increase" bonus can enlarge the platform size from "norm" to "large" or from "small" to "norm".
+But it has no effect, if the platform is "large" already. To change the platform size, it is necessary
+to change it's width and change the tile that represents it.
 ```lua
-...
+.....
 platform.width = platform.norm_tile_width
 platform.height = platform.norm_tile_height
-platform.size = "norm"
-
-function platform.react_on_decrease_bonus()
-   if platform.size == "norm" then
-      platform.width = platform.small_tile_width
-      platform.height = platform.small_tile_height
-      platform.quad = love.graphics.newQuad(
-         platform.small_tile_x_pos, platform.small_tile_y_pos,
-         platform.small_tile_width, platform.small_tile_height,
-         platform.tileset_width, platform.tileset_height )
-      platform.size = "small"
-   elseif platform.size == "large" then
-      platform.width = platform.norm_tile_width
-      platform.height = platform.norm_tile_height
-      platform.quad = love.graphics.newQuad(
-         platform.norm_tile_x_pos, platform.norm_tile_y_pos,
-         platform.norm_tile_width, platform.norm_tile_height,
-         platform.tileset_width, platform.tileset_height )
-      platform.size = "norm"     
-   end
-end
+platform.size = "norm"                      --(*1)
 
 function platform.react_on_increase_bonus()
    if platform.size == "small" then
@@ -169,9 +155,37 @@ function platform.react_on_increase_bonus()
       platform.size = "large"
    end
 end
+
+function platform.react_on_decrease_bonus()
+   if platform.size == "norm" then
+      platform.width = platform.small_tile_width
+      platform.height = platform.small_tile_height
+      platform.quad = love.graphics.newQuad(
+         platform.small_tile_x_pos, platform.small_tile_y_pos,
+         platform.small_tile_width, platform.small_tile_height,
+         platform.tileset_width, platform.tileset_height )
+      platform.size = "small"
+   elseif platform.size == "large" then
+      platform.width = platform.norm_tile_width
+      platform.height = platform.norm_tile_height
+      platform.quad = love.graphics.newQuad(
+         platform.norm_tile_x_pos, platform.norm_tile_y_pos,
+         platform.norm_tile_width, platform.norm_tile_height,
+         platform.tileset_width, platform.tileset_height )
+      platform.size = "norm"     
+   end
+end
+```
+(\*1): platform current size has to be kept as an additional field inside the `platform` table.
+
+5) Apart from the width and quad, a "sphere radius" parameter used in platform-ball collision resolution
+also needs an adjustments.
+```lua
+insert some code here
 ```
 
-5) Care should be taken regarding platform sizes if next level is reached or the ball is lost.
+If the next level is reached or the ball is lost, it is necessary to reset
+the platform size to normal.
 ```lua
 function game.enter( prev_state, ... )
    .....
@@ -181,7 +195,6 @@ function game.enter( prev_state, ... )
       platform.reset_size_to_norm()
    end      
 end
-
 
 function game.check_no_more_balls( ball, lives_display )
    if ball.escaped_screen then
