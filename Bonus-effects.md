@@ -31,7 +31,7 @@ function collisions.platform_bonuses_collision( platform, bonuses, ball )
    end
 end
 ```
-(\*1): Check for bonus-platform collisions is inserted along with the other collisions checks.
+(\*1): Check for bonus-platform collisions is inserted along with the other collisions checks.  
 (\*2): A bonus-platform overlap is checked similarly to the platform-ball. If an overlap is detected,
 a function `bonuses.bonus_collected` that applies bonus effect is called.
 
