@@ -83,7 +83,10 @@ end
 ```
 (\*1): Remove the bonus from the game.  
 
-3) Accelerate-decelerate ball
+To accelerate or decelerate the ball, it is necessary to insert a call to the 
+appropriate functions in the `ball` table. For this, `bonuses.bonus_collected` needs an
+access to the `ball` table. It becomes necessary to pass the `ball` as an argument
+all the way down from the `collisions.platform_bonuses_collision` call. 
 ```lua
 function bonuses.bonus_collected( i, bonus, ball, platform )
    if bonuses.is_slowdown( bonus ) then
@@ -96,14 +99,16 @@ end
 
 function ball.react_on_slow_down_bonus()
    local slowdown = 0.7
-   ball.speed = ball.speed * slowdown
+   ball.speed = ball.speed * slowdown         --(*1)
 end
 
 function ball.react_on_accelerate_bonus()
    local accelerate = 1.3
-   ball.speed = ball.speed * accelerate
+   ball.speed = ball.speed * accelerate       --(*1)
 end
 ```
+(\*1): Acceleration or deceleration of the ball simply changes it's speed.
+The actual way it is done can be adjusted; I simply scale it by some constant.
 
 4) Platfrom increase-decrease
 ```lua
