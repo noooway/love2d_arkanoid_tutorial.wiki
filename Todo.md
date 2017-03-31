@@ -30,3 +30,4 @@ Take a look at different libraries, choose one.
 In this function, insert check on correctness of bonustype.   
 5) Defect when 2 'glue' in a row: launch_from_platfrom speed would be 0.
 6) 3-01+: ball sphere_rebound instead of rotate_speed
+7) 3-05+: predefine quads for different sizes of the platform.
