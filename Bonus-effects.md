@@ -46,8 +46,7 @@ Bonustypes from left to right: 11 - slowdown, 12 - glue, 13 - increase, 14 - new
 
 To apply bonus effect, first it is necessary to determine the bonus type.
 The procedure is analogous to the bricks. Slowdown and accelerate are 11 and 15, 
-increase and decrease are 13 and 16.
-
+increase and decrease are 13 and 16. The bonus has to be removed from the game after it's effect is applied.
 ```lua
 function bonuses.bonus_collected( i, bonus, ball, platform )
    if bonuses.is_slowdown( bonus ) then
@@ -59,7 +58,7 @@ function bonuses.bonus_collected( i, bonus, ball, platform )
    elseif bonuses.is_decrease( bonus ) then
       .....
    end
-   table.remove( bonuses.current_level_bonuses, i )
+   table.remove( bonuses.current_level_bonuses, i )           --(*1)
 end
 
 function bonuses.is_slowdown( single_bonus )
@@ -82,6 +81,7 @@ function bonuses.is_decrease( single_bonus )
    return ( col == 6 )
 end
 ```
+(\*1): Remove the bonus from the game.  
 
 3) Accelerate-decelerate ball
 ```lua
