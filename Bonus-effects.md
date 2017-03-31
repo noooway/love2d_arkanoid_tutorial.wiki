@@ -4,12 +4,13 @@ In this part I want to implement four bonus effects: accelerate/decelerate the b
 <img src="https://github.com/noooway/love2d_arkanoid_tutorial/blob/master/doc/img/3-05.png" width="500"/>
 </p>
 
-1) Detect bonus-platform collision
+A bonus effect is applied when the player catches a falling bonus with the platform, i.e. on bonus-platform collision.
+So, in the first place it is necessary to detect such types of collisions. 
 ```lua
 function collisions.resolve_collisions( ball, platform,
                                         walls, bricks, bonuses )
    .....
-   collisions.platform_bonuses_collision( platform, bonuses, ball )
+   collisions.platform_bonuses_collision( platform, bonuses, ball )       --(*1)
 end
 
 function collisions.platform_bonuses_collision( platform, bonuses, ball )
@@ -25,13 +26,17 @@ function collisions.platform_bonuses_collision( platform, bonuses, ball )
                   height = 2 * bonuses.radius }      
       overlap = collisions.check_rectangles_overlap( a, b )
       if overlap then
-         bonuses.bonus_collected( i, bonus, ball, platform )
+         bonuses.bonus_collected( i, bonus, ball, platform )             --(*2)
       end
    end
 end
 ```
+(\*1): Check for bonus-platform collisions is inserted along with the other collisions checks.
+(\*2): A bonus-platform overlap is checked similarly to the platform-ball. If an overlap is detected,
+a function `bonuses.bonus_collected` that applies bonus effect is called.
 
-2) Determine bonus type
+To apply bonus effect, first it is necessary to determine the bonus type.
+The procedure is analogous to the bricks. 
 ```lua
 function bonuses.bonus_collected( i, bonus, ball, platform )
    if bonuses.is_slowdown( bonus ) then
@@ -68,7 +73,6 @@ end
 ```
 
 3) Accelerate-decelerate ball
-
 ```lua
 function bonuses.bonus_collected( i, bonus, ball, platform )
    if bonuses.is_slowdown( bonus ) then
