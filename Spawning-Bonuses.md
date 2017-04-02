@@ -206,8 +206,8 @@ bonustypes and pass them to the bricks constructor.
 ```lua
 function bricks.construct_level( level )
    .....
-   for row_index, row in pairs( level.bricks ) do
-      for col_index, bricktype in pairs( row ) do
+   for row_index, row in ipairs( level.bricks ) do
+      for col_index, bricktype in ipairs( row ) do
          if bricktype ~= 0 then
             .....
             local new_brick_position = vector( new_brick_position_x,
