@@ -36,4 +36,5 @@ In this function, insert check on correctness of bonustype.
 6) 3-01+: ball sphere_rebound instead of rotate_speed
 7) 3-05+: predefine quads for different sizes of the platform.
 8) 1-03+: change the overlap detection and shift calculation algorithm: 
-https://love2d.org/forums/viewtopic.php?f=14&t=83240&p=211307#p211254
+https://love2d.org/forums/viewtopic.php?f=14&t=83240&p=211307#p211254 ; 
+(#2 is also related to collisions)
