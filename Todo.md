@@ -1,5 +1,5 @@
 **Current Goals**  
-1. Proceed to Chapter 3.    
+1. Finish rewriting Chapter 3.    
 2. Start to advertise to receive feedback on Ch1 and Ch2.         
 3. Update graphics and sound: team up with/commission artist and sound effects guy.    
 4. Start writing appendices.
