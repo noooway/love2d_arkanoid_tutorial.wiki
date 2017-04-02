@@ -1,5 +1,5 @@
 **Current Goals**  
-1. Finish rewriting Chapter 3.    
+1. Finish Chapter 3.    
 2. Start to advertise to receive feedback on Ch1 and Ch2.         
 3. Update graphics and sound: team up with/commission artist and sound effects guy.    
 4. Start writing appendices.
@@ -21,6 +21,10 @@ https://love2d.org/forums/viewtopic.php?f=14&t=83240
 Alternatively:    
 Replace the current raw Lua approach with an external class library.  
 Take a look at different libraries, choose one.   
+
+3) Split 1-02 in two parts; for one of the first parts, it's too long right now.
+new 1-02: define tables for game objects, function for draw and update, and display small array of bricks
+new 1-03: bricks in rectangular pattern, walls. 
 
 **Propagating changes:**  
 1) Remove `ball` from `switch_to_next_level` (probably, starting from 1-05; done for ch3)  
