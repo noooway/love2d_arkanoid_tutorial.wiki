@@ -16,8 +16,8 @@ F-1: Levels as strings (https://love2d.org/forums/viewtopic.php?f=14&t=83240&sta
 F-2: Tiled    
 
 2) OOP implementation:  
-Add some corrections to class constructor idiom suggested in
-https://love2d.org/forums/viewtopic.php?f=14&t=83240  
+Add some corrections to class constructor idiom ( suggested in
+https://love2d.org/forums/viewtopic.php?f=14&t=83240 )
 Alternatively:    
 Replace the current raw Lua approach with an external class library.  
 Take a look at different libraries, choose one.   
