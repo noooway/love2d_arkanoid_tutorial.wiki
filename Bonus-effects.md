@@ -1,4 +1,4 @@
-In this part I want to implement four bonus effects: accelerate/decelerate the ball, and increase/decrease the platform size.  
+In this part I want to implement four bonus effects: acceleration/deceleration of the ball, and increase/decrease of the platform size.  
 
 <p align="center">
 <img src="https://github.com/noooway/love2d_arkanoid_tutorial/blob/master/doc/img/3-05.png" width="500"/>
