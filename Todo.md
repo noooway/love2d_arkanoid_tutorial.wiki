@@ -37,4 +37,5 @@ In this function, insert check on correctness of bonustype.
 7) 3-05+: predefine quads for different sizes of the platform.
 8) 1-03+: change the overlap detection and shift calculation algorithm: 
 https://love2d.org/forums/viewtopic.php?f=14&t=83240&p=211307#p211254 ; 
-(#2 is also related to collisions)
+(#2 is also related to collisions) ( mostly done; merge and update the wiki; Figs. in 1.3 and 1.4; grep 'collisions' in others )
+9) get rid of temporary tables during overlap detection ( https://love2d.org/forums/viewtopic.php?f=14&t=83240&p=211307#p211254 )
