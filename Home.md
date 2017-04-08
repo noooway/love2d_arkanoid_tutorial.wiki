@@ -6,8 +6,6 @@ An Arkanoid, while simple, contains many elements found in more elaborate games.
 My aim is to introduce a typical code structure,
 and to provide a starting point for further modifications.
 
-*Warning: the tutorial is work in progress. Some content may change in the future.*
-
 **Chapter 1** describes how to build a prototype for an Arkanoid-type 
 game in the most straightforward way,
 without relying too much on any external libraries or advanced language features. 
