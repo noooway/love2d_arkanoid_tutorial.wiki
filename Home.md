@@ -17,7 +17,7 @@ At the end of this chapter, the general frame of the game is complete. What is l
 is to fill it with the details. 
 
 **Chapter 3** proceeds to add functionality to achieve a full-featured game. 
-While material in the first two chapters is rather general, this chapter is mostly 
+While the first two chapters are rather general, material in this chapter is mostly 
 specific for Arkanoid-type games.
 *Warning: the code for this chapter is in a working state, but requires some minor corrections.*
 
