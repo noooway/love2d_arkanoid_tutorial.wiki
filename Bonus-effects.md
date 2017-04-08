@@ -1,11 +1,11 @@
-In this part I want to implement four bonus effects: acceleration/deceleration of the ball, and increase/decrease of the platform size.  
+In this part I want to implement four bonus effects: acceleration-deceleration of the ball and increase-decrease of the platform size.  
 
 <p align="center">
-<img src="https://github.com/noooway/love2d_arkanoid_tutorial/blob/master/doc/img/3-05.png" width="500"/>
+<img src="https://github.com/noooway/love2d_arkanoid_tutorial/blob/master/3-05_BonusesEffects/img/800x600/platform.png" width="400"/>
 </p>
 
 A bonus effect is applied when the player catches a falling bonus with the platform, i.e. on bonus-platform collision.
-So, in the first place it is necessary to detect such types of collisions. 
+So, in the first place, it is necessary to detect such types of collisions. 
 ```lua
 function collisions.resolve_collisions( ball, platform,
                                         walls, bricks, bonuses )
@@ -31,8 +31,8 @@ function collisions.platform_bonuses_collision( platform, bonuses, ball )
    end
 end
 ```
-(\*1): Check for bonus-platform collisions is inserted along with the other collisions checks.  
-(\*2): A bonus-platform overlap is checked similarly to the platform-ball. If an overlap is detected,
+(\*1): A check for bonus-platform collisions is inserted along with the checks for other collisions.  
+(\*2): A bonus-platform overlap is computed similarly to the platform-ball. If an overlap is detected,
 a function `bonuses.bonus_collected` that applies bonus effect is called.
 
 <p align="center">
@@ -45,8 +45,9 @@ Bonustypes from left to right: 11 - slowdown, 12 - glue, 13 - increase, 14 - new
 </p>
 
 To apply bonus effect, first it is necessary to determine the bonus type.
-The procedure is analogous to the bricks. Slowdown and accelerate are 11 and 15, 
-increase and decrease are 13 and 16. The bonus has to be removed from the game after it's effect is applied.
+The procedure is analogous to the determination of brick types on ball-brick collisions. 
+Slowdown and accelerate are 11 and 15, increase and decrease are 13 and 16. 
+The bonus has to be removed from the game after it's effect is applied.
 ```lua
 function bonuses.bonus_collected( i, bonus, ball, platform )
    if bonuses.is_slowdown( bonus ) then
@@ -83,10 +84,10 @@ end
 ```
 (\*1): Remove the bonus from the game.  
 
-To accelerate or decelerate the ball, it is necessary to insert a call to the 
-appropriate functions in the `ball` table. For this, `bonuses.bonus_collected` needs an
-access to the `ball` table. It becomes necessary to pass the `ball` as an argument
-all the way down from the `collisions.platform_bonuses_collision` call. 
+To accelerate or decelerate the ball, appropriate functions in the `ball` table
+are defined. To call them, `bonuses.bonus_collected` needs an
+access to the `ball` table. For this reason, it becomes necessary to pass the `ball` table as an argument
+all the way down from the `collisions.platform_bonuses_collision` to `bonuses.bonus_collected( i, bonus, ball, platform )`. 
 ```lua
 function bonuses.bonus_collected( i, bonus, ball, platform )
    if bonuses.is_slowdown( bonus ) then
@@ -107,11 +108,11 @@ function ball.react_on_accelerate_bonus()
    ball.speed = ball.speed * accelerate       --(*1)
 end
 ```
-(\*1): Acceleration or deceleration of the ball simply changes it's speed.
+(\*1): Acceleration or deceleration of the ball changes it's speed.
 The actual way it is done can be adjusted; I simply scale it by some constant.
 
 To implement the platform increase-decrease effects, it is also necessary to put 
-call to the appropriate `platform` methods into the `bonuses.bonus_collected`.
+calls to the appropriate functions from the `platform` table into the `bonuses.bonus_collected`.
 ```lua
 function bonuses.bonus_collected( i, bonus, ball, platform )
    if 
@@ -125,11 +126,11 @@ function bonuses.bonus_collected( i, bonus, ball, platform )
 end
 ```
 
-Their actual implementation is a bit more complicated, that ball acceleration and deceleration.
-To change the platform size, it is necessary to change it's width and change the tile that represents it.
+Their actual implementation is a bit more complicated than ball acceleration and deceleration.
+To change the platform size, it is necessary to change it's width and a tile that represents it.
 There are three sizes of the platform: "small", "norm", and "large".
-The "increase" bonus can enlarge the platform size from "norm" to "large" or from "small" to "norm".
-But it has no effect, if the platform is "large" already. 
+The "increase" bonus can enlarge the platform size from "norm" to "large" or from "small" to "norm";
+it has no effect, if the platform is "large" already. The "decrease" bonus works in a similar fashion. 
 ```lua
 .....
 platform.width = platform.norm_tile_width
@@ -178,10 +179,19 @@ end
 ```
 (\*1): platform current size has to be kept as an additional field inside the `platform` table.
 
-5) Apart from the width and quad, a "sphere radius" parameter used in platform-ball collision resolution
-also needs an adjustments.
+When the platform size changes, it also might be possible to change the "sphere radius" 
+parameter used for platform-ball collision resolution. But it seems to work fine without any
+adjustments, so I won't make any changes to it.  
 ```lua
-insert some code here
+function ball.bounce_from_sphere( shift_ball, platform )
+   .....
+   if actual_shift.y ~= 0 then
+      local sphere_radius = 200
+      .....
+      local normal_direction = vector( separation.x / sphere_radius, -1 )
+      .....
+   end
+end
 ```
 
 If the next level is reached or the ball is lost, it is necessary to reset
