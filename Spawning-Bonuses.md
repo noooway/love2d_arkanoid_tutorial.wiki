@@ -96,7 +96,7 @@ function bonuses.valid_bonustype( bonustype )                  --(*3)
    end
 end
 
-function bonuses.clear_current_level_bonuses()                --(*4)
+function bonuses.clear_current_level_bonuses()                 --(*4)
    for i in pairs( bonuses.current_level_bonuses ) do
       bonuses.current_level_bonuses[i] = nil
    end
