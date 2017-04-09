@@ -1,8 +1,11 @@
+In this part I want to implement a "glue" bonus: when it's on, the ball doesn't rebound from the platform, but
+sticks to it until the player presses a launch button.  
+
 <p align="center">
 <img src="https://github.com/noooway/love2d_arkanoid_tutorial/blob/master/3-06_GlueBonus/img/800x600/platform.png" width="400"/>
 </p>
 
-1) Detect collision with 'glue' bonus
+First it is necessary to add "glue" bonus type recognition in the collision detection code.
 ```lua
 function bonuses.bonus_collected( i, bonus, ball, platform )
    .....
@@ -18,7 +21,7 @@ function bonuses.is_glue( single_bonus )
 end
 ```
 
-2) When glue bonus is caught, platform tile is changed and `glued` flag is raised.
+When a "glue" bonus is caught, platform tile is changed and `platform.glued` flag is raised.
 ```lua
 function platform.react_on_glue_bonus()
    platform.glued = true
