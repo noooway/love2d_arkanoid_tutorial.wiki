@@ -55,6 +55,7 @@ end
 ```
 
 3) Ball-platform collision depends on the value of the `glued` flag.
+(**update**)
 ```lua
 local first_launch_speed = vector( -150, -300 )
 ball.platform_launch_speed = first_launch_speed:clone()
