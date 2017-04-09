@@ -91,7 +91,8 @@ end
 ```
 
 
-4) The glued effect is removed if any other bonus is caught.
+The glued effect is removed if any other bonus (except another "glue" bonus) is caught.
+**add fix for ball speed two glue bonuses in a row**
 ```lua
 function bonuses.bonus_collected( i, bonus, ball, platform )
    if not bonuses.is_glue( bonus ) then
@@ -134,7 +135,7 @@ function platform.remove_glued_effect()
 end
 ```
 
-5) The effect is also removed if the ball is lost, or the next level is reached.
+The effect is also removed if the ball is lost, or the next level is reached.
 ```lua
 function game.enter( prev_state, ... )
    .....
