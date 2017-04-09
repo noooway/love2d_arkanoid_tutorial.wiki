@@ -5,7 +5,7 @@ sticks to it until the player presses a launch button.
 <img src="https://github.com/noooway/love2d_arkanoid_tutorial/blob/master/doc/img/3-06.png" width="500"/>
 </p>
 
-First it is necessary to implement recognition of the "glue" bonus type in the collision detection code.
+First it is necessary to add recognition of the "glue" bonus type in the collision detection code.
 ```lua
 function bonuses.bonus_collected( i, bonus, ball, platform )
    .....
