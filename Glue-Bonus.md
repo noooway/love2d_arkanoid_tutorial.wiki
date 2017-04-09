@@ -2,7 +2,7 @@ In this part I want to implement a "glue" bonus: when it's on, the ball doesn't 
 sticks to it until the player presses a launch button.  
 
 <p align="center">
-<img src="https://github.com/noooway/love2d_arkanoid_tutorial/blob/master/3-06_GlueBonus/img/800x600/platform.png" width="400"/>
+<img src="https://github.com/noooway/love2d_arkanoid_tutorial/blob/master/doc/img/3-06.png" width="500"/>
 </p>
 
 First it is necessary to implement recognition of the "glue" bonus type in the collision detection code.
