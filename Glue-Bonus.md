@@ -21,8 +21,8 @@ function bonuses.is_glue( single_bonus )
 end
 ```
 
-When a "glue" bonus is caught, `platform.glued` flag is raised.
-Besides, platform tile is changed to indicate the change visually. 
+When a "glue" bonus is caught, `platform.glued` flag is raised and
+the platform tile is changed to visually indicate the change. 
 ```lua
 function platform.react_on_glue_bonus()
    platform.glued = true
