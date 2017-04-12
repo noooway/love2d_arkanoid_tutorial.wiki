@@ -40,3 +40,5 @@ https://love2d.org/forums/viewtopic.php?f=14&t=83240&p=211307#p211254 ;
 (#2 is also related to collisions) ( mostly done; merge and update the wiki; Figs. in 1.3 and 1.4; grep 'collisions' in others )
 9) get rid of temporary tables during overlap detection ( https://love2d.org/forums/viewtopic.php?f=14&t=83240&p=211307#p211254 )  
 10) Preload platform quads instead of using new.quad each time it's size is changed.  
+11) 3-02+: change ball.update: `if stuck: follow, else: pos = pos + speed * dt`
+12) 3-06+: change `ball.launch_from_platform` and `ball.platform_rebound`
