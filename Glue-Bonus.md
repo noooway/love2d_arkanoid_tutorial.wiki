@@ -159,4 +159,12 @@ function platform.remove_bonuses_effects()
    platform.remove_glued_effect()
    platform.reset_size_to_norm()
 end
+
+function ball.reposition()
+   ball.escaped_screen = false
+   ball.collision_counter = 0
+   ball.stuck_to_platform = true
+   ball.separation_from_platform_center = vector(
+      ball_x_shift, -1 * platform_height / 2 - ball.radius - 1 )   
+end
 ```
