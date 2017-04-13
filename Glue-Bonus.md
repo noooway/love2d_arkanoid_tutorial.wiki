@@ -86,7 +86,7 @@ The launch from platform procedure also changes:
 function ball.launch_from_platform()
    if ball.stuck_to_platform then
       ball.stuck_to_platform = false      
-      local platform_halfwidth = 70
+      local platform_halfwidth = 70       --(*1)
       local launch_direction = vector(
          ball.separation_from_platform_center.x / platform_halfwidth, -1 )
       ball.speed = launch_direction / launch_direction:len() *
@@ -94,6 +94,8 @@ function ball.launch_from_platform()
    end
 end
 ```
+(\*1): Half-width of the big platform is used, since it provides more diverse angles. 
+
 The first launch parameters also should be updated. 
 ```lua
 local initial_launch_speed_magnitude = 300
