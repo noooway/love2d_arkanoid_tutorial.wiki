@@ -54,8 +54,7 @@ function platform.react_on_glue_bonus()
 end
 ```
 
-3) Ball-platform collision depends on the value of the `glued` flag.
-(**update**)
+Ball-platform collision depends on the value of the `glued` flag.
 ```lua
 function ball.platform_rebound( shift_ball, platform )
    ball.increase_collision_counter()
@@ -84,22 +83,25 @@ end
 
 The launch from platform procedure also changes:
 ```lua
-local first_launch_speed = vector( -150, -300 )
-ball.platform_launch_speed = first_launch_speed:clone()
-
 function ball.launch_from_platform()
    if ball.stuck_to_platform then
       ball.stuck_to_platform = false      
-      local sphere_radius = 200
-      --local platform_width = 108
+      local platform_halfwidth = 70
       local launch_direction = vector(
-	 ball.separation_from_platform_center.x / sphere_radius, -1 )      
+         ball.separation_from_platform_center.x / platform_halfwidth, -1 )
       ball.speed = launch_direction / launch_direction:len() *
-	 ball.platform_launch_speed_magnitude
+         ball.platform_launch_speed_magnitude
    end
 end
 ```
-
+The first launch parameters also should be updated. 
+```lua
+local initial_launch_speed_magnitude = 300
+ball.platform_launch_speed_magnitude = initial_launch_speed_magnitude
+local ball_platform_initial_separation = vector(
+   ball_x_shift, -1 * platform_height / 2 - ball.radius - 1 )
+ball.separation_from_platform_center = ball_platform_initial_separation 
+```
 
 The glued effect is removed if any other bonus (except another "glue" bonus) is caught.
 ```lua
@@ -173,7 +175,7 @@ function ball.reposition()
    ball.escaped_screen = false
    ball.collision_counter = 0
    ball.stuck_to_platform = true
-   ball.separation_from_platform_center = vector(
-      ball_x_shift, -1 * platform_height / 2 - ball.radius - 1 )   
+   ball.platform_launch_speed_magnitude = initial_launch_speed_magnitude
+   ball.separation_from_platform_center = ball_platform_initial_separation 
 end
 ```
