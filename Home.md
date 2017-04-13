@@ -81,7 +81,7 @@ Contents:
 3. [Mouse Controls](https://github.com/noooway/love2d_arkanoid_tutorial/wiki/Mouse-Controls)
 4. [Spawning Bonuses](https://github.com/noooway/love2d_arkanoid_tutorial/wiki/Spawning-Bonuses)
 5. [Bonus Effects](https://github.com/noooway/love2d_arkanoid_tutorial/wiki/Bonus-effects)
-6. Glue Bonus ([draft](https://github.com/noooway/love2d_arkanoid_tutorial/wiki/Glue-Bonus))
+6. [Glue Bonus](https://github.com/noooway/love2d_arkanoid_tutorial/wiki/Glue-Bonus)
 7. Add New Ball Bonus ([draft](https://github.com/noooway/love2d_arkanoid_tutorial/wiki/Add-New-Ball-Bonus))
 8. Life and Next Level Bonuses ([draft](https://github.com/noooway/love2d_arkanoid_tutorial/wiki/Life-and-Next-Level-Bonuses))  
 9. Random Bonuses ([draft](https://github.com/noooway/love2d_arkanoid_tutorial/wiki/Random-Bonuses))
