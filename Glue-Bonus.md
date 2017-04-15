@@ -81,7 +81,9 @@ function ball.compute_ball_platform_separation( platform )
 end
 ```
 
-The `ball.launch_from_platform` procedure also changes:
+The `ball.launch_from_platform` procedure is changed.
+Launch speed magnitude equals to the speed magnitude before the collision and
+launch angle is determined from the distance between the ball and platform centers.
 ```lua
 function ball.launch_from_platform()
    if ball.stuck_to_platform then
