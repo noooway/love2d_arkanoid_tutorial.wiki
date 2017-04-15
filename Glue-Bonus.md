@@ -100,7 +100,10 @@ end
 ```
 (\*1): Half-width of the big platform is used, since it provides more diverse angles. 
 
-The first launch parameters also should be updated. 
+For `ball.launch_from_platform` to be applicable on the start of the level
+(i.e. when the ball is stuck to the platform, but the platform is not "glued"), 
+it is necessary to initialize `ball.platform_launch_speed_magnitude` and `ball.separation_from_platform_center`
+with some initial values.
 ```lua
 local initial_launch_speed_magnitude = 300
 ball.platform_launch_speed_magnitude = initial_launch_speed_magnitude
