@@ -22,7 +22,7 @@ end
 ```
 
 When a "glue" bonus is caught, `platform.glued` flag is raised and
-the platform tile is changed to visually indicate the change. 
+the platform tile is changed to indicate the change visually. 
 ```lua
 function platform.react_on_glue_bonus()
    platform.glued = true
@@ -81,7 +81,7 @@ function ball.compute_ball_platform_separation( platform )
 end
 ```
 
-The launch from platform procedure also changes:
+The `ball.launch_from_platform` procedure also changes:
 ```lua
 function ball.launch_from_platform()
    if ball.stuck_to_platform then
