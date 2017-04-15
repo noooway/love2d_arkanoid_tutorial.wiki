@@ -65,7 +65,7 @@ function ball.platform_rebound( shift_ball, platform )
       ball.stuck_to_platform = true
       local actual_shift = ball.determine_actual_shift( shift_ball )
       ball.position = ball.position + actual_shift
-      ball.platform_launch_speed_magnitude = ball.speed:len()
+      ball.platform_launch_speed_magnitude = ball.speed:len()            --(*1)
       ball.compute_ball_platform_separation( platform )
    end
 end
@@ -74,12 +74,14 @@ function ball.compute_ball_platform_separation( platform )
    local platform_center = vector(
       platform.position.x + platform.width / 2,
       platform.position.y + platform.height / 2 )
-   local ball_center = ball.position:clone()
+   local ball_center = ball.position:clone()           
    ball.separation_from_platform_center =
       ball_center - platform_center
    print( ball.separation_from_platform_center )   
 end
 ```
+(\*1): On ball collision with the "glued" platform, ball speed magnitude is memorized and
+used later, when the ball is launched from the platform.
 
 The `ball.launch_from_platform` procedure is changed.
 Launch speed magnitude equals to the speed magnitude before the collision and
