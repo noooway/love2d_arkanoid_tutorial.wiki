@@ -12,7 +12,7 @@
 
 <!-- -->
 
-**Chapter 2: Common Features**  
+**Chapter 2: Common Structure**  
 
 1. [Splitting Code into Several Files](https://github.com/noooway/love2d_arkanoid_tutorial/wiki/Splitting-Code-Into-Several-Files)  
 2. [Loading Levels from Files](https://github.com/noooway/love2d_arkanoid_tutorial/wiki/Loading-Levels-From-Files)
