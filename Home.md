@@ -52,7 +52,7 @@ If you have any critique, suggestions, improvements or just any other ideas, let
 
 Contents:
 
-**Chapter 1: Building The Prototype**  
+**Chapter 1: Building Prototype**  
 
 1. [The Ball, The Brick, The Platform](https://github.com/noooway/love2d_arkanoid_tutorial/wiki/The-Ball,-The-Brick,-The-Platform)
 2. [Bricks and Walls](https://github.com/noooway/love2d_arkanoid_tutorial/wiki/Bricks-and-Walls)
@@ -62,7 +62,7 @@ Contents:
 
 <!-- -->
 
-**Chapter 2: Common Features**  
+**Chapter 2: General Code Structure**  
 
 1. [Splitting Code into Several Files](https://github.com/noooway/love2d_arkanoid_tutorial/wiki/Splitting-Code-Into-Several-Files)  
 2. [Loading Levels from Files](https://github.com/noooway/love2d_arkanoid_tutorial/wiki/Loading-Levels-From-Files)
@@ -74,7 +74,7 @@ Contents:
 8. [Game Over](https://github.com/noooway/love2d_arkanoid_tutorial/wiki/Game-Over)
 
 <!-- -->
- **Chapter 3: Getting to the Finish Line**
+ **Chapter 3: Adding Details**
 
 1. [Better Ball Rebounds](https://github.com/noooway/love2d_arkanoid_tutorial/wiki/Better-Ball-Rebounds)
 2. [Ball Launch From Platform (Two Objects Moving Together)](https://github.com/noooway/love2d_arkanoid_tutorial/wiki/Ball-Launch-From-Platform)
