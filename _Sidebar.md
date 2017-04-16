@@ -2,7 +2,7 @@
 &nbsp;&nbsp;&nbsp; [Acknowledgements](https://github.com/noooway/love2d_arkanoid_tutorial/wiki/Acknowledgements)  
 &nbsp;&nbsp;&nbsp; [Todo](https://github.com/noooway/love2d_arkanoid_tutorial/wiki/Todo)
 
-**Chapter 1: Building The Prototype**  
+**Chapter 1: Building Prototype**  
 
 1. [The Ball, The Brick, The Platform](https://github.com/noooway/love2d_arkanoid_tutorial/wiki/The-Ball,-The-Brick,-The-Platform)
 2. [Bricks and Walls](https://github.com/noooway/love2d_arkanoid_tutorial/wiki/Bricks-and-Walls)
@@ -12,7 +12,7 @@
 
 <!-- -->
 
-**Chapter 2: Common Structure**  
+**Chapter 2: General Code Structure**  
 
 1. [Splitting Code into Several Files](https://github.com/noooway/love2d_arkanoid_tutorial/wiki/Splitting-Code-Into-Several-Files)  
 2. [Loading Levels from Files](https://github.com/noooway/love2d_arkanoid_tutorial/wiki/Loading-Levels-From-Files)
