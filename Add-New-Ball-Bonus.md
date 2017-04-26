@@ -1,4 +1,4 @@
-In this part I want to implement a bonus, that adds another ball in the game.
+In this part I want to implement a bonus that adds new balls in the game.
 
 <screenshot>
 
