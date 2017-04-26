@@ -54,9 +54,9 @@ function balls.draw()
 end
 ```
 
-3) Collisions
-
-3.1) In general: balls instead of a single ball.
+After these changes, collision detection should be updated.
+Sub-procedures and arguments of `collisions.resolve_collisions` are renamed
+to indicate that now there are several balls instead of a single ball.
 ```lua
 function collisions.resolve_collisions( balls, platform,
                                         walls, bricks, bonuses )
