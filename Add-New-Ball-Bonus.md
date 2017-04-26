@@ -1,4 +1,10 @@
-1) Storage for the balls and constructor for a single one. 
+In this part I want to implement a bonus, that adds another ball in the game.
+
+<screenshot>
+
+Since there are going to be several balls, it is necessary to create an array-like storage for them,
+just like for the bricks and the bonuses. Apart from the storage, a constructor for a single ball 
+is necessary.
 ```lua
 balls.current_balls = {}
 balls.no_more_balls = false
@@ -17,7 +23,8 @@ function balls.add_ball( single_ball )
 end
 ```
 
-2) Update and draw
+Update and draw functions need to iterate over the balls container and call 
+`update_ball` and `draw_ball` for each individual ball.
 ```lua
 function balls.update_ball( single_ball, dt, platform )
    single_ball.position = single_ball.position + single_ball.speed * dt
