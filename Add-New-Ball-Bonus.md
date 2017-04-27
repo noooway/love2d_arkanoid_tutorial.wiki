@@ -1,4 +1,4 @@
-In this part I want to implement a bonus that adds new balls in the game.
+In this part I want to implement a bonus that adds new balls into the game.
 
 <screenshot>
 
@@ -56,7 +56,7 @@ end
 
 After these changes, collision detection should be updated.
 Sub-procedures and arguments of `collisions.resolve_collisions` are renamed
-to indicate that now there are several balls instead of a single ball.
+to indicate that now there are several balls instead of a single one.
 ```lua
 function collisions.resolve_collisions( balls, platform,
                                         walls, bricks, bonuses )
@@ -68,7 +68,8 @@ function collisions.resolve_collisions( balls, platform,
 end
 ```
 
-3.2) Balls-platform. Loop over balls.
+In collision-detection functions it is necessary to loop over the balls container. 
+For example, for balls-platform:
 ```lua
 function collisions.balls_platform_collision( balls, platform )
    local overlap, shift_ball
@@ -88,7 +89,11 @@ function collisions.balls_platform_collision( balls, platform )
       end
    end
 end
+```
 
+Functions that resolve collisions need to accept a table with properties of the ball being
+processed. (*update algorithm; remove unnecessary functions*)
+```lua
 function balls.platform_rebound( single_ball, shift_ball, platform )
    balls.increase_collision_counter( single_ball )
    balls.increase_speed_after_collision( single_ball )
