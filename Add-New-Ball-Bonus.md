@@ -27,14 +27,15 @@ Update and draw functions need to iterate over the balls container and call
 `update_ball` and `draw_ball` for each individual ball. (*ipairs*; *new update_ball*)
 ```lua
 function balls.update_ball( single_ball, dt, platform )
-   single_ball.position = single_ball.position + single_ball.speed * dt
    if single_ball.stuck_to_platform then
-      balls.follow_platform( single_ball, platform )
-   end   
+      single_ball.follow_platform( platform )
+   else
+      single_ball.position = single_ball.position + single_ball.speed * dt
+   end      
 end
 
 function balls.update( dt, platform )
-   for _, ball in pairs( balls.current_balls ) do
+   for _, ball in ipairs( balls.current_balls ) do
       balls.update_ball( ball, dt, platform )
    end
    balls.check_balls_escaped_from_screen()
@@ -48,7 +49,7 @@ function balls.draw_ball( single_ball )
 end
 
 function balls.draw()
-   for _, ball in pairs( balls.current_balls ) do
+   for _, ball in ipairs( balls.current_balls ) do
       balls.draw_ball( ball )
    end
 end
