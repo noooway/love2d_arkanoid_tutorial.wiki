@@ -112,52 +112,14 @@ end
 
 
 function balls.bounce_from_sphere( single_ball, shift_ball, platform )
-   local actual_shift = balls.determine_actual_shift( shift_ball )
-   single_ball.position = single_ball.position + actual_shift
-   if actual_shift.x ~= 0 then
-      single_ball.speed.x = -single_ball.speed.x
-   end
-   if actual_shift.y ~= 0 then
-      local sphere_radius = 200
-      local ball_center = single_ball.position
-      local platform_center = platform.position +
-         vector( platform.width / 2, platform.height / 2  )
-      local separation = ( ball_center - platform_center )
-      local normal_direction = vector( separation.x / sphere_radius, -1 )
-      local v_norm = single_ball.speed:projectOn( normal_direction )
-      local v_tan = single_ball.speed - v_norm
-      local reverse_v_norm = v_norm * (-1)
-      single_ball.speed = reverse_v_norm + v_tan
-   end
+   .....
 end
-
 
 function balls.compute_ball_platform_separation( single_ball, platform )
-   local platform_center = vector(
-      platform.position.x + platform.width / 2,
-      platform.position.y + platform.height / 2 )
-   local ball_center = single_ball.position:clone()
-   single_ball.separation_from_platform_center =
-      ball_center - platform_center
-   print( single_ball.separation_from_platform_center )
+   .....
 end
-
-
-function balls.increase_collision_counter( single_ball )
-   single_ball.collision_counter = single_ball.collision_counter + 1
-end
-
-function balls.increase_speed_after_collision( single_ball )
-   local speed_increase = 20
-   local each_n_collisions = 10
-   if single_ball.collision_counter ~= 0 and
-      single_ball.collision_counter % each_n_collisions == 0 then
-         single_ball.speed = single_ball.speed +
-            single_ball.speed:normalized() * speed_increase
-   end
-end
-
 ```
+and so on. 
 
 3.3) Balls-walls.
 Double loop in the `collisions.balls_walls_collision`
