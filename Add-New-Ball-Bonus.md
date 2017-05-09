@@ -35,7 +35,7 @@ end
 
 function balls.update_ball( single_ball, dt, platform )
    if single_ball.stuck_to_platform then
-      single_ball.follow_platform( platform )
+      balls.follow_platform( single_ball, platform )
    else
       single_ball.position = single_ball.position + single_ball.speed * dt
    end      
