@@ -1,4 +1,4 @@
-In this part I want to implement a bonus that adds new balls into the game.
+In this part I want to implement a bonus that increases a number of balls in the game.
 
 <screenshot>
 
@@ -26,6 +26,13 @@ end
 Update and draw functions need to iterate over the balls container and call 
 `update_ball` and `draw_ball` for each individual ball. (*ipairs*; *new update_ball*)
 ```lua
+function balls.update( dt, platform )
+   for _, ball in ipairs( balls.current_balls ) do
+      balls.update_ball( ball, dt, platform )
+   end
+   balls.check_balls_escaped_from_screen()
+end
+
 function balls.update_ball( single_ball, dt, platform )
    if single_ball.stuck_to_platform then
       single_ball.follow_platform( platform )
@@ -34,11 +41,10 @@ function balls.update_ball( single_ball, dt, platform )
    end      
 end
 
-function balls.update( dt, platform )
+function balls.draw()
    for _, ball in ipairs( balls.current_balls ) do
-      balls.update_ball( ball, dt, platform )
+      balls.draw_ball( ball )
    end
-   balls.check_balls_escaped_from_screen()
 end
 
 function balls.draw_ball( single_ball )
@@ -46,12 +52,6 @@ function balls.draw_ball( single_ball )
                        single_ball.quad, 
                        single_ball.position.x - single_ball.radius,
                        single_ball.position.y - single_ball.radius )
-end
-
-function balls.draw()
-   for _, ball in ipairs( balls.current_balls ) do
-      balls.draw_ball( ball )
-   end
 end
 ```
 
