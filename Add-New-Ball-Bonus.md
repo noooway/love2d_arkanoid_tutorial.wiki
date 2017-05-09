@@ -24,7 +24,7 @@ end
 ```
 
 Update and draw functions need to iterate over the balls container and call 
-`update_ball` and `draw_ball` for each individual ball. (*ipairs*; *new update_ball*)
+`update_ball` and `draw_ball` for each individual ball.
 ```lua
 function balls.update( dt, platform )
    for _, ball in ipairs( balls.current_balls ) do
