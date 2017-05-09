@@ -121,7 +121,8 @@ end
 ```
 and so on. Similar changes are necessary for balls-walls and balls-bricks collisions.
 
-4) Changes in "game".
+The game states require an update to accomodate the name of the module.
+In fact, only the "game" state has to be updated, since it is the only one accessing "balls" directly.
 ```lua
 local balls = require "balls"
 local platform = require "platform"
@@ -134,23 +135,16 @@ function game.update( dt )
    game.check_no_more_balls( balls, lives_display )
    .....
 end
+
+.....
 ```
-and so on.
 
-
-4.1) Check no more balls.
+Several balls can be present in the game simultaneously, so life is lost when all the balls have escaped the screen. 
 ```lua
 function game.check_no_more_balls( balls, lives_display )
    if balls.no_more_balls then
       lives_display.lose_life()      
-      if lives_display.lives < 0 then
-         gamestates.set_state( "gameover",
-                               { balls, platform, bricks,
-                                 bonuses, walls, lives_display } )
-      else
-         balls.reset()
-         platform.remove_bonuses_effects()
-      end
+      .....
    end
 end
 
