@@ -119,77 +119,8 @@ function balls.compute_ball_platform_separation( single_ball, platform )
    .....
 end
 ```
-and so on. 
+and so on. Similar changes are necessary for balls-walls and balls-bricks collisions.
 
-3.3) Balls-walls.
-Double loop in the `collisions.balls_walls_collision`
-```lua
-function collisions.balls_walls_collision( balls, walls )
-   local overlap, shift_ball
-   for _, ball in pairs( balls.current_balls ) do
-      local b = { x = ball.position.x - ball.radius,
-                  y = ball.position.y - ball.radius,
-                  width = 2 * ball.radius,
-                  height = 2 * ball.radius }
-      for _, wall in pairs( walls.current_level_walls ) do
-         local a = { x = wall.position.x,
-                     y = wall.position.y,
-                     width = wall.width,
-                     height = wall.height }      
-         overlap, shift_ball =
-            collisions.check_rectangles_overlap( a, b )
-         if overlap then
-            balls.wall_rebound( ball, shift_ball )
-         end
-      end
-   end
-end
-
-function balls.min_angle_rebound( single_ball )
-   local min_horizontal_rebound_angle = math.rad( 20 )
-   local vx, vy = single_ball.speed:unpack()
-   local new_vx, new_vy = vx, vy
-   rebound_angle = math.abs( math.atan( vy / vx ) )
-   if rebound_angle < min_horizontal_rebound_angle then
-      new_vx = sign( vx ) * single_ball.speed:len() *
-         math.cos( min_horizontal_rebound_angle )
-      new_vy = sign( vy ) * single_ball.speed:len() *
-         math.sin( min_horizontal_rebound_angle )
-   end
-   single_ball.speed = vector( new_vx, new_vy )
-end
-```
-
-3.4) Balls-bricks.
-```lua
-function collisions.balls_bricks_collision( balls, bricks, bonuses )
-   local overlap, shift_ball
-   for _, ball in pairs( balls.current_balls ) do
-      local b = { x = ball.position.x - ball.radius,
-                  y = ball.position.y - ball.radius,
-                  width = 2 * ball.radius,
-                  height = 2 * ball.radius }
-      for i, brick in pairs( bricks.current_level_bricks ) do   
-         local a = { x = brick.position.x,
-                     y = brick.position.y,
-                     width = brick.width,
-                     height = brick.height }
-         overlap, shift_ball =
-            collisions.check_rectangles_overlap( a, b )
-         if overlap then         
-            balls.brick_rebound( ball, shift_ball )
-            bricks.brick_hit_by_ball( i, brick, shift_ball, bonuses )
-         end
-      end
-   end
-end
-
-function balls.brick_rebound( single_ball, shift_ball )
-   balls.normal_rebound( single_ball, shift_ball )
-   balls.increase_collision_counter( single_ball )
-   balls.increase_speed_after_collision( single_ball )
-end
-```
 4) Changes in "game".
 ```lua
 local balls = require "balls"
