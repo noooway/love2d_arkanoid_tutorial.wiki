@@ -5,7 +5,9 @@ A widely used technique is to store levels as text strings. This can be a good s
 
 In this appendix I want to demonstrate this method.
 
-Levels now are stored as strings:
+Levels now are stored as strings. 
+Lets agree that space ' ' and underscore '_' denote absence of brick.
+That way it is possible to use underscores to visually indicate borders of the map.
 ```lua
 levels.sequence = {}
 levels.sequence[1] = [[
