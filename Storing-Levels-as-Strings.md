@@ -46,14 +46,14 @@ Next, it is necessary to iterate over each character in the row and do some acti
 function bricks.construct_level( level_bricks_arrangement )
    bricks.no_more_bricks = false
    local row_index = 0
-   for row in level_bricks_arrangement:gmatch( '(.-)\n' ) do   --(*1)
+   for row in level_bricks_arrangement:gmatch( '(.-)\n' ) do          --(*1)
       row_index = row_index + 1
       print( "row", row_index, row )
       local col_index = 0
-      for bricktype in row:gmatch('.') do                      --(*2)
+      for bricktype in row:gmatch('.') do                             --(*2)
          col_index = col_index + 1
          print( "col", col_index, bricktype )
-         if bricktype == '#' then
+         if bricktype == '#' then                                     --(*3)
             local new_brick_position_x = bricks.top_left_position_x +
                ( col_index - 1 ) *
                ( bricks.brick_width + bricks.horizontal_distance )
@@ -70,4 +70,5 @@ end
 ```
 (\*1): dot '.' means arbitrary character, minus '-' means "match the previous character or class of characters zero or more times, as few times as possible", brackets '()' denote a group and '\n' stands for new line character. '(.-)\n' matches shortest sequence of arbitrary characters of lengths zero or more followed by newline.
 Basically, '(.-)' matches everything from the beginning of the line to the nearest end-of-line character.  
-(\*2):  `row:gmatch('.')` iterates over each character of the string `row`.  
+(\*2):  `row:gmatch('.')` iterates over each character of the string `row`.   
+(\*3): each character in the row is analyzed and depending on it's type certain actions are performed. 
