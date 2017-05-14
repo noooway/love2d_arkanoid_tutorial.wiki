@@ -10,7 +10,8 @@ is necessary.
 ```lua
 balls.current_balls = {}
 .....
-local ball_platform_initial_separation = vector( ball_x_shift, -1 * platform_height / 2 - ball.radius - 1 )
+local ball_platform_initial_separation = 
+   vector( ball_x_shift, -1 * platform_height / 2 - ball.radius - 1 )
 local initial_launch_speed_magnitude = 300
 
 function balls.new_ball( position, speed,
