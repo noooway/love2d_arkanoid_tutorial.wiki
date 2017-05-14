@@ -68,6 +68,6 @@ function bricks.construct_level( level_bricks_arrangement )
    end
 end
 ```
-(\*1): dot '.' mean arbitrary character, minus '-' means '(.-)\n' matches shortest sequence of arbitrary characters of lengths zero or more followed by newline.
+(\*1): dot '.' means arbitrary character, minus '-' means "match the previous character or class of characters zero or more times, as few times as possible", brackets '()' denote a group and '\n' stands for new line character. '(.-)\n' matches shortest sequence of arbitrary characters of lengths zero or more followed by newline.
 Basically, '(.-)' matches everything from the beginning of the line to the nearest end-of-line character.  
-(\*2):  `row:gmatch('.')` iterates over each character of the 
+(\*2):  `row:gmatch('.')` iterates over each character of the string `row`.  
