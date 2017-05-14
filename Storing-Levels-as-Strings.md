@@ -38,7 +38,7 @@ To construct levels from such data, it is necessary to iterate over each line an
 In this case, simple regexp matching is sufficient. Lua has [built-in capabilities](http://lua-users.org/wiki/PatternsTutorial) for pattern matching and regular expressions.
 In our case we, [`gmatch`](http://lua-users.org/wiki/StringLibraryTutorial) method is a good choice:
 it is typically used in constructions with `for`-loop such as 
-```
+```lua
 for pattern_match in some_string:gmatch( pattern ) do
    print( pattern_match )
 end
