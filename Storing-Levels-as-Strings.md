@@ -5,12 +5,13 @@ A widely used technique is to store levels as text strings. This can be a good s
 
 In this appendix I want to demonstrate this method.
 
-Levels now are stored as strings. 
+Levels now are stored as strings.
+Double square brackets [can be used in Lua](http://lua-users.org/wiki/StringsTutorial) to define multiline strings.
 Lets agree that hash symbol '#' denotes a brick, and space ' ' or underscore '_' denote empty space.
 That way it is possible to use underscores to visually indicate borders of the map.
 ```lua
 levels.sequence = {}
-levels.sequence[1] = [[
+levels.sequence[1] = [[  --(*1)
 ___________
 
 # # ### # #
@@ -30,9 +31,13 @@ ___________
 # #  #  #  
 ###  #  ###
 ___________
-]]  --(*1)
+]]
 ```
-(\*1): Double square brackets [can be used in Lua](http://lua-users.org/wiki/StringsTutorial) to define multiline strings.
+(\*1): Be careful not to put any whitespaces or any other character after opening brackets,
+because Lua will treat it as an additional line that will be added to your level data.
+(I've put a comment here to illustrate the point, but it is not present in the actual code).  
+Depending on the way you parse it, it may or may not lead to some errors. 
+
 
 It is necessary to parse theses strings.
 In this case, simple regexp matching is sufficient.
