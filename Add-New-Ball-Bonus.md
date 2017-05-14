@@ -23,7 +23,7 @@ function balls.new_ball( position, speed,
              stuck_to_platform = stuck_to_platform,
              radius = balls.radius,
              collision_counter = 0,
-             separation_from_platform_center = ball_platform_initial_separation,            
+             separation_from_platform_center = ball_platform_initial_separation,
              quad = balls.quad } )
 end
 
