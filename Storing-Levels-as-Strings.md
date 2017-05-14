@@ -2,7 +2,7 @@ In this appendix I want to demonstrate how to use text strings to define and sto
 
 So far levels were represented by 2d Lua tables. This is acceptable for small maps, but quickly becomes inconvenient as level size and complexity grows. A widely used technique is to store levels as text strings. This can be a good solution for medium-sized maps, where tables are already inefficient and specialized libraries such as Tiled are overkill. 
 
-It is natural to represent brick arrangement as a multiline string. 
+It is natural to represent a level as a multiline string. 
 Each line corresponds to a row of the bricks, and each character in this line - to specific position.
 Lua provides special syntax - [double square brackets](http://lua-users.org/wiki/StringsTutorial) - to define multiline strings. Lets agree that hash symbol '#' denotes a brick, and space ' ' or underscore '_' denote empty space. That way it is possible to use underscores to visually indicate size of the map.
 ```lua
