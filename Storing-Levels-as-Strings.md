@@ -10,7 +10,7 @@ Levels now are stored as strings:
 levels.sequence = {}
 levels.sequence[1] = [[  
 ___________
-___________
+
 # # ### # #
 # # #   # #
 ### ##   # 
@@ -21,7 +21,7 @@ ___________
 
 levels.sequence[2] = [[
 ___________
-___________
+
 ##  # # ###
 # # # # #  
 ###  #  ## 
