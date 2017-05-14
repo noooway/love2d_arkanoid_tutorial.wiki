@@ -37,8 +37,14 @@ Depending on the way you parse it, it may or may not cause errors.
 To construct levels from such data, it is necessary to iterate over each line and each character of each line.
 In this case, simple regexp matching is sufficient. Lua has [built-in capabilities](http://lua-users.org/wiki/PatternsTutorial) for pattern matching and regular expressions.
 In our case we, [`gmatch`](http://lua-users.org/wiki/StringLibraryTutorial) method is a good choice.
-For a given string and a regexp pattern, it returns, roughly speaking, a sequence of substrings in the string that 
-math the pattern. 
+`gmatch` is typically used in constructions with `for`-loop such as 
+```
+for pattern_match in some_string:gmatch( pattern ) do
+   print( pattern_match)
+end
+```
+where for a given string and a regexp pattern, it allows to iterate over each substring in the string that 
+mathes the pattern. 
 It is possible to split original multiline string into substrings separated by newline characters '\n'.
 Each such string defines a row. 
 Next, it is necessary to iterate over each character in the row and do some action depending on the symbol we found.
