@@ -9,16 +9,23 @@ just like for the bricks and the bonuses. Apart from the storage, a constructor 
 is necessary.
 ```lua
 balls.current_balls = {}
-balls.no_more_balls = false
+.....
+local ball_platform_initial_separation = vector( ball_x_shift, -1 * platform_height / 2 - ball.radius - 1 )
+local initial_launch_speed_magnitude = 300
 
-function balls.new_ball( position, speed, stuck_to_platform )
+function balls.new_ball( position, speed,
+                         platform_launch_speed_magnitude,
+                         stuck_to_platform )
    return( { position = position,
              speed = speed,
+             platform_launch_speed_magnitude = platform_launch_speed_magnitude,
+             stuck_to_platform = stuck_to_platform,
              radius = balls.radius,
              collision_counter = 0,
-             stuck_to_platform = stuck_to_platform,
+             separation_from_platform_center = ball_platform_initial_separation,            
              quad = balls.quad } )
 end
+
 
 function balls.add_ball( single_ball )
    table.insert( balls.current_balls, single_ball )
@@ -164,7 +171,9 @@ function balls.check_balls_escaped_from_screen()
 end
 ```
 
-4.2) Construct the ball at level start a.k.a. reset
+In the single ball case of the previous chapters, `ball.reposition` function
+was responsible for setting the ball position on the start of the level and resetting it 
+if it was lost. Construct the ball at level start a.k.a. reset
 ```lua
 function balls.reset()
    balls.no_more_balls = false
