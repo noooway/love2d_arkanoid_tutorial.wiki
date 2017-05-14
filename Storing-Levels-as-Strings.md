@@ -34,8 +34,8 @@ because Lua will treat it as an additional line that will be added to your level
 Depending on the way you parse it, it may or may not cause errors. 
 
 
-To construct level from these data, it is necessary to iterate over each line and each character of each line.
-In this case, simple regexp matching is sufficient.Lua has [built-in capabilities](http://lua-users.org/wiki/PatternsTutorial) for pattern matching and regular expressions.
+To construct levels from such data, it is necessary to iterate over each line and each character of each line.
+In this case, simple regexp matching is sufficient. Lua has [built-in capabilities](http://lua-users.org/wiki/PatternsTutorial) for pattern matching and regular expressions.
 In our case we can split original multiline string into substrings separated by newline characters '\n'.
 Each such string defines a row. 
 Next, it is necessary to iterate over each character in the row and do some action depending on the symbol we found.
