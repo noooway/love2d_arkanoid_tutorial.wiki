@@ -189,9 +189,8 @@ function balls.reset()
 end
 ```
 
-5) Reaction on bonuses
-
-5.1) Accelerate-decelerate
+Another set of necessary updates is balls reaction on bonuses.
+We have to pass the whole balls array into `bonuses.bonus_collected` function.
 ```lua
 function collisions.platform_bonuses_collision( platform, bonuses, balls )
    .....
@@ -209,7 +208,11 @@ function bonuses.bonus_collected( i, bonus, balls, platform )
       balls.react_on_accelerate_bonus()
    elseif .....
 end
+```
 
+For acceleration-deceleration bonuses, I want the picked bonus to affect 
+all of the balls in the game. Therefore it is necessary to iterate over `balls.current_balls` table.
+```lua
 function balls.react_on_slow_down_bonus()
    local slowdown = 0.7
    for _, single_ball in pairs( balls.current_balls ) do
