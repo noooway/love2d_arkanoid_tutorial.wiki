@@ -171,7 +171,7 @@ end
 
 In the single ball case of the previous chapters, `ball.reposition` function
 was responsible for setting the ball position on the start of the level and resetting it 
-if it was lost. Construct the ball at level start a.k.a. reset
+In the multiball case it is replaced by `balls.reset`.
 ```lua
 function balls.reset()
    balls.no_more_balls = false
@@ -179,13 +179,14 @@ function balls.reset()
       balls.current_balls[i] = nil
    end
    local position = platform_starting_pos +
-      ball_separation_from_platform_center_on_start
+      ball_platform_initial_separation
    local speed = vector( 0, 0 )
-   local platform_launch_speed = first_launch_speed:clone()
+   local platform_launch_speed_magnitude = initial_launch_speed_magnitude
    local stuck_to_platform = true
-   balls.add_ball( 
-      balls.new_ball( 
-         position, speed, platform_launch_speed, stuck_to_platform ) )
+   balls.add_ball( balls.new_ball(
+                      position, speed,
+                      platform_launch_speed_magnitude,
+                      stuck_to_platform ) )
 end
 ```
 
