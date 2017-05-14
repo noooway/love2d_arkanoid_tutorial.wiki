@@ -228,19 +228,26 @@ function balls.react_on_accelerate_bonus()
 end
 ```
 
-
-5.2) Glue and launch from platform
+When glue bonus is active and several balls are stuck to platform, it is necessary to decide, which
+ball to release. I don't want to maintain an order in which they were stuck, and simply
+release the first one from the `balls.current_balls` that happens to have `stuck_to_platform` flag active.
 ```lua
 function balls.launch_single_ball_from_platform()
    for _, single_ball in pairs( balls.current_balls ) do
       if single_ball.stuck_to_platform then
          single_ball.stuck_to_platform = false
-         single_ball.speed = single_ball.platform_launch_speed:clone()
-      end
-      break
+         local platform_halfwidth = 70
+         local launch_direction = vector(
+            single_ball.separation_from_platform_center.x / platform_halfwidth, -1 )
+         single_ball.speed = launch_direction / launch_direction:len() *
+            single_ball.platform_launch_speed_magnitude
+         break
+      end      
    end
 end
+```
 
+```lua
 function bonuses.bonus_collected( i, bonus, balls, platform )
    if not bonuses.is_glue( bonus ) then
       platform.remove_glued_effect()
@@ -253,11 +260,16 @@ function balls.launch_all_balls_from_platform()
    for _, single_ball in pairs( balls.current_balls ) do
       if single_ball.stuck_to_platform then
          single_ball.stuck_to_platform = false
-         single_ball.speed = single_ball.platform_launch_speed:clone()
+         local platform_halfwidth = 70
+         local launch_direction = vector(
+            single_ball.separation_from_platform_center.x / platform_halfwidth, -1 )
+         single_ball.speed = launch_direction / launch_direction:len() *
+            single_ball.platform_launch_speed_magnitude
       end
    end
 end
 ```
+
 
 5.3) Add new ball bonus!!!
 ```lua
