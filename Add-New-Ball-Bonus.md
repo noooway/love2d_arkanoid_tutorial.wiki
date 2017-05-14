@@ -247,6 +247,8 @@ function balls.launch_single_ball_from_platform()
 end
 ```
 
+Glue bonus is deactivated when another bonus is collected.
+In that case, I want to release all of the balls, glued to the platform.
 ```lua
 function bonuses.bonus_collected( i, bonus, balls, platform )
    if not bonuses.is_glue( bonus ) then
@@ -265,11 +267,13 @@ function balls.launch_all_balls_from_platform()
             single_ball.separation_from_platform_center.x / platform_halfwidth, -1 )
          single_ball.speed = launch_direction / launch_direction:len() *
             single_ball.platform_launch_speed_magnitude
-      end
+      end  --(*1)
    end
 end
 ```
-
+(\*1): The difference of the `balls.launch_all_balls_from_platform` function from the 
+`balls.launch_single_ball_from_platform` is the absence of the `break` statement at the end 
+of the `if` block.
 
 5.3) Add new ball bonus!!!
 ```lua
