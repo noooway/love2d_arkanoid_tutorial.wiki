@@ -1,6 +1,8 @@
 In this part I want to implement a bonus that increases a number of balls in the game.
 
-<screenshot>
+<p align="center">
+<img src="https://github.com/noooway/love2d_arkanoid_tutorial/blob/master/doc/img/3-07.png" width="500"/>
+</p>
 
 Since there are going to be several balls, it is necessary to create an array-like storage for them,
 just like for the bricks and the bonuses. Apart from the storage, a constructor for a single ball 
