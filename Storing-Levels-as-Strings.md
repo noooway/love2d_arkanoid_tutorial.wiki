@@ -6,7 +6,7 @@ A widely used technique is to store levels as text strings. This can be a good s
 In this appendix I want to demonstrate this method.
 
 Levels now are stored as strings. 
-Lets agree that space ' ' and underscore '_' denote absence of brick.
+Lets agree that hash symbol '#' denotes a brick, and space ' ' or underscore '_' denote empty space.
 That way it is possible to use underscores to visually indicate borders of the map.
 ```lua
 levels.sequence = {}
@@ -36,16 +36,21 @@ ___________
 
 It is necessary to parse theses strings.
 In this case, simple regexp matching is sufficient.
+Lua has [built-in capabilities](http://lua-users.org/wiki/PatternsTutorial) for pattern matching and regular expressions.
+In our case we can split original multiline string into substrings separated by newline characters '\n'.
+Each such string defines a row. 
+Next, it is necessary to iterate over each character in the row and do some action depending on the symbol we found.
+[`gmatch`](http://lua-users.org/wiki/StringLibraryTutorial) method can be used to perform both of these tasks. 
 
 ```lua
 function bricks.construct_level( level_bricks_arrangement )
    bricks.no_more_bricks = false
    local row_index = 0
-   for row in level_bricks_arrangement:gmatch( '(.-)\n' ) do
+   for row in level_bricks_arrangement:gmatch( '(.-)\n' ) do   --(*1)
       row_index = row_index + 1
       print( "row", row_index, row )
       local col_index = 0
-      for bricktype in row:gmatch('(.)') do
+      for bricktype in row:gmatch('.') do                      --(*2)
          col_index = col_index + 1
          print( "col", col_index, bricktype )
          if bricktype == '#' then
@@ -63,3 +68,6 @@ function bricks.construct_level( level_bricks_arrangement )
    end
 end
 ```
+(\*1): dot '.' mean arbitrary character, minus '-' means '(.-)\n' matches shortest sequence of arbitrary characters of lengths zero or more followed by newline.
+Basically, '(.-)' matches everything from the beginning of the line to the nearest end-of-line character.  
+(\*2):  `row:gmatch('.')` iterates over each character of the 
