@@ -32,7 +32,7 @@ ___________
 (\*1): Be careful not to put any whitespaces or any other character after opening brackets,
 because Lua will treat it as an additional line that will be added to your level data.
 (I've put a comment here to illustrate the point, but it is not present in the actual code).
-Depending on the way you parse it, it may or may not lead to some errors. 
+Depending on the way you parse it, it may or may not cause errors. 
 
 
 It is necessary to parse theses strings.
