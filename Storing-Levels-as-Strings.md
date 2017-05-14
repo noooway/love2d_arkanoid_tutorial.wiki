@@ -40,7 +40,7 @@ In our case we, [`gmatch`](http://lua-users.org/wiki/StringLibraryTutorial) meth
 `gmatch` is typically used in constructions with `for`-loop such as 
 ```
 for pattern_match in some_string:gmatch( pattern ) do
-   print( pattern_match)
+   print( pattern_match )
 end
 ```
 where for a given string and a regexp pattern, it allows to iterate over each substring in the string that 
