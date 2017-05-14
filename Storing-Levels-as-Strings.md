@@ -8,7 +8,7 @@ In this appendix I want to demonstrate this method.
 Levels now are stored as strings:
 ```lua
 levels.sequence = {}
-levels.sequence[1] = [[  
+levels.sequence[1] = [[
 ___________
 
 # # ### # #
