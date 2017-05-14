@@ -275,7 +275,9 @@ end
 `balls.launch_single_ball_from_platform` is the absence of the `break` statement at the end 
 of the `if` block.
 
-5.3) Add new ball bonus!!!
+Finally, we have arrived to the main goal of this part - add new ball bonus!!!
+Is is necessary to add some code to recognize the bonus type in the `bonuses.bonus_collected`
+function.
 ```lua
 function bonuses.bonus_collected( i, bonus, balls, platform )
    .....
@@ -289,15 +291,22 @@ function bonuses.is_add_new_ball( single_bonus )
    local col = single_bonus.bonustype % 10
    return ( col == 4 )
 end
+```
 
+To actually add a new ball, it is necessary to place it somewhere and decide on it's speed.
+I copy the position and the speed and some other parameters of the first ball in the `ball.current_balls` table, rotate the speed 45 degrees, and construct the new ball with these parameters.
+After that it is inserted into the `ball.current_balls` table.
+```lua
 function balls.react_on_add_new_ball_bonus()
    local first_ball = balls.current_balls[1]
    local new_ball_position = first_ball.position:clone()
    local new_ball_speed = first_ball.speed:rotated( math.pi / 4 )
-   local new_ball_launch_speed = first_ball.platform_launch_speed:clone()
+   local new_ball_launch_speed_magnitude =
+      first_ball.platform_launch_speed_magnitude
    local new_ball_stuck = first_ball.stuck_to_platform
    balls.add_ball(
       balls.new_ball( new_ball_position, new_ball_speed,
-                      new_ball_launch_speed, new_ball_stuck )
+                      new_ball_launch_speed_magnitude,
+                      new_ball_stuck ) )
 end
 ```
