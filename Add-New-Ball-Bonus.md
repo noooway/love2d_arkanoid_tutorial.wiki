@@ -178,8 +178,7 @@ function balls.reset()
    for i in pairs( balls.current_balls ) do
       balls.current_balls[i] = nil
    end
-   local position = platform_starting_pos +
-      ball_platform_initial_separation
+   local position = platform_starting_pos + ball_platform_initial_separation
    local speed = vector( 0, 0 )
    local platform_launch_speed_magnitude = initial_launch_speed_magnitude
    local stuck_to_platform = true
