@@ -46,8 +46,8 @@ for pattern_match in some_string:gmatch( pattern ) do
 end
 ```
 
-It is possible to split original multiline string into substrings separated by newline characters '\n'.
-Each such string defines a row. 
+To extract a single line from a multiline string, a '(.-)\n' pattern can be used.
+Dot '.' matches arbitrary character, minus '-' means "match the previous character or class of characters zero or more times, as few times as possible", brackets '()' denote a group and '\n' stands for the new line character. Literally '(.-)\n' reads as "match shortest sequence of arbitrary characters of lengths zero or more followed by newline". So, effectively, '(.-)' matches everything from the beginning of the line to the nearest end-of-line character, which is precisely a single line of a multiline string. That value will be assigned to `row` variable.
 Next, it is necessary to iterate over each character in the row and do some action depending on the symbol we found.
 
 
