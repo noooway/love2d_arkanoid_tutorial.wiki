@@ -47,10 +47,10 @@ end
 ```
 
 To extract a single line from a multiline string, a `'(.-)\n'` pattern can be used.
-Dot `'.'` matches arbitrary character, minus `'-'` means "match the previous character or class of characters zero or more times, as few times as possible", brackets `'()'` denote a group and `'\n'` stands for the new line character. Literally `'(.-)\n'` reads as "match shortest sequence of arbitrary characters of lengths zero or more with newline at the end". So, effectively, `'(.-)'` matches everything from the beginning of the line to the nearest end-of-line character, which is precisely a single line of a multiline string. That value will be assigned to `row` variable.
-Next, it is necessary to iterate over each character in the row and do some action depending on the symbol we found.
+Dot `'.'` matches arbitrary character, minus `'-'` means "match the previous character or class of characters zero or more times, as few times as possible", brackets `'()'` denote a group and `'\n'` stands for the new line character. Literally `'(.-)\n'` reads as "match shortest sequence of arbitrary characters of lengths zero or more with newline at the end". So, effectively, `'(.-)'` matches everything from the beginning of the line to the nearest end-of-line character, which is precisely a single line of a multiline string. To iterate over each character of the line, a call to `gmatch('.')` is enough, since the dot `'.'` matches single arbitrary character. 
 
-
+The iteration should be performed in the `bricks.construct_level` function, where depending on the
+extracted character certain actions are performed:
 ```lua
 function bricks.construct_level( level_bricks_arrangement )
    bricks.no_more_bricks = false
