@@ -29,10 +29,10 @@ ___________
 ___________
 ]]
 ```
-(\*1): Be careful not to put any whitespaces or any other characters after opening brackets,
-because Lua will treat it as an additional line that will be added to your level data (I've put 
+(\*1): Care should be taken not to put any whitespaces or any other characters after opening brackets,
+because Lua will treat it as an additional line that will be added to the level data (I've put 
 several spaces and a comment here to illustrate the point, but they are not present in the actual code).
-Depending on the way you parse it, it may or may not cause errors. 
+Depending on the way it's parsed, it may or may not cause errors. 
 
 
 To construct levels from such data, it is necessary to iterate over each line and each character of each line.
