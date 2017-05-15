@@ -4,7 +4,7 @@ So far levels were represented by 2d Lua tables. This is acceptable for small ma
 
 For Arkanoid, it is natural to represent a level as a multiline string. 
 Each line corresponds to a row of bricks, and each character in this line - to specific position.
-To define multiline strings, Lua provides special syntax - [double square brackets](http://lua-users.org/wiki/StringsTutorial). Let's agree that the hash symbol '#' denotes a brick, and the space ' ' or the underscore '_' denote empty space. That way it is possible to use underscores to visually indicate size of the map.
+To define multiline strings, Lua provides special syntax - [double square brackets](http://lua-users.org/wiki/StringsTutorial). Let's agree that the hash symbol `'#'` denotes a brick, and the space `' '` or the underscore `'_'` denote empty space. That way it is possible to use underscores to visually indicate size of the map.
 ```lua
 levels.sequence = {}
 levels.sequence[1] = [[  --(*1)
@@ -46,8 +46,8 @@ for pattern_match in some_string:gmatch( pattern ) do
 end
 ```
 
-To extract a single line from a multiline string, a '(.-)\n' pattern can be used.
-Dot '.' matches arbitrary character, minus '-' means "match the previous character or class of characters zero or more times, as few times as possible", brackets '()' denote a group and '\n' stands for the new line character. Literally '(.-)\n' reads as "match shortest sequence of arbitrary characters of lengths zero or more followed by newline". So, effectively, '(.-)' matches everything from the beginning of the line to the nearest end-of-line character, which is precisely a single line of a multiline string. That value will be assigned to `row` variable.
+To extract a single line from a multiline string, a `'(.-)\n'` pattern can be used.
+Dot `'.'` matches arbitrary character, minus `'-'` means "match the previous character or class of characters zero or more times, as few times as possible", brackets `'()'` denote a group and `'\n'` stands for the new line character. Literally `'(.-)\n'` reads as "match shortest sequence of arbitrary characters of lengths zero or more followed by newline". So, effectively, `'(.-)'` matches everything from the beginning of the line to the nearest end-of-line character, which is precisely a single line of a multiline string. That value will be assigned to `row` variable.
 Next, it is necessary to iterate over each character in the row and do some action depending on the symbol we found.
 
 
