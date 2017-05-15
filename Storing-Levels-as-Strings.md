@@ -57,11 +57,9 @@ function bricks.construct_level( level_bricks_arrangement )
    local row_index = 0
    for row in level_bricks_arrangement:gmatch( '(.-)\n' ) do          --(*1)
       row_index = row_index + 1
-      print( "row", row_index, row )
       local col_index = 0
       for bricktype in row:gmatch('.') do                             --(*2)
          col_index = col_index + 1
-         print( "col", col_index, bricktype )
          if bricktype == '#' then                                     --(*3)
             local new_brick_position_x = bricks.top_left_position_x +
                ( col_index - 1 ) *
