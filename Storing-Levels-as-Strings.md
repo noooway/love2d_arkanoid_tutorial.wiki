@@ -4,7 +4,7 @@ So far levels were represented by 2d Lua tables. This is acceptable for small ma
 
 For Arkanoid, it is natural to represent a level as a multiline string. 
 Each line corresponds to a row of bricks, and each character in this line - to a specific position.
-To define multiline strings, Lua provides special syntax - [double square brackets](http://lua-users.org/wiki/StringsTutorial). Lets agree that hash symbol '#' denotes a brick, and space ' ' or underscore '_' denote empty space. That way it is possible to use underscores to visually indicate size of the map.
+To define multiline strings, Lua provides special syntax - [double square brackets](http://lua-users.org/wiki/StringsTutorial). Let's agree that the hash symbol '#' denotes a brick, and the space ' ' or the underscore '_' denote empty space. That way it is possible to use underscores to visually indicate size of the map.
 ```lua
 levels.sequence = {}
 levels.sequence[1] = [[  --(*1)
