@@ -61,11 +61,12 @@ end
 
 function game.keyreleased( key, code )
    .....
-   elseif key == ' ' then
+   elseif key == 'space' or key == ' ' then   --(*1)
       ball.launch_from_platform()
    elseif .....
 end
 ```
+(\*1): Space key is represented as `'space'` in love-0.10 and as `' '` in love-0.9.  
 
 When the ball is lost, it is necessary to reposition it on the platform.
 The ball position relative to the platform will be set automatically during the first call to the `ball.update`.
