@@ -37,9 +37,9 @@ Depending on the way you parse it, it may or may not cause errors.
 
 To construct levels from such data, it is necessary to iterate over each line and each character of each line.
 Lua doesn't allow to iterate over contents of the string directly, but it has [built-in capabilities](http://lua-users.org/wiki/PatternsTutorial) for pattern matching and regular expressions, which can be used instead. 
-In our case we, [`gmatch`](http://lua-users.org/wiki/StringLibraryTutorial) method is a good choice:
+In our case, [`gmatch`](http://lua-users.org/wiki/StringLibraryTutorial) string method is a good choice:
 for a given string and a regexp pattern, it allows to iterate over each substring in the string that 
-mathes the pattern. Typically it is used in constructions with `for`-loop, such as 
+matches the pattern. Typically it is used in constructions with the `for`-loop, such as 
 ```lua
 for pattern_match in some_string:gmatch( pattern ) do
    print( pattern_match )
