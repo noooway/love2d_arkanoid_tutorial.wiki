@@ -78,4 +78,4 @@ end
 (\*1): Iteration over each line of the string representing level. 
 An extracted line is assigned to the `row` variable.  
 (\*2): Iteration over each character of a single line.   
-(\*3): Dispatch on the extracted character. 
+(\*3): Dispatch on type of the extracted character. 
