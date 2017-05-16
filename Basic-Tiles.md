@@ -27,7 +27,7 @@ end
 It is common to draw the graphics in the high resolution first, and then scale down as needed. 
 In my case, I've drawn all the game images in a vector svg format (using [Inkscape](https://inkscape.org/en/) vector graphics editor), which LÖVE doesn't support, and it was necessary to export them into raster.
 
-*(insert a couple of figs: whole game screen mockup, tileset with all objects in a single file, one object - one file, compromise. E.g.: [everything in a single file: kenney platformer pack](https://opengameart.org/content/platformer-art-complete-pack-often-updated), [compromise: characters with animation are separate from ground](https://opengameart.org/content/a-platformer-in-the-forest), etc )*
+*(insert a couple of figs: whole game screen mockup, tileset with all objects in a single file, one object - one file, compromise. E.g.: [everything in a single file: kenney platformer pack](https://opengameart.org/content/platformer-art-complete-pack-often-updated), [compromise: characters with animation are separate from ground](https://opengameart.org/content/a-platformer-in-the-forest), [one object - one file: each object with it's animation in a separate file](https://opengameart.org/content/space-ship-shooter-pixel-art-assets) )*
 
 It is common to draw a more-or-less complete game screen to correctly get sizes, proportions, and colors of the different game objects; to obtain a complete impression of how everything looks together.
 When this is done, it is necessary to somehow organize the game elements to simplify a further work with them.
