@@ -31,8 +31,8 @@ In my case, I've drawn all the game images in a vector svg format (using [Inksca
 
 It is common to draw a more-or-less complete game screen to correctly get sizes, proportions, and colors of the different game objects; to obtain a complete impression of how everything looks together.
 When this is done, it is necessary to somehow organize the game elements to simplify a further work with them.
-There is no right or wrong way how to do it, as long as your game works. 
-However, there are several considerations that you should probably take into account, such as the ease of maintenance of the separate parts of the graphics, and the format, your map editor of choice supports.
+There is no right or wrong way how to do it, as long as the game works. 
+However, there are several considerations that probably should be taken into account, such as the ease of maintenance of the separate parts of the graphics, the format the chosen map editor can work with, and so on.
 
 At first, it seems logical to create a separate image file for each game object. A certain drawback of such approach is that it is hard to update the graphics, unless you have a support for automation of export.
 On the other hand, it allows to fine tune, which images to load, providing some control over memory consumption (for the small games memory is not an issue, but modern AAA-blockbusters are tens of GB in size, mostly due to graphical content, you just can't load it into memory all at once).
