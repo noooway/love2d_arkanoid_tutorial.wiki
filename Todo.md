@@ -12,7 +12,7 @@ B-2: Rewrite 2-08 using classes
 C-1: Continuous collision detection  
 D-1: Collision detection library: BUMP  
 E-1: ECS? (Rewrite 2-08 in ECS style)?  
-F-1: Levels as strings (https://love2d.org/forums/viewtopic.php?f=14&t=83240&start=50#p211310)  
+F-1: [done] ~~Levels as strings (https://love2d.org/forums/viewtopic.php?f=14&t=83240&start=50#p211310)~~  
 F-2: Tiled    
 
 2) OOP implementation:  
