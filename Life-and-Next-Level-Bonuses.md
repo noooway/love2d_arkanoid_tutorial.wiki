@@ -1,3 +1,7 @@
+<p align="center">
+<img src="https://github.com/noooway/love2d_arkanoid_tutorial/blob/master/doc/img/3-08.png" width="500"/>
+</p>
+
 1) Recognize Life and Next Level bonuses.
 
 
