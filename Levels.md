@@ -154,3 +154,7 @@ function love.draw()
    end
 end
 ```
+
+Through this tutorial I've chosen to represent levels as 2d Lua tables. 
+In the [appendix A](https://github.com/noooway/love2d_arkanoid_tutorial/wiki/Storing-Levels-as-Strings) a 
+method to store them as text strings is demonstrated.
