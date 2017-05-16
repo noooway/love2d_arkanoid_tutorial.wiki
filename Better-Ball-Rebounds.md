@@ -6,7 +6,7 @@ In this part, I want to improve this situation and introduce some other changes 
 <img src="https://github.com/noooway/love2d_arkanoid_tutorial/blob/master/doc/img/3-01.png" width="500"/>
 </p>
 
-The ball participates in 3 types of collisions.
+The ball participates in 3 types of collisions: ball-platform, ball-walls and ball-bricks.
 For each type, I explicitly define a function to handle the corresponding rebound. 
 ```lua
 function collisions.ball_platform_collision( ball, platform )
