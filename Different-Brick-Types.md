@@ -78,12 +78,12 @@ After brick type is changed it is also necessary to update it's quad; this is do
 `bricktype_to_quad` function.
 
 ```lua
-function bricks.armored_to_scrathed( single_brick )
+function bricks.armored_to_scratched( single_brick )
    single_brick.bricktype = single_brick.bricktype + 10
    single_brick.quad = bricks.bricktype_to_quad( single_brick.bricktype )
 end
 
-function bricks.scrathed_to_cracked( single_brick )
+function bricks.scratched_to_cracked( single_brick )
    single_brick.bricktype = single_brick.bricktype + 10
    single_brick.quad = bricks.bricktype_to_quad( single_brick.bricktype )
 end
@@ -95,9 +95,9 @@ function bricks.brick_hit_by_ball( i, brick, shift_ball )
    if bricks.is_simple( brick ) then
       table.remove( bricks.current_level_bricks, i )
    elseif bricks.is_armored( brick ) then
-      bricks.armored_to_scrathed( brick )
+      bricks.armored_to_scratched( brick )
    elseif bricks.is_scratched( brick ) then
-      bricks.scrathed_to_cracked( brick )
+      bricks.scratched_to_cracked( brick )
    elseif bricks.is_cracked( brick ) then
       table.remove( bricks.current_level_bricks, i )
    elseif bricks.is_heavyarmored( brick ) then
