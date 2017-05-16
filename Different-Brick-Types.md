@@ -1,4 +1,4 @@
-So far all of the bricks react on collision with the ball similarly - they disappear on the first hit. 
+Currently different bricks respond identically to collisions with the ball - they disappears on the first hit. 
 In this part I'm going to add bricks, that can take several hits. 
 
 <p align="center">
