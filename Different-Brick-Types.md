@@ -74,7 +74,7 @@ end
 
 If the brick should be destroyed, it is enough to simply call the `table.remove` function. 
 To change brick type, it is convenient to have a special functions: `armored_to_scratched` and `scratched_to_cracked`. It is possible implement them simply by adding 10 to the brick type. 
-After brick type is changed it is also necessary to redefine it's quad; this is done by calling the 
+After brick type is changed it is also necessary to update it's quad; this is done by calling the 
 `bricktype_to_quad` function.
 
 ```lua
