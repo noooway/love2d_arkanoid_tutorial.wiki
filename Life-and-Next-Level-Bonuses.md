@@ -1,10 +1,11 @@
+In this part I want to implement two bonuses: one that adds a life and another that allows to 
+finish a level skipping remaining blocks.
+
 <p align="center">
 <img src="https://github.com/noooway/love2d_arkanoid_tutorial/blob/master/doc/img/3-08.png" width="500"/>
 </p>
 
-1) Recognize Life and Next Level bonuses.
-
-
+First it is necessary to add code to recognize "Life" and "Next Level" bonuses:
 ```lua
 function bonuses.bonus_collected( i, bonus, balls, platform )
    .....
@@ -27,8 +28,11 @@ function bonuses.is_next_level( single_bonus )
 end
 ```
 
-2) Reaction on life: it is necessary to add new life to the counter.
-
+To reaction on "Add Life" bonus it is necessary to increase lives counter in the `lives_display` table.
+An appropriate function is implemented as `lives_display.add_life()`. 
+I call it inside the `bonuses.bonus_collected`, where currently all other reactions on bonuses are placed.
+To do this, it is necessary to supply `lives_display` as an argument to `bonus_collected`, which requires
+to pass it all the way down from the `game.update` through collision-related functions (probably, not an optimal solution).
 ```lua
 function game.update( dt )
    .....
