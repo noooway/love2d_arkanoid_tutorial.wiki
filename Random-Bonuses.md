@@ -2,11 +2,7 @@
 
 ```lua
 function bonuses.bonustype_denotes_random( bonustype )
-   local answer = false
-   if bonustype == '00' then
-      answer = true
-   end
-   return answer
+   return bonustype == '00'
 end
 ```
 
