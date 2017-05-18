@@ -154,8 +154,7 @@ function game.switch_to_next_level( bricks, levels )
 end
 ```
 
-3.4) The effect of the bonus is lost if next level is reached
-or all the balls are lost
+The effect of the bonus is lost if next level is reached or all the balls are lost.
 ```lua
 function game.enter( prev_state, ... )
    .....
