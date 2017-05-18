@@ -127,9 +127,10 @@ function walls.draw_wall( single_wall )
 end
 ```
 
-3.3) If the platform touches the right wall, the game switches
-to the next level. It is more convenient to raise one more flag in the
-platform object and check it.
+If the platform touches the right wall, the game switches
+to the next level. Instead of calling `game.switch_to_next_level` from 
+collision-resolution functions, it is more convenient to raise a special flag in the
+platform object and check it each update cycle.
 ```lua
 function collisions.platform_walls_collision( platform, walls )
    .....
