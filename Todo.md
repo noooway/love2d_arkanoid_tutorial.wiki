@@ -44,3 +44,4 @@ https://love2d.org/forums/viewtopic.php?f=14&t=83240&p=211307#p211254 ;
 12) 3-06+: change `ball.launch_from_platform` and `ball.platform_rebound`
 13) 3-07+: ipairs in ball.update and ball.draw
 14) 1-03+: ipairs in collisions.
+15) 3-09+: simplify bonuses.bonustype_denotes_random 
