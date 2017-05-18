@@ -75,10 +75,8 @@ end
 The "Next Level" bonus works the following way: when it is caught, a portal inside the right wall is activated.
 If the player touches the portal with the platform, transition to the next level occurs.
 
-To indicate that a portal to the next level is open, a special flag in the right wall is activated
-`walls.current_level_walls["right"].next_level_bonus = true` if the bonus is caught. 
-This is done inside the `bonuses.bonus_collected` function and (again) requires to pass the `walls` table
-as an argument through all the collision-related functions. 
+If the "Next Level" bonus is caught, a special flag in the right wall is activated
+`walls.current_level_walls["right"].next_level_bonus = true`. This is done inside the `bonuses.bonus_collected` function and (again) requires to pass the `walls` table as an argument through all the collision-related functions. 
 ```lua
 function collisions.resolve_collisions( balls, platform,
                                         walls, bricks,
@@ -112,7 +110,7 @@ function bonuses.bonus_collected( i, bonus,
 end
 ```
 
-3.2) The display of the wall is changed.
+To indicate that a portal to the next level is open, appearance of the wall is changed.
 ```lua
 function walls.draw_wall( single_wall )
    .....
