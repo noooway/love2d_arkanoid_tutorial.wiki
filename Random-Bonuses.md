@@ -1,13 +1,15 @@
-1) Interpret '00' bonus type as random.
+So far bonuses that would drop from the bricks were predefined on level creation.
+In this part I want to add random bonuses into the game.
 
+First, in the level map we need some way to denote that a bonus to create on brick destruction 
+should be generated randomly. It's possible to reserve any number or a string for this, but I simply use '00'.
 ```lua
 function bonuses.bonustype_denotes_random( bonustype )
-   return bonustype == '00'
+   return bonustype == 0
 end
 ```
 
-
-2) When brick is destroyed, check it's bonustype. 
+Bonus is generated on brick destruction by `bonus.generate_bonus` function.
 ```lua
 function bricks.brick_hit_by_ball( i, brick, shift_ball, bonuses )
    if bricks.is_simple( brick ) then
@@ -16,19 +18,16 @@ function bricks.brick_hit_by_ball( i, brick, shift_ball, bonuses )
                  brick.position.y + brick.height / 2 ),
          brick.bonustype )
       table.remove( bricks.current_level_bricks, i )
-      simple_break_sound:play()
    .....
-   elseif bricks.is_cracked( brick ) then
-      bonuses.generate_bonus(
-         vector( brick.position.x + brick.width / 2,
-                 brick.position.y + brick.height / 2 ),
-         brick.bonustype )
-      table.remove( bricks.current_level_bricks, i )
-      armored_break_sound:play()
-   elseif 
-   .....
+   end
 end
+```
 
+In this function, a bonustype associated with the brick is checked.
+If it is one of the previously defined 'valid' bonustypes (from 11 to 18 ),
+a fixed bonus is generated. Also check on random bonustype is performed.
+If it is successful, random bonus is generated.
+```lua
 function bonuses.generate_bonus( position, bonustype )
    if bonuses.bonustype_denotes_random( bonustype ) then
       bonustype = bonuses.random_bonustype()
@@ -47,7 +46,39 @@ function bonuses.valid_bonustype( bonustype )
 end
 ```
 
-3) Generate random bonustype
+Random bonus generation is done with the following scheme.
+There common bonuses and valuable bonuses. Valuable are "Add Life" and "Next Level",
+common are everything else. I want a common bonus to drop approximately each 10 brick,
+and a valuable bonus - approximately once in 5 levels.
+There are 8*11 ~ 90 bricks if the level is full. If we exclude unbreakable 
+and missing bricks, there is, say, roughly 80 bricks per level or 400 bricks in 5 levels.
+So, with probability 1/10 some common bonus should drop (of randomly decided type) and 
+with 1/400 probability - one of the valuable bonuses.
+It is possible to generate a bonus with two rolls of dice. 
+First a random number in the range [1, 400] is generated. 
+It equal a certain predefined number, say 400, with probability 1/400. 
+If this happens, generate a random number again to decide which valuable bonus to create.
+A 1/10 probability in the interval [1, 399] is ~ 40, so we need to agree on 40 numbers
+in which case to drop a common bonus.Let's say it is an interval [360, 399].
+If the random nubmer falls in that range, it is necessary to decide on which common bonus to generate.
+
+Instead of generating bonus in two calls to random number generator, it is possible to do it in a single call.
+To simplify arithmetics a bit, I generate a random number in a range [1,402]. Let's agree,
+if the number equal to 402, "Add Life" is generated, if it equal to 401 - "Next Level"
+(probability of both events is 1/402 ~ 1/400). A common bonus should be generated if the number 
+falls in range [360, 400]. We can split in 6 intervals and assign a certain common bonustype
+to each. E.g. "Slowdown" is in the range [360, 366], "Accelerate] is in the range [367, 342] and so on.
+This assignment can be done automatically with the following construct: 
+```lua
+   elseif prob > 360 then
+      bonustype = common_bonuses[ math.ceil( (prob - 360) / 7 ) ]
+   else
+```
+
+I don't want to make any distinction in bonus probability between simple and armored bricks. 
+To generate random bonustype first it is necessary to initialize random number generator.
+
+The whole code is
 ```lua
 local bonustype_rng = love.math.newRandomGenerator( os.time() )
 
