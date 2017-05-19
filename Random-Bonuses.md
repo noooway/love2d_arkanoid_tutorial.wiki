@@ -1,6 +1,8 @@
 So far bonuses that would drop from the bricks were predefined on level creation.
 In this part I want to add random bonuses into the game.
 
+<screenshot>
+
 First, in the level map we need some way to denote that a bonus to create on brick destruction 
 should be generated randomly. It's possible to reserve any number or a string for this, but I simply use '00'.
 ```lua
@@ -74,6 +76,8 @@ This assignment can be done automatically with the following construct:
       bonustype = common_bonuses[ math.ceil( (prob - 360) / 7 ) ]
    else
 ```
+
+<figure with axis with numbers and probs>
 
 I don't want to make any distinction in bonus probability between simple and armored bricks. 
 To generate random bonustype first it is necessary to initialize random number generator.
