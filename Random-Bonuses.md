@@ -56,7 +56,7 @@ common are everything else. I want a common bonus to drop approximately each 10 
 and a valuable bonus - approximately once in 5 levels.
 There are maximum 8*11 ~ 90 bricks in each level. Since usually there are
 some unbreakable and missing bricks, there is, say, roughly 80 bricks per level or 400 bricks in 5 levels.
-So, on brick destruction, some common bonus (of randomly decided type) should drop with probability 1/10 and 
+So, on brick destruction, a common bonus (of randomly decided type) should drop with probability 1/10 and 
 one of the valuable bonuses - with probability 1/400.
 It is possible to generate a bonus with two rolls of dice. 
 First a random number in the range [1, 400] is generated. 
