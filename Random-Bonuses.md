@@ -70,13 +70,23 @@ function bonuses.random_bonustype()
    local bonustype
    local prob = bonustype_rng:random( 400 )
    if prob == 400 then
-      bonustype = bonuses.generate_valuable_bonus()
+      bonustype = bonuses.choose_random_valuable_bonus()
    elseif prob >= 360 then
-      bonustype = bonuses.generate_common_bonus()
+      bonustype = bonuses.choose_random_common_bonus()
    else
       bonustype = nil
    end
    return bonustype
+end
+
+function bonuses.choose_random_valuable_bonus()
+   local valuable_bonustypes = { 17, 18 }
+   return valuable_bonustypes[ bonustype_rng:random( #valuable_bonustypes )]
+end
+
+function bonuses.choose_random_common_bonus()
+   local common_bonustypes = { 11, 12, 13, 14, 15, 16 }
+   return common_bonustypes[ bonustype_rng:random( #common_bonustypes )]
 end
 ```
 
