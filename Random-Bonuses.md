@@ -26,12 +26,12 @@ end
 ```
 
 In this function, a bonustype associated with the brick is checked.
-If it is one of the previously defined 'valid' bonustypes (from 11 to 18 ),
+If it is one of the previously defined 'valid' bonustypes (from 11 to 18),
 a corresponding bonus of this type is generated. 
 Check on random bonustype also should be placed in this function.
-If it is successful, random bonus is generated. To explicitly tell, that
-bonus should not create any bonus, it it enough to provide any other bonustype,
-such as `-1`. 
+If it is successful, a random bonus is generated. To explicitly tell, that
+not bonus should be associated with the brick, it is enough to provide any 
+"invalid" bonustype, such as `-1`. 
 ```lua
 function bonuses.generate_bonus( position, bonustype )
    if bonuses.bonustype_denotes_random( bonustype ) then
