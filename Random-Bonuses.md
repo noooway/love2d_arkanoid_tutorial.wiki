@@ -27,7 +27,7 @@ end
 
 In this function, a bonustype associated with the brick is checked.
 If it is one of the previously defined "valid" bonustypes (from 11 to 18),
-a corresponding bonus of this type is generated. 
+a corresponding bonus is generated. 
 Check on random bonustype also should be placed in this function.
 To explicitly tell, that no bonus should be associated with the brick, it is enough to provide any 
 "invalid" bonustype, such as `-1`. 
