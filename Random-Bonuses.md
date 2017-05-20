@@ -3,8 +3,8 @@ In this part I want to add random bonus generation into the game.
 
 *screenshot*
 
-First, in the level map we need some way to denote that a bonus to create on brick destruction 
-should be generated randomly. It's possible to reserve any number or a string for this, but I simply use `00`.
+First, in the level map some way to denote that a bonus to create on brick destruction 
+should be generated randomly is necessary. It's possible to reserve any number or a string for this, but I simply use `00`.
 ```lua
 function bonuses.bonustype_denotes_random( bonustype )
    return bonustype == 0
