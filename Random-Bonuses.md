@@ -26,7 +26,7 @@ end
 ```
 
 In this function, a bonustype associated with the brick is checked.
-If it is one of the previously defined 'valid' bonustypes (from 11 to 18),
+If it is one of the previously defined "valid" bonustypes (from 11 to 18),
 a corresponding bonus of this type is generated. 
 Check on random bonustype also should be placed in this function.
 If it is successful, a random bonus is generated. To explicitly tell, that
