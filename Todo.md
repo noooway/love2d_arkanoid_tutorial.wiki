@@ -28,19 +28,19 @@ new 1-03: bricks in rectangular pattern, walls.
 
 **Propagating changes:**  
 1) Remove `ball` from `switch_to_next_level` (probably, starting from 1-05; done for ch3)  
-2) `local small_shift_to_prevent_overlap = 0.1` in `check_rectangles_overlap` (starting from ch1)
-3) Use `local` functions in modules (since 2-01 at least).   
-4) ~Starting from '3-04 spawning bonuses', use `generate_bonus` in brick_hit_by_ball ( see Random Bonuses );
-In this function, insert check on correctness of bonustype.~   
-6) 3-01+: ball sphere_rebound instead of rotate_speed
-7) 3-05+: predefine quads for different sizes of the platform.
-8) 1-03+: change the overlap detection and shift calculation algorithm: 
+2) 1-03+: ipairs in collisions.  
+3) `local small_shift_to_prevent_overlap = 0.1` in `check_rectangles_overlap` (starting from ch1)
+4) 1-03+: change the overlap detection and shift calculation algorithm: 
 https://love2d.org/forums/viewtopic.php?f=14&t=83240&p=211307#p211254 ; 
 (#2 is also related to collisions) ( mostly done; merge and update the wiki; Figs. in 1.3 and 1.4; grep 'collisions' in others )
-9) get rid of temporary tables during overlap detection ( https://love2d.org/forums/viewtopic.php?f=14&t=83240&p=211307#p211254 )  
-10) Preload platform quads instead of using new.quad each time it's size is changed.  
-11) 3-02+: change ball.update: `if stuck: follow, else: pos = pos + speed * dt`
+5) get rid of temporary tables during overlap detection ( https://love2d.org/forums/viewtopic.php?f=14&t=83240&p=211307#p211254 )  
+6) Use `local` functions in modules (since 2-01 at least).   
+7) 3-01+: ball sphere_rebound instead of rotate_speed  
+8) 3-02+: change ball.update: `if stuck: follow, else: pos = pos + speed * dt`
+9) ~Starting from '3-04 spawning bonuses', use `generate_bonus` in brick_hit_by_ball ( see Random Bonuses );
+In this function, insert check on correctness of bonustype.~   
+10) 3-05+: predefine quads for different sizes of the platform.
+11) Preload platform quads instead of using new.quad each time it's size is changed.  
 12) 3-06+: change `ball.launch_from_platform` and `ball.platform_rebound`
 13) 3-07+: ipairs in ball.update and ball.draw
-14) 1-03+: ipairs in collisions.
-15) 3-09+: simplify bonuses.bonustype_denotes_random 
+14) 3-09+: simplify bonuses.bonustype_denotes_random 
