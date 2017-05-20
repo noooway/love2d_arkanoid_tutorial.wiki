@@ -50,14 +50,14 @@ function bonuses.valid_bonustype( bonustype )
 end
 ```
 
-Random bonus generation is done under following scheme:
-there are valuable bonuses and common bonuses. Valuable are "Add Life" and "Next Level",
+Random bonus generation is done under following scheme.
+There are valuable bonuses and common bonuses; valuable are "Add Life" and "Next Level",
 common are everything else. I want a common bonus to drop approximately each 10 brick,
 and a valuable bonus - approximately once in 5 levels.
-There are 8*11 ~ 90 bricks if the level is full. If we exclude unbreakable 
-and missing bricks, there is, say, roughly 80 bricks per level or 400 bricks in 5 levels.
-So, with probability 1/10 some common bonus should drop (of randomly decided type) and 
-with 1/400 probability - one of the valuable bonuses.
+There are maximum 8*11 ~ 90 bricks in each level. Since usually there are
+some unbreakable and missing bricks, there is, say, roughly 80 bricks per level or 400 bricks in 5 levels.
+So, on brick destruction, some common bonus (of randomly decided type) should drop with probability 1/10 and 
+one of the valuable bonuses - with probability 1/400.
 It is possible to generate a bonus with two rolls of dice. 
 First a random number in the range [1, 400] is generated. 
 It equal a certain predefined number, say 400, with probability 1/400. 
