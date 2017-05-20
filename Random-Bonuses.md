@@ -92,7 +92,7 @@ function bonuses.choose_random_common_bonus()
 end
 ```
 
-Instead of using two calls to to random number generator, it is possible to generate a bonus in a single call.
+Instead of using two calls to a random number generator, it is possible to generate a bonus in a single call.
 To simplify arithmetics a bit, I generate a random number in a range [1,402]. Let's agree,
 if the number equal to 402, "Add Life" is generated, if it equal to 401 - "Next Level"
 (probability of both events is 1/402 ~ 1/400). A common bonus should be generated if the number 
