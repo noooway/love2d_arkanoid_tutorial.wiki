@@ -63,6 +63,8 @@ If a random number in interval [1,400] is generated, probability to get a certai
 
 It is possible to generate a bonus with two rolls of dice: on first roll decide whether a valuable bonus should be generated, a common, or no bonus at all. Then in former two cases decide an exact type with a second roll. 
 
+*insert figure*
+
 ```lua
 local bonustype_rng = love.math.newRandomGenerator( os.time() )
 
