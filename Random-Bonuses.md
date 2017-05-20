@@ -58,7 +58,7 @@ There are maximum 8*11 ~ 90 bricks in each level. Since usually there are
 some unbreakable and missing bricks, there is, say, roughly 80 bricks per level or 400 bricks in 5 levels.
 So, on brick destruction, a common bonus (of randomly decided type) should drop with probability 1/10 and 
 one of the valuable bonuses - with probability 1/400.
-It is possible to generate a bonus with two rolls of dice. 
+It is possible to generate a bonus with two rolls of dice: on first roll decide whether a valuable bonus should be generated, a common, or no bonus at all. Then in former two cases decide an exact type with a second roll. 
 First a random number in the range [1, 400] is generated. 
 It equal a certain predefined number, say 400, with probability 1/400. 
 If this happens, generate a random number again to decide which valuable bonus to create.
