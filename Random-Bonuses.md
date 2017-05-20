@@ -55,7 +55,7 @@ There are valuable bonuses and common bonuses; valuable are "Add Life" and "Next
 common are everything else. I want a common bonus to appear approximately each 10 brick,
 and a valuable bonus - approximately once in 5 levels.
 There are maximum 8*11 ~ 90 bricks in each level. Since usually there are
-some unbreakable and missing bricks, there is, say, roughly 80 bricks per level or 400 bricks in 5 levels.
+some unbreakable and missing bricks, there are, say, roughly 80 bricks per level or 400 bricks in 5 levels.
 So, on brick destruction, a common bonus (of randomly decided type) should drop with probability 1/10 and 
 one of the valuable bonuses - with probability 1/400.
 
