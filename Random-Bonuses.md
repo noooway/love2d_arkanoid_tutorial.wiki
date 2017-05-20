@@ -1,4 +1,4 @@
-So far bonuses that would drop from the bricks were predefined on level creation.
+Currently bonuses that are generated on bricks destruction are predefined in the level description.
 In this part I want to add random bonuses into the game.
 
 *screenshot*
