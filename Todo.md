@@ -30,9 +30,8 @@ new 1-03: bricks in rectangular pattern, walls.
 1) Remove `ball` from `switch_to_next_level` (probably, starting from 1-05; done for ch3)  
 2) `local small_shift_to_prevent_overlap = 0.1` in `check_rectangles_overlap` (starting from ch1)
 3) Use `local` functions in modules (since 2-01 at least).   
-4) Starting from '3-04 spawning bonuses', use `generate_bonus` in brick_hit_by_ball ( see Random Bonuses );
-In this function, insert check on correctness of bonustype.   
-5) Defect when 2 'glue' in a row: launch_from_platfrom speed would be 0.
+4) ~Starting from '3-04 spawning bonuses', use `generate_bonus` in brick_hit_by_ball ( see Random Bonuses );
+In this function, insert check on correctness of bonustype.~   
 6) 3-01+: ball sphere_rebound instead of rotate_speed
 7) 3-05+: predefine quads for different sizes of the platform.
 8) 1-03+: change the overlap detection and shift calculation algorithm: 
