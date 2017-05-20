@@ -1,5 +1,5 @@
-Currently bonuses that are generated on bricks destruction are predefined in the level description.
-In this part I want to add random bonuses into the game.
+Currently bonuses generated on bricks destruction are predefined in the level description.
+In this part I want to add random bonus generation into the game.
 
 *screenshot*
 
