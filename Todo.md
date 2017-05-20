@@ -3,6 +3,7 @@
 2. Start to advertise to receive feedback on Ch1 and Ch2.         
 3. Update graphics and sound: team up with/commission artist and sound effects guy.    
 4. Start writing appendices.
+5. Fix language: find native speaker to help with proofreading. 
 
 **Ideas**  
 1) Appendices:  
