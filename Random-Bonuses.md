@@ -11,7 +11,7 @@ function bonuses.bonustype_denotes_random( bonustype )
 end
 ```
 
-Bonus is generated on brick destruction by `bonus.generate_bonus` function.
+Bonuses are generated on bricks destruction by `bonus.generate_bonus` function.
 ```lua
 function bricks.brick_hit_by_ball( i, brick, shift_ball, bonuses )
    if bricks.is_simple( brick ) then
