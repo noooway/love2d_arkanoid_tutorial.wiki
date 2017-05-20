@@ -59,17 +59,28 @@ some unbreakable and missing bricks, there are, say, roughly 80 bricks per level
 So, on brick destruction, a common bonus (of randomly decided type) should drop with probability 1/10 and 
 one of the valuable bonuses - with probability 1/400.
 
-If a random number in interval [1,400] is generated, probability to get a certain predefined number, say 293 or 400, is exactly 1/400. To obtain an event with probability of 1/10, it is necessary to agree on 40 such numbers ( 40 numbers * 1/400 prob for each number = 1/10), say an interval [359, 399].
+If a random number in interval [1,400] is generated, probability to get a certain predefined number, say 293 or 400, is exactly 1/400. To obtain an event with probability of 1/10, it is necessary to agree on 40 such numbers ( 40 numbers * 1/400 prob for each number = 1/10), say an interval [360, 399].
 
 It is possible to generate a bonus with two rolls of dice: on first roll decide whether a valuable bonus should be generated, a common, or no bonus at all. Then in former two cases decide an exact type with a second roll. 
 
+```lua
+local bonustype_rng = love.math.newRandomGenerator( os.time() )
 
-First a random number in the range [1, 400] is generated. 
-It equal a certain predefined number, say 400, with probability 1/400. 
-If this happens, generate a random number again to decide which valuable bonus to create.
-A 1/10 probability in the interval [1, 399] is ~ 40, so we need to agree on 40 numbers
-in which case to drop a common bonus.Let's say it is an interval [360, 399].
-If the random nubmer falls in that range, it is necessary to decide on which common bonus to generate.
+function bonuses.random_bonustype()
+   local bonustype
+   local prob = bonustype_rng:random( 400 )
+   if prob == 400 then
+      bonustype = bonuses.generate_valuable_bonus()
+   elseif prob >= 360 then
+      bonustype = bonuses.generate_common_bonus()
+   else
+      bonustype = nil
+   end
+   return bonustype
+end
+```
+
+
 
 Instead of generating bonus in two calls to random number generator, it is possible to do it in a single call.
 To simplify arithmetics a bit, I generate a random number in a range [1,402]. Let's agree,
