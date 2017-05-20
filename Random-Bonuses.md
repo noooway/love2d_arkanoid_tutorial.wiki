@@ -50,8 +50,8 @@ function bonuses.valid_bonustype( bonustype )
 end
 ```
 
-Random bonus generation is done with the following scheme.
-There are common bonuses and valuable bonuses: valuable are "Add Life" and "Next Level",
+Random bonus generation is done under following scheme:
+there are valuable bonuses and common bonuses. Valuable are "Add Life" and "Next Level",
 common are everything else. I want a common bonus to drop approximately each 10 brick,
 and a valuable bonus - approximately once in 5 levels.
 There are 8*11 ~ 90 bricks if the level is full. If we exclude unbreakable 
