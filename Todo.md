@@ -45,3 +45,4 @@ In this function, insert check on correctness of bonustype.~
 12) 3-06+: change `ball.launch_from_platform` and `ball.platform_rebound`
 13) 3-07+: ipairs in ball.update and ball.draw
 14) 3-09+: simplify bonuses.bonustype_denotes_random 
+15) 3-09+: change random number generation routine  
