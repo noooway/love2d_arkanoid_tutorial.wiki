@@ -61,7 +61,7 @@ one of the valuable bonuses - with probability 1/400. It might be reasonable to 
 
 If a random number in interval [1,400] is generated, a probability to get a certain predefined number, say 293 or 400, is exactly 1/400. To obtain an event with probability of 1/10, it is necessary to agree on 40 such numbers ( 40 numbers * 1/400 prob for each number = 1/10), an interval [360, 399] for example.
 
-It is possible to generate a bonus with two rolls of dice: on first roll decide whether a valuable bonus should be generated, a common, or no bonus at all. Then in former two cases decide an exact type with a second roll. 
+It is possible to generate a bonus with two rolls of dice: on the first roll decide whether a valuable bonus should be generated, a common, or no bonus at all. Then in the two former cases decide an exact type with the second roll. 
 
 *insert figure*
 
