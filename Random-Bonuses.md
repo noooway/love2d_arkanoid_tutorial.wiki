@@ -66,7 +66,7 @@ It is possible to generate a bonus with two rolls of dice: on first roll decide 
 *insert figure*
 
 ```lua
-local bonustype_rng = love.math.newRandomGenerator( os.time() )
+local bonustype_rng = love.math.newRandomGenerator( os.time() )    --(*1)
 
 function bonuses.random_bonustype()
    local bonustype
@@ -91,6 +91,7 @@ function bonuses.choose_random_common_bonus()
    return common_bonustypes[ bonustype_rng:random( #common_bonustypes )]
 end
 ```
+(\*1): To generate random bonustype first it is necessary to initialize random number generator.
 
 Instead of using two calls to a random number generator, it is possible to generate a bonus in a single call.
 To simplify arithmetics a bit, I generate a random number in a range [1,402]. Let's agree,
@@ -108,7 +109,7 @@ This assignment can be done automatically with the following construct:
 *figure with axis with numbers and probs*
 
 I don't want to make any distinction in bonus probability between simple and armored bricks. 
-To generate random bonustype first it is necessary to initialize random number generator.
+
 
 The whole code is
 ```lua
