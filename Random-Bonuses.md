@@ -112,16 +112,17 @@ function bonuses.random_bonustype()
    -- once in 10 blocks - any others with roughly equal prob
    local bonustype
    local common_bonuses = { 11, 12, 13, 14, 15, 16 }
-   local prob = bonustype_rng:random( 402 )
-   if prob == 402 then
+   local prob = bonustype_rng:random( 800 )
+   if prob == 800 then
       bonustype = 18
-   elseif prob == 401 then
+   elseif prob == 799 then
       bonustype = 17
-   elseif prob > 360 then
-      bonustype = common_bonuses[ math.ceil( (prob - 360) / 7 ) ]
+   elseif prob >= 718 then
+      bonustype = common_bonuses[ math.ceil( (prob - 718) / 6 ) ]   --(*1)
    else
       bonustype = nil
    end
    return bonustype
 end
 ```
+(\*1): `math.ceil` introduces rounding error which results in uneven probabilities, but it is not very significant.
