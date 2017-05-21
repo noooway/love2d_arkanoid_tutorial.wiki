@@ -103,16 +103,7 @@ Let's assign 800 to "Add Life", and 799 to "Next Level".
 A common bonus should be generated if the number falls in a range [798-800/10=718, 798]. 
 It should be split in 6 intervals and a common bonustype assigned to each one, 
 e.g. "Slowdown" is in the range [718, 718 + (798-718)/6], "Accelerate" is in the range 
-[718 + 4*(798-718)/6, 718 + 5*(798-718)/6] and so on.
-```lua
-   elseif prob > 360 then
-      bonustype = common_bonuses[ math.ceil( (prob - 360) / 7 ) ]
-   else
-```
-
-*figure with axis with numbers and probs*
-
-The whole code is
+[718 + 4*(798-718)/6, 718 + 5*(798-718)/6] and so on. The code is
 ```lua
 local bonustype_rng = love.math.newRandomGenerator( os.time() )
 
