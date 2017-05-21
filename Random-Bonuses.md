@@ -112,13 +112,14 @@ function bonuses.random_bonustype()
    -- once in 10 blocks - any others with roughly equal prob
    local bonustype
    local common_bonuses = { 11, 12, 13, 14, 15, 16 }
+   local common_bonus_range = (798 - 718) / ( #common_bonuses )
    local prob = bonustype_rng:random( 800 )
    if prob == 800 then
       bonustype = 18
    elseif prob == 799 then
       bonustype = 17
    elseif prob >= 718 then
-      bonustype = common_bonuses[ 1 + math.floor( (prob - 718) / 6 ) ]   --(*1)
+      bonustype = common_bonuses[ 1 + math.floor( (prob - 718) / common_bonus_range ) ]   --(*1)
    else
       bonustype = nil
    end
