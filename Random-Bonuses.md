@@ -108,8 +108,6 @@ e.g. "Slowdown" is in the range [718, 718 + (798-718)/6], "Accelerate" is in the
 local bonustype_rng = love.math.newRandomGenerator( os.time() )
 
 function bonuses.random_bonustype()
-   -- once in 5 levels (~400 blocks): L or N
-   -- once in 10 blocks - any others with roughly equal prob
    local bonustype
    local common_bonuses = { 11, 12, 13, 14, 15, 16 }
    local common_bonus_range = (798 - 718) / ( #common_bonuses )
