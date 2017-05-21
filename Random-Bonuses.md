@@ -112,7 +112,9 @@ e.g. "Slowdown" is in the range [718, 718 + (798-718)/6], "Accelerate" is in the
 [718 + 4*(798-718)/6, 718 + 5*(798-718)/6] and so on.
 
 <p align="center">
+<br>
 <img src="https://github.com/noooway/love2d_arkanoid_tutorial/blob/master/doc/img/3-09_one_dice_roll.png" width="500"/>
+<br>
 </p>
 
 ```lua
