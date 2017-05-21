@@ -120,7 +120,7 @@ function bonuses.random_bonustype()
       bonustype = 17
    elseif prob >= 718 then
       bonustype = 
-         common_bonuses[1 + math.floor(( prob - 718 ) / common_bonus_range)] --(*1)
+         common_bonuses[1 + math.floor(( prob - 718 ) / common_bonus_range)]  --(*1)
    else
       bonustype = nil
    end
