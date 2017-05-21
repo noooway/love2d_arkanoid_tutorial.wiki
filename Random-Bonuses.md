@@ -55,11 +55,11 @@ There are valuable bonuses and common bonuses; valuable are "Add Life" and "Next
 common are everything else. I want a common bonus to appear approximately each 10 brick,
 and a valuable bonus - approximately once in 5 levels.
 There are maximum 8*11 ~ 90 bricks in each level. Since usually there are
-some unbreakable and missing bricks, there are, say, roughly 80 bricks per level or 400 bricks in 5 levels.
+some unbreakable and missing bricks, there are, roughly 80 bricks per level or 400 bricks in 5 levels.
 So, on brick destruction, a common bonus (of randomly decided type) should drop with probability 1/10 and 
 one of the valuable bonuses - with probability 1/400.
 
-If a random number in interval [1,400] is generated, probability to get a certain predefined number, say 293 or 400, is exactly 1/400. To obtain an event with probability of 1/10, it is necessary to agree on 40 such numbers ( 40 numbers * 1/400 prob for each number = 1/10), say an interval [360, 399].
+If a random number in interval [1,400] is generated, a probability to get a certain predefined number, say 293 or 400, is exactly 1/400. To obtain an event with probability of 1/10, it is necessary to agree on 40 such numbers ( 40 numbers * 1/400 prob for each number = 1/10), an interval [360, 399] for example.
 
 It is possible to generate a bonus with two rolls of dice: on first roll decide whether a valuable bonus should be generated, a common, or no bonus at all. Then in former two cases decide an exact type with a second roll. 
 
