@@ -1,7 +1,11 @@
 Currently bonuses generated on bricks destruction are predefined in the level description.
 In this part I want to add random bonus generation into the game.
 
-*screenshot*
+<p align="center">
+<br>
+<img src="https://github.com/noooway/love2d_arkanoid_tutorial/blob/master/doc/img/3-09.png" width="500"/>
+<br>
+</p>
 
 First, in the level map some way to denote that a bonus to create on brick destruction 
 should be random is necessary. It's possible to reserve any number or a string for this, but I simply use `00`.
@@ -63,7 +67,9 @@ If a random number in interval [1,400] is generated, a probability to get a cert
 
 It is possible to generate a bonus with two rolls of dice: on the first roll decide whether a valuable bonus should be generated, a common, or no bonus at all. Then in the two former cases decide an exact type with the second roll. 
 
-*insert figure*
+<p align="center">
+<img src="https://github.com/noooway/love2d_arkanoid_tutorial/blob/master/doc/img/3-09_two_dice_rolls.png" width="500"/>
+</p>
 
 ```lua
 local bonustype_rng = love.math.newRandomGenerator( os.time() )    --(*1)
@@ -103,7 +109,12 @@ Let's assign 800 to "Add Life", and 799 to "Next Level".
 A common bonus should be generated if the number falls in a range [798-800/10=718, 798]. 
 It should be split in 6 intervals and a common bonustype assigned to each one, 
 e.g. "Slowdown" is in the range [718, 718 + (798-718)/6], "Accelerate" is in the range 
-[718 + 4*(798-718)/6, 718 + 5*(798-718)/6] and so on. The code is
+[718 + 4*(798-718)/6, 718 + 5*(798-718)/6] and so on.
+
+<p align="center">
+<img src="https://github.com/noooway/love2d_arkanoid_tutorial/blob/master/doc/img/3-09_one_dice_roll.png" width="500"/>
+</p>
+
 ```lua
 local bonustype_rng = love.math.newRandomGenerator( os.time() )
 
