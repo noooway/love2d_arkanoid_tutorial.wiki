@@ -100,10 +100,10 @@ The "valuable bonus" event with probability 1/400 consists of two events "Next L
 with probabilities 1/800 (1/800 prob for "add life" + 1/800 prob for "next level" = 1/400 prob for "valuable bonus").
 Thus, instead of using range [1,400] it is necessary to use [1,800].
 Let's assign 800 to "Add Life", and 799 to "Next Level".
-A common bonus should be generated if the number falls in a range [720, 798]. 
-We can split in 6 intervals and assign a certain common bonustype
-to each. E.g. "Slowdown" is in the range [360, 366], "Accelerate] is in the range [367, 342] and so on.
-This assignment can be done automatically with the following construct: 
+A common bonus should be generated if the number falls in a range [798-800/10=718, 798]. 
+It should be split in 6 intervals and a common bonustype assigned to each one, 
+e.g. "Slowdown" is in the range [718, 718 + (798-718)/6], "Accelerate" is in the range 
+[718 + 4*(798-718)/6, 718 + 5*(798-718)/6] and so on.
 ```lua
    elseif prob > 360 then
       bonustype = common_bonuses[ math.ceil( (prob - 360) / 7 ) ]
