@@ -94,7 +94,11 @@ end
 (\*1): To generate random bonustype first it is necessary to initialize random number generator.
 
 Instead of using two calls to a random number generator, it is possible to generate a bonus in a single call.
-For this, it is necessary to map a direct correspondence between certain intervals and bonustypes, instead of dividing the range simply into "common bonuses" and "valuable bonuses".  Let's agree,
+For this, it is necessary to map a correspondence between certain intervals and bonustypes, instead of dividing the range simply into "common bonuses" and "valuable bonuses". 
+
+Notice that the "valuable bonus" event with probability 1/400 consists of two events "Next Level" and "Add Life"
+with probabilities 1/800 (1/800 prob for "add life" + 1/800 prob for "next level" = 1/400 prob for "valuable bonus").
+Thus, instead of using range [1,400] it is necessary to use [1,800].
 if the number equal to 402, "Add Life" is generated, if it equal to 401 - "Next Level"
 (probability of both events is 1/402 ~ 1/400). A common bonus should be generated if the number 
 falls in range [360, 400]. We can split in 6 intervals and assign a certain common bonustype
