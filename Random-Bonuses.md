@@ -118,11 +118,11 @@ function bonuses.random_bonustype()
    elseif prob == 799 then
       bonustype = 17
    elseif prob >= 718 then
-      bonustype = common_bonuses[ math.ceil( (prob - 718) / 6 ) ]   --(*1)
+      bonustype = common_bonuses[ 1 + math.floor( (prob - 718) / 6 ) ]   --(*1)
    else
       bonustype = nil
    end
    return bonustype
 end
 ```
-(\*1): `math.ceil` introduces rounding which results in uneven probabilities, but the difference is not very significant.
+(\*1): such method introduces rounding which results in uneven probabilities, but the difference is not very significant.
