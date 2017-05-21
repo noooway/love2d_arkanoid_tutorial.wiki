@@ -37,12 +37,8 @@ https://love2d.org/forums/viewtopic.php?f=14&t=83240&p=211307#p211254 ;
 5) get rid of temporary tables during overlap detection ( https://love2d.org/forums/viewtopic.php?f=14&t=83240&p=211307#p211254 )  
 6) Use `local` functions in modules (since 2-01 at least).   
 7) 3-01+: ball sphere_rebound instead of rotate_speed  
-8) 3-02+: change ball.update: `if stuck: follow, else: pos = pos + speed * dt`
-9) ~Starting from '3-04 spawning bonuses', use `generate_bonus` in brick_hit_by_ball ( see Random Bonuses );
-In this function, insert check on correctness of bonustype.~   
-10) 3-05+: predefine quads for different sizes of the platform.
-11) Preload platform quads instead of using new.quad each time it's size is changed.  
-12) 3-06+: change `ball.launch_from_platform` and `ball.platform_rebound`
-13) 3-07+: ipairs in ball.update and ball.draw
-14) 3-09+: simplify bonuses.bonustype_denotes_random 
-15) 3-09+: change random number generation routine  
+8) 3-02+: change ball.update: `if stuck: follow, else: pos = pos + speed * dt`  
+9) 3-05+: predefine quads for different sizes of the platform.
+10) Preload platform quads instead of using new.quad each time it's size is changed.  
+11) 3-06+: change `ball.launch_from_platform` and `ball.platform_rebound`
+12) 3-07+: ipairs in ball.update and ball.draw
