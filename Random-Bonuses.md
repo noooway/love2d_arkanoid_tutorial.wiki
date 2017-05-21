@@ -125,4 +125,4 @@ function bonuses.random_bonustype()
    return bonustype
 end
 ```
-(\*1): `math.ceil` introduces rounding error which results in uneven probabilities, but it is not very significant.
+(\*1): `math.ceil` introduces rounding which results in uneven probabilities, but the difference is not very significant.
