@@ -4,8 +4,15 @@ In this part I want to implement a simple main menu screen.
 <img src="https://github.com/noooway/love2d_arkanoid_tutorial/blob/master/doc/img/3-10.png" width="500"/>
 </p>
 
+I use a simple menu, that consist of just two buttons: "Play" and "Quit".
+Each button is a rectangle, represented by it's own image (in fact, a different quads of the same image).
+Button has a `selected` flag, which is activated if the pointer hovers over it. 
+If the button is `selected`, it's image changes. 
 
-1) Button constructor
+Being a rectangle, a button needs position, width, and height.
+To display a texture, it needs an image and a quad. A different quad is used if 
+the `selected` flag is active. If no image of quad is provided, a text is displayed instead. 
+According to this description, a button constructor has the following form.
 ```lua
 function buttons.new_button( o )
    return( { position = o.position or vector( 300, 300 ),
