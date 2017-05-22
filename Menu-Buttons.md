@@ -1,3 +1,10 @@
+In this part I want to implement a simple main menu screen. 
+
+<p align="center">
+<img src="https://github.com/noooway/love2d_arkanoid_tutorial/blob/master/doc/img/3-10.png" width="500"/>
+</p>
+
+
 1) Button constructor
 ```lua
 function buttons.new_button( o )
