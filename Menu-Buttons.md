@@ -26,7 +26,8 @@ function buttons.new_button( o )
 end
 ```
 
-2) Update and draw
+In the `update` function mouse cursor position is monitored continuously.
+If the cursor is inside the button's rectangle, the `selected` flag is activated.
 ```lua
 function buttons.update_button( single_button, dt )
    local mouse_pos = vector( love.mouse.getPosition() )
@@ -37,6 +38,20 @@ function buttons.update_button( single_button, dt )
    end
 end
 
+function buttons.inside( single_button, pos )
+   return
+      single_button.position.x < pos.x and
+      pos.x < ( single_button.position.x + single_button.width ) and
+      single_button.position.y < pos.y and
+      pos.y < ( single_button.position.y + single_button.height )
+end
+```
+
+The `draw` function displays the specified quad of the image. 
+If the image or quad are invalid, a rectangle is drawn with Love primitives
+and default text is displayed. The quad and the color of the rectangle and the text depend
+on the value of the `selected` flag.
+```lua
 function buttons.draw_button( single_button )
    if single_button.selected then
       if single_button.image and single_button.quad_when_selected then
@@ -74,14 +89,6 @@ function buttons.draw_button( single_button )
                               single_button.position.y )         
       end
    end
-end
-
-function buttons.inside( single_button, pos )
-   return
-      single_button.position.x < pos.x and
-      pos.x < ( single_button.position.x + single_button.width ) and
-      single_button.position.y < pos.y and
-      pos.y < ( single_button.position.y + single_button.height )
 end
 ```
 
