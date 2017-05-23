@@ -4,8 +4,8 @@ In this part I want to implement a simple main menu screen.
 <img src="https://github.com/noooway/love2d_arkanoid_tutorial/blob/master/doc/img/3-10.png" width="500"/>
 </p>
 
-I use a simple menu, that consist of just two buttons: "Play" and "Quit".
-Each button is a rectangle, represented by it's own image (in fact, a different quads of the same image).
+The menu I use is simple, consisting of just two buttons: "Play" and "Quit".
+Each button is rectangular with it's own image (in fact, a different quads of the same image).
 A button has a `selected` flag, which is activated if a mouse pointer hovers over it. 
 If a button is `selected`, it's image changes. 
 
