@@ -48,7 +48,7 @@ end
 ```
 
 The `draw` function displays the specified quad of the image. 
-If the image or quad are invalid, a rectangle is drawn with Love primitives
+If the image or quad are invalid, a rectangle is drawn with LÖVE primitives
 and default text is displayed. The quad and the color of the rectangle and the text depend
 on the value of the `selected` flag.
 ```lua
