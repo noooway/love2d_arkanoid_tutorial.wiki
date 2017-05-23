@@ -92,7 +92,7 @@ function buttons.draw_button( single_button )
 end
 ```
 
-Buttons description is placed in the "menu" state.
+*move to buttons.lua* Buttons description is placed in the "menu" state.
 ```lua
 local buttons = require "buttons"
 
