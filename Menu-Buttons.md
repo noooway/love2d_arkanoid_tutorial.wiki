@@ -13,7 +13,7 @@ If a button is `selected`, it's image changes.
 <br>
 <img src="https://github.com/noooway/love2d_arkanoid_tutorial/blob/master/3-10_MenuButtons/img/800x600/buttons.png" width="200"/>
 <br>
-On the left column outline of the buttons is black, on the right - white. 
+In the left column outline of the buttons is black, in the right - white. 
 White outline version is used when the mouse cursor hovers over a button.
 </p>
 
