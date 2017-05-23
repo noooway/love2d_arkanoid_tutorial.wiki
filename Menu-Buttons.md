@@ -144,10 +144,7 @@ local quit_button_selected_quad = love.graphics.newQuad(
    tileset_height )
 ```
 
-"Play" and "Quit" buttons are created in the `menu.load`.
-They are declared `local` in the scope of the `menu.lua`.  
-This is necessary to provide access to these variables from other `menu` functions, 
-such as `menu.update` and `menu.draw`.
+"Play" and "Quit" buttons are created in the `menu.load`. They are declared `local` in the scope of the `menu.lua`. This is necessary to provide access to these variables from other `menu` functions, such as `menu.update` and `menu.draw`.
 ```lua
 local start_button = {}
 local quit_button = {}
