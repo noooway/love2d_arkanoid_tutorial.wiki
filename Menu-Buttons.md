@@ -92,8 +92,10 @@ function buttons.draw_button( single_button )
 end
 ```
 
-3) In the "menu" state create start and quit buttons:
+Buttons description is placed in the "menu" state.
 ```lua
+local buttons = require "buttons"
+
 local menu_buttons_image = love.graphics.newImage( "img/800x600/buttons.png" )
 local button_tile_width = 128
 local button_tile_height = 64
@@ -132,7 +134,10 @@ local quit_button_selected_quad = love.graphics.newQuad(
    button_tile_height,
    tileset_width,
    tileset_height )
+```
 
+"Play" and "Quit" buttons are created in the `menu.load`. 
+```lua
 function menu.load( prev_state, ... )
    start_button = buttons.new_button{
       text = "New game",
