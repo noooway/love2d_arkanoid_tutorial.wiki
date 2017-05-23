@@ -9,6 +9,14 @@ Each button is rectangular with it's own image (in fact, different quads of the 
 A button has a `selected` flag, which is activated if a mouse pointer hovers over it. 
 If a button is `selected`, it's image changes. 
 
+<p align="center">
+<br>
+<img src="https://github.com/noooway/love2d_arkanoid_tutorial/blob/master/3-10_MenuButtons/img/800x600/buttons.png" width="200"/>
+<br>
+On the left column outline of the buttons is black, on the right - white. 
+White outline version is used when the mouse cursor hovers over a button.
+</p>
+
 As a rectangle, a button needs position, width, and height.
 To display a texture, it needs an image and a quad. A different quad is used if 
 the `selected` flag is active. If no image or quad is provided, a text is displayed instead. 
@@ -91,14 +99,6 @@ function buttons.draw_button( single_button )
    end
 end
 ```
-<p align="center">
-<br>
-<img src="https://github.com/noooway/love2d_arkanoid_tutorial/blob/master/3-10_MenuButtons/img/800x600/buttons.png" width="200"/>
-<br>
-On the left column outline of the buttons is black, on the right - white. 
-White outline version is used when the mouse cursor hovers over a button.
-</p>
-
 
 *move to buttons.lua* Buttons description is placed in the "menu" state.
 ```lua
