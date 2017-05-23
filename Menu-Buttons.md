@@ -167,7 +167,7 @@ function menu.load( prev_state, ... )
 end
 ```
 
-4) Draw and update the buttons
+Buttons are drawn and updated in the appropriate `menu` callbacks.
 ```lua
 function menu.update( dt )
    buttons.update_button( start_button, dt )
