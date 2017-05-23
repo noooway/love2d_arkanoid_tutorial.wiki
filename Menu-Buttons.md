@@ -47,6 +47,10 @@ function buttons.inside( single_button, pos )
 end
 ```
 
+<p align="center">
+<img src="https://github.com/noooway/love2d_arkanoid_tutorial/blob/master/3-10_MenuButtons/img/800x600/buttons.png" width="300"/>
+</p>
+
 The `draw` function displays the specified quad of the image. 
 If the image or quad are invalid, a rectangle is drawn with LÖVE primitives
 and default text is displayed. The quad and the color of the rectangle and the text depend
