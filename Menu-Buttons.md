@@ -9,7 +9,7 @@ Each button is a rectangle, represented by it's own image (in fact, a different 
 A button has a `selected` flag, which is activated if a mouse pointer hovers over it. 
 If a button is `selected`, it's image changes. 
 
-Being a rectangle, a button needs position, width, and height.
+As a rectangle, a button needs position, width, and height.
 To display a texture, it needs an image and a quad. A different quad is used if 
 the `selected` flag is active. If no image or quad is provided, a text is displayed instead. 
 According to this description, a button constructor has the following form.
