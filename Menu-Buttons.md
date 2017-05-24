@@ -5,7 +5,7 @@ In this part I want to implement a simple main menu screen.
 </p>
 
 The menu I use consists of just two buttons: "Play" and "Quit".
-Each button is rectangular with it's own image (in fact, different quads of the same image).
+Each button is rectangular, with it's own image (in fact, different quads of the same image).
 A button has a `selected` flag, which is activated if a mouse pointer hovers over it. 
 If a button is `selected`, it's image changes. 
 
@@ -185,7 +185,12 @@ function menu.draw()
 end
 ```
 
-5) On mousepress quit or activate gamestate
+If "Play" button is clicked, it is necessary to activate the "game" gamestate.
+To check, whether the click was made inside the button or outside, it is enough to return the value of the `selected` flag, since it is active only when the mouse hovers over the button (`buttons.mousereleased` function ). 
+
+I do not associate any functions with buttons and simply check the value of the `selected` flag instead.
+On mousepress, a button returns the value of the `selected` flag.  
+On mousepress quit or activate gamestate
 ```lua
 function menu.mousereleased( x, y, button, istouch )
    if button == 'l' or button == 1 then
