@@ -1,3 +1,13 @@
+<p align="center">
+<img src="https://github.com/noooway/love2d_arkanoid_tutorial/blob/master/doc/img/3-10.png" width="500"/>
+</p>
+
+<p align="center">
+<br>
+<img src="https://github.com/noooway/love2d_arkanoid_tutorial/blob/master/3-11_WallTiles/img/800x600/walls.png" width="300"/>
+<br>
+</p>
+
 1) In the 'walls.lua' define the tileset and the quads
 ```lua
 local image = love.graphics.newImage( "img/800x600/walls.png" )
