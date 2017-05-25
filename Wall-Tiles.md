@@ -6,6 +6,7 @@
 <br>
 <img src="https://github.com/noooway/love2d_arkanoid_tutorial/blob/master/3-11_WallTiles/img/800x600/walls.png" width="150"/>
 <br>
+Wall tiles: vertical, horizontal and two corners. 
 </p>
 
 1) In the 'walls.lua' define the tileset and the quads
