@@ -100,7 +100,9 @@ function buttons.draw_button( single_button )
 end
 ```
 
-*move to buttons.lua* Buttons description is placed in the "menu" state.
+Unlike the ball, the platform and other game objects, buttons can be used from different game states
+and with different tile images. For this reason, a description of the menu button tileset is placed 
+in the `menu.lua` where the buttons are created and not in the `buttons.lua`.
 ```lua
 local buttons = require "buttons"
 
