@@ -15,7 +15,7 @@ Besides, two separate tiles for the corners are used.
 Wall tiles: vertical, horizontal and two corners. 
 </p>
 
-1) In the 'walls.lua' define the tileset and the quads
+The tileset description and quads creation is placed in the `walls.lua` 
 ```lua
 local image = love.graphics.newImage( "img/800x600/walls.png" )
 local wall_vertical_tile_width = 32
