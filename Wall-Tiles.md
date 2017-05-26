@@ -4,6 +4,10 @@ In this part I want to add tiles for the walls.
 <img src="https://github.com/noooway/love2d_arkanoid_tutorial/blob/master/doc/img/3-11.png" width="500"/>
 </p>
 
+There are two vertical walls on the sides and one horizontal at the top.
+Instead of using images for full length of the walls, I use shot repeating segments.
+The segments for the vertical walls are slightly different in thickness from the one for the horizontal wall.
+Besides, two separate tiles for the corners are used.
 <p align="center">
 <br>
 <img src="https://github.com/noooway/love2d_arkanoid_tutorial/blob/master/3-11_WallTiles/img/800x600/walls.png" width="150"/>
