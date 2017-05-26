@@ -5,7 +5,7 @@ In this part I want to add tiles for the walls.
 </p>
 
 There are two vertical walls on the sides and one horizontal at the top.
-Instead of using images for full length of the walls, I use shot repeating segments.
+Instead of using images covering full length of the walls, I use short repeating segments.
 The segments for the vertical walls are slightly different in thickness from the one for the horizontal wall.
 Besides, two separate tiles for the corners are used.
 <p align="center">
