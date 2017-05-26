@@ -62,6 +62,11 @@ local topleft_corner_quad = love.graphics.newQuad(
    tileset_width, tileset_height )
 ```
 
+Each wall is drawn a bit differently. The top one uses different quads and different
+number of segments that the right and left. Unlike the left, the right needs to change it's appearance
+when the "Next Level" bonus is active. It is possible to define separate drawing functions
+for each wall. Instead, I add an unique tag `layout` to each one, which I'll later use in the
+`walls.draw_wall` function to distinguish between them. 
 2) Add layout fields to each of the walls.
 ```lua
 function walls.new_wall( position, width, height, layout )
