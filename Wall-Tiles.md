@@ -142,7 +142,8 @@ function walls.draw_wall( single_wall )
    .....
    elseif single_wall.layout == 'left' then 
       local repeat_n_times = math.floor(
-         (single_wall.height - topright_corner_tile_height) / wall_vertical_tile_height )
+         (single_wall.height - topright_corner_tile_height) 
+            / wall_vertical_tile_height )
       for i = 0, repeat_n_times do
          shift_y = topright_corner_tile_height + i * wall_vertical_tile_height
          love.graphics.draw( image,
