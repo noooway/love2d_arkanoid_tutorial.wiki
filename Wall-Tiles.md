@@ -12,7 +12,7 @@ Besides, two separate tiles for the corners are used.
 <br>
 <img src="https://github.com/noooway/love2d_arkanoid_tutorial/blob/master/3-11_WallTiles/img/800x600/walls.png" width="150"/>
 <br>
-Wall tiles: vertical, horizontal and two corners. 
+Wall tiles: vertical, horizontal, top-left and top-right corners. 
 </p>
 
 The tileset description and quads creation is placed in the `walls.lua` 
