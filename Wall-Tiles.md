@@ -154,7 +154,9 @@ function walls.draw_wall( single_wall )
    elseif .....
 end
 ```
-The right wall is mostly similar to the left 
+The drawing procedure for the right wall is mostly similar to the left.
+The only exception is a situation, when "Next Level" bonus is active.
+In that case, one of the tiles - last but one - simply is not drawn. 
 ```lua
 function walls.draw_wall( single_wall )
    .....
@@ -163,10 +165,8 @@ function walls.draw_wall( single_wall )
          (single_wall.height - topright_corner_tile_height) /
             wall_vertical_tile_height )
       for i = 0, repeat_n_times do
-         if not ( single_wall.next_level_bonus and
-                  i == repeat_n_times - 1 ) then
-            shift_y = topright_corner_tile_height +
-               i * wall_vertical_tile_height
+         if not ( single_wall.next_level_bonus and i == repeat_n_times - 1 ) then
+            shift_y = topright_corner_tile_height + i * wall_vertical_tile_height
             love.graphics.draw( image,
                                 vertical_quad,
                                 single_wall.position.x,
