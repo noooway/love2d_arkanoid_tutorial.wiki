@@ -156,7 +156,7 @@ end
 ```
 The drawing procedure for the right wall is mostly similar to the left.
 The only exception is a situation, when "Next Level" bonus is active.
-In that case, one of the tiles - last but one - simply is not drawn. 
+In that case, one of the tiles - last but one - is not drawn. 
 ```lua
 function walls.draw_wall( single_wall )
    .....
