@@ -75,6 +75,10 @@ Contents:
 7. [Basic Sound](https://github.com/noooway/love2d_arkanoid_tutorial/wiki/Basic-Sound)  
 8. [Game Over](https://github.com/noooway/love2d_arkanoid_tutorial/wiki/Game-Over)
 
+&nbsp;&nbsp;&nbsp; Appendix B: Stricter Modules  
+&nbsp;&nbsp;&nbsp; Appendix C-1: Intro to Classes  
+&nbsp;&nbsp;&nbsp; Appendix C-2: Chapter 2 Using Classes.  
+
 <!-- -->
  **Chapter 3: Adding Details**
 
@@ -99,10 +103,8 @@ Contents:
 <!-- -->
 **Additional Topics:**
 
-1. Appendix A: Defining Modules Using Environments  
-2. Appendix B-1: Intro to Classes 
-3. Appendix B-2: Chapter 2 Using Classes.  
-TBA
+1. Spreading the Word ([draft](https://github.com/noooway/love2d_arkanoid_tutorial/wiki/Spreading-the-Word))  
+2. Finding a Team 
 
 [Acknowledgements](https://github.com/noooway/love2d_arkanoid_tutorial/wiki/Acknowledgements)  
 [Archive](https://github.com/noooway/love2d_arkanoid_tutorial/wiki/Archive)  
