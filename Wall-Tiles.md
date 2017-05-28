@@ -100,7 +100,7 @@ function walls.construct_walls()
 end
 ```
 
-The `layout` field is used in the `walls.draw_wall` to distinguish between the walls.
+In the `walls.draw_wall` function check of the `layout` field is performed.
 ```lua
 function walls.draw_wall( single_wall )
    if ( single_wall.layout == 'top' ) then 
@@ -113,7 +113,7 @@ function walls.draw_wall( single_wall )
 end
 ```
 The top wall is responsible for drawing corner tiles. 
-After that, 4 horizontal segments are placed.
+After that, 4 horizontal segments are drawn.
 ```lua
 function walls.draw_wall( single_wall )
    if ( single_wall.layout == 'top' ) then 
