@@ -187,7 +187,7 @@ function menu.draw()
 end
 ```
 
-If "Play" button is clicked, it is necessary to activate the "game" gamestate; in case of "Quit", `love.event.quit` should be called. To check, whether the click was made inside the button or outside, it is enough to return the value of the `selected` flag, since it is active only when the mouse hovers over the button (`buttons.mousereleased` function ). I do not associate any `on_click`-functions with buttons. Instead, I check each button directly and perform corresponding actions.
+If "Play" button is clicked, it is necessary to activate the "game" gamestate; in case of "Quit", `love.event.quit` should be called. To check, whether the click was made inside the button or outside, it is enough to return the value of the `selected` flag, since it is active only when the mouse hovers over the button (`buttons.mousereleased` function). I do not associate any `on_click`-functions with buttons. Instead, I check each button directly and perform corresponding actions.
 ```lua
 function menu.mousereleased( x, y, button, istouch )
    if button == 'l' or button == 1 then
