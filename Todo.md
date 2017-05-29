@@ -27,6 +27,9 @@ Take a look at different libraries, choose one.
 new 1-02: define tables for game objects, function for draw and update, and display small array of bricks
 new 1-03: bricks in rectangular pattern, walls. 
 
+4) GUI containers
+https://love2d.org/forums/viewtopic.php?f=14&t=83240&p=212799#p212778
+
 **Propagating changes:**  
 1) Remove `ball` from `switch_to_next_level` (probably, starting from 1-05; done for ch3)  
 2) 1-03+: ipairs in collisions.  
