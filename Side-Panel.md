@@ -103,16 +103,7 @@ function game.enter( prev_state, ... )
       side_panel.lives_display.reset()
       music:rewind()
    end
-   if args and args.current_level then
-      bricks.clear_current_level_bricks()
-      bonuses.clear_current_level_bonuses()
-      levels.current_level = args.current_level
-      local level = levels.require_current_level()
-      bricks.construct_level( level )
-      balls.reset()
-      platform.remove_bonuses_effects()
-      walls.remove_bonuses_effects()
-   end      
+   .....
 end
 
 
