@@ -92,7 +92,7 @@ function side_panel.draw()                      --(*1)
 end
 ```
 (\*1): The drawing order is controlled by `side_panel.draw` function.
-The background is drawn below, and `lives_display` on top of it. 
+The background is drawn first, and `lives_display` on top of it. 
 
 Such rearrangement requires certain updates in the "game" game state.
 ```lua
