@@ -1,3 +1,11 @@
+This part is devoted to the panel on the right side of the game screen. 
+
+<p align="center">
+<img src="https://github.com/noooway/love2d_arkanoid_tutorial/blob/master/doc/img/3-12.png" width="500"/>
+</p>
+
+
+
 1) Background
 ```lua
 local side_panel = {}
