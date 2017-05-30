@@ -4,7 +4,7 @@ This part is devoted to the panel on the right side of the game screen.
 <img src="https://github.com/noooway/love2d_arkanoid_tutorial/blob/master/doc/img/3-12.png" width="500"/>
 </p>
 
-To draw a fancy background image at some part of the screen, it is enough to define a simple function.
+It is enough to define a simple function to draw a fancy background image at some part of the screen.
 Instead, I make the side panel a full-fledged game object with it's own `draw` and `update` methods.
 An advantage of such an approach is that it allows to easily pass the side panel between the gamestates. 
 
