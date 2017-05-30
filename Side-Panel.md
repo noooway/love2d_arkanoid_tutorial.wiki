@@ -90,7 +90,7 @@ end
 (\*1): The drawing order is controlled by `side_panel.draw` function.
 The background is drawn below, and `lives_display` on top of it. 
 
-This rearrangement requires certain updates in the "game" game state.
+Such rearrangement requires certain updates in the "game" game state.
 ```lua
 .....
 local side_panel = require "side_panel"
