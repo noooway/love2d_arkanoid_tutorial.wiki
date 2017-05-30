@@ -83,13 +83,10 @@ function side_panel.draw()
 end
 ```
 
-3) Appropriate changes in "game".
+This rearrangement requires certain updates in the "game" game state.
 ```lua
 function game.enter( prev_state, ... )
-   local args = ...
-   if prev_state == "gamepaused" then
-      music:resume()
-   end
+   .....
    if prev_state == "gameover" or prev_state == "gamefinished" then
       side_panel.lives_display.reset()
       music:rewind()
@@ -108,33 +105,24 @@ end
 
 
 function game.update( dt )
-   balls.update( dt, platform )
-   platform.update( dt )
-   bricks.update( dt )
-   bonuses.update( dt )
+   .....
    walls.update( dt )
    side_panel.update( dt )
    collisions.resolve_collisions( balls, platform,
                                   walls, bricks,
                                   bonuses, side_panel.lives_display )
    game.check_no_more_balls( balls, side_panel.lives_display )
-   game.switch_to_next_level( bricks, levels )
+   .....
 end
 
 function game.draw()
    balls.draw()
-   platform.draw()
-   bricks.draw()
-   bonuses.draw()
-   walls.draw()
+   .....
    side_panel.draw()
 end
 
 function game.keyreleased( key, code )
-   if key == 'c' then
-      bricks.clear_current_level_bricks()
-   elseif key == ' ' then
-      balls.launch_single_ball_from_platform()
+   .....
    elseif  key == 'escape' then
       music:pause()
       gamestates.set_state(
@@ -144,8 +132,7 @@ function game.keyreleased( key, code )
 end
 
 function game.mousereleased( x, y, button, istouch )
-   if button == 'l' or button == 1 then
-      balls.launch_single_ball_from_platform()
+   .....
    elseif button == 'r' or button == 2 then
       music:pause()
       gamestates.set_state(
@@ -156,16 +143,13 @@ end
 
 function game.check_no_more_balls( balls, lives_display )
    if balls.no_more_balls then
-      lives_display.lose_life()      
+      .....     
       if lives_display.lives < 0 then
          gamestates.set_state( "gameover",
                                { balls, platform, bricks,
                                  bonuses, walls, side_panel } )
       else
-         balls.reset()
-         platform.remove_bonuses_effects()
-         walls.remove_bonuses_effects()
-      end
+      .....
    end
 end
 ```
