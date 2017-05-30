@@ -74,7 +74,8 @@ end
 Another use for the `side_panel` object is that it serves as a container for `lives_display`.
 While it slightly reduces a number of variables in the "game" gamestate, the main
 advantage of such approach is that it allows to achieve a fixed drawing order for
-elements on the side panel. This is controlled by the `side_panel.draw` function.
+elements on the side panel: background at the bottom and `lives_display` at the top.
+This is controlled by the `side_panel.draw` function.
 
 ```lua
 local lives_display = require "lives_display"
