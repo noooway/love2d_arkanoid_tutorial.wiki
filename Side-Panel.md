@@ -87,6 +87,11 @@ The background is drawn below, and `lives_display` on top of it.
 
 This rearrangement requires certain updates in the "game" game state.
 ```lua
+.....
+local side_panel = require "side_panel"
+.....
+
+
 function game.enter( prev_state, ... )
    .....
    if prev_state == "gameover" or prev_state == "gamefinished" then
