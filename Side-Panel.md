@@ -8,7 +8,7 @@ It is enough to define a simple function to draw a fancy background image at som
 Instead, I make the side panel a full-fledged game object with it's own `draw` and `update` methods.
 An advantage of such an approach is that it allows to easily pass the side panel between the gamestates. 
 
-While it is possible to use an image for a background, I just draw three rectangular segments of uniform color (top, middle, and bottom). This can be implemented using `love.graphics` primitives.
+While it is possible to use an image as a background, I just draw three rectangular segments of uniform color (top, middle, and bottom). This can be implemented using `love.graphics` primitives.
 ```lua
 local side_panel = {}
 local position_x = 608
