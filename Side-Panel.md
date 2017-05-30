@@ -71,7 +71,7 @@ function side_panel.draw_background()
 end
 ```
 
-The `side_panel` object is used as a container for `lives_display`.
+Another use for the `side_panel` object is that it serves as a container for `lives_display`.
 While it slightly reduces a number of variables in the "game" gamestate, the main
 advantage of such approach is that it allows to achieve a fixed drawing order for
 elements on the side panel. This is controlled by the `side_panel.draw` function.
