@@ -77,11 +77,13 @@ function side_panel.update( dt )
    side_panel.lives_display.update( dt )
 end
 
-function side_panel.draw()
+function side_panel.draw()                      --(*1)
    side_panel.draw_background()
    side_panel.lives_display.draw()
 end
 ```
+(\*1): The drawing order is controlled by `side_panel.draw` function.
+The background is drawn below, and `lives_display` on top of it. 
 
 This rearrangement requires certain updates in the "game" game state.
 ```lua
