@@ -4,8 +4,11 @@ This part is devoted to the panel on the right side of the game screen.
 <img src="https://github.com/noooway/love2d_arkanoid_tutorial/blob/master/doc/img/3-12.png" width="500"/>
 </p>
 
-The side panel is a full-fledged game object with it's own `draw` and `update` functions.
-An advantage of such an approach over defining a simple function is that it allows to easily pass the side panel between the gamestates. While it is possible to use an image to represent it, I just use three rectangular segments of uniform color (top, middle, and bottom). This can be implemented using `love.graphics` primitives.
+To draw a fancy background image at some part of the screen, it is enough to define a simple function.
+Instead, I make the side panel a full-fledged game object with it's own `draw` and `update` methods.
+An advantage of such an approach is that it allows to easily pass the side panel between the gamestates. 
+
+While it is possible to use an image for a background, I just draw three rectangular segments of uniform color (top, middle, and bottom). This can be implemented using `love.graphics` primitives.
 ```lua
 local side_panel = {}
 local position_x = 608
