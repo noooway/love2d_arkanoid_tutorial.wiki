@@ -52,7 +52,7 @@ If you have any critique, suggestions, improvements or just any other ideas, let
 
 Contents:
 
-**Chapter 1: Building Prototype**  
+**Chapter 1: Prototype**  
 
 1. [The Ball, The Brick, The Platform](https://github.com/noooway/love2d_arkanoid_tutorial/wiki/The-Ball,-The-Brick,-The-Platform)
 2. [Bricks and Walls](https://github.com/noooway/love2d_arkanoid_tutorial/wiki/Bricks-and-Walls)
@@ -80,7 +80,7 @@ Contents:
 &nbsp;&nbsp;&nbsp; Appendix C-2: Chapter 2 Using Classes.  
 
 <!-- -->
- **Chapter 3: Adding Details**
+ **Chapter 3: Details**
 
 1. [Better Ball Rebounds](https://github.com/noooway/love2d_arkanoid_tutorial/wiki/Better-Ball-Rebounds)
 2. [Ball Launch From Platform (Two Objects Moving Together)](https://github.com/noooway/love2d_arkanoid_tutorial/wiki/Ball-Launch-From-Platform)
@@ -93,7 +93,7 @@ Contents:
 9. [Random Bonuses](https://github.com/noooway/love2d_arkanoid_tutorial/wiki/Random-Bonuses)
 10. [Menu Buttons](https://github.com/noooway/love2d_arkanoid_tutorial/wiki/Menu-Buttons)
 11. [Wall Tiles](https://github.com/noooway/love2d_arkanoid_tutorial/wiki/Wall-Tiles)
-12. Side Panel ([draft](https://github.com/noooway/love2d_arkanoid_tutorial/wiki/Side-Panel))  
+12. [Side Panel](https://github.com/noooway/love2d_arkanoid_tutorial/wiki/Side-Panel)  
 13. Score ([draft](https://github.com/noooway/love2d_arkanoid_tutorial/wiki/Score))
 14. Fonts ([draft](https://github.com/noooway/love2d_arkanoid_tutorial/wiki/Fonts))
 15. More Sounds ([draft](https://github.com/noooway/love2d_arkanoid_tutorial/wiki/More-Sounds))
