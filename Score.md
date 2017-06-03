@@ -24,6 +24,10 @@ function score_display.draw()
                         score_display.position.x,
                         score_display.position.y )
 end
+
+function score_display.reset()
+   score_display.score = 0
+end
 ```
 
 Score is updated each time a brick breaks.
