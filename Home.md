@@ -59,7 +59,7 @@ love 1-01_TheBallTheBrickThePlatform
 ```
 
 One last thing before we start: feedback is crucial.
-If you have any critique, suggestions, improvements or just any other ideas, let me know. 
+If you have any critique, suggestions, improvements or just any other ideas, please let me know. 
 
 Contents:
 
