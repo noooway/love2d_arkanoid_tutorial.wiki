@@ -114,12 +114,13 @@ function game.enter( prev_state, ... )
 end
 ```
 
-5) Add life if score milestone is reached.
+To add life on score milestone, it is necessary to compare the current score with the next milestone.
+While I place a special function inside `game.update`, that performs such comparison each update cycle,
+it is probably more efficient to do it immediately after each score change.
 ```lua
 function game.update( dt )
    .....
-   side_panel.lives_display.add_life_if_score_reached(
-      side_panel.score_display.score )
+   side_panel.lives_display.add_life_if_score_reached( side_panel.score_display.score )
    game.check_no_more_balls( balls, side_panel.lives_display )
    .....
 end
