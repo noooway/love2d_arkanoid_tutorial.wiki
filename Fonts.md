@@ -1,3 +1,9 @@
+In this part, fonts are updated.
+
+<p align="center">
+<img src="https://github.com/noooway/love2d_arkanoid_tutorial/blob/master/doc/img/3-14.png" width="500"/>
+</p>
+
 1) Score display:
 ```lua
 local score_display = {}
