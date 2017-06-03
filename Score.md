@@ -101,7 +101,7 @@ function collisions.resolve_collisions( balls, platform, walls, bricks, bonuses,
 end
 ```
 
-Certain minor modifications to "game", such as replacement of `side_panel.lives_display.reset` 
+Certain minor modifications to the "game", such as replacement of `side_panel.lives_display.reset` 
 by `side_panel.reset` are also necessary.
 ```lua
 function game.enter( prev_state, ... )
