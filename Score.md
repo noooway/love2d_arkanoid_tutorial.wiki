@@ -42,8 +42,7 @@ function score_display.add_score_for_cracked_brick()
 end
 ```
 
-In the current code structure, `bricks.brick_hit_by_ball` function determines whether or not a brick breaks. 
-So, the score-increasing functions also have to be called from there.
+In the current code structure, `bricks.brick_hit_by_ball` function determines whether or not a brick breaks after collision with a ball. So, the score-increasing functions also have to be called from there.
 ```lua
 function bricks.brick_hit_by_ball( i, brick, shift_ball, bonuses, score_display )
    if bricks.is_simple( brick ) then
@@ -60,6 +59,31 @@ function bricks.brick_hit_by_ball( i, brick, shift_ball, bonuses, score_display 
    elseif bricks.is_heavyarmored( brick ) then
       ball_heavyarmored_sound:play()
    end
+end
+```
+
+Just like the `lives_display`, the `score_counter` is placed inside the `side_panel` object.
+```lua
+local lives_display = require "lives_display"
+local score_display = require "score_display"
+
+side_panel.lives_display = lives_display
+side_panel.score_display = score_display
+
+function side_panel.update( dt )
+   side_panel.lives_display.update( dt )
+   side_panel.score_display.update( dt )
+end
+
+function side_panel.draw()
+   side_panel.draw_background()
+   side_panel.lives_display.draw()
+   side_panel.score_display.draw()
+end
+
+function side_panel.reset()
+   side_panel.lives_display.reset()
+   side_panel.score_display.reset()
 end
 ```
 
@@ -89,29 +113,6 @@ function game.update( dt )
                                   bonuses, side_panel )
    game.check_no_more_balls( balls, side_panel.lives_display )
    game.switch_to_next_level( bricks, levels )
-end
-```
-
-
-3) Modifications to `side_panel`
-```lua
-side_panel.lives_display = lives_display
-side_panel.score_display = score_display
-
-function side_panel.update( dt )
-   side_panel.lives_display.update( dt )
-   side_panel.score_display.update( dt )
-end
-
-function side_panel.draw()
-   side_panel.draw_background()
-   side_panel.lives_display.draw()
-   side_panel.score_display.draw()
-end
-
-function side_panel.reset()
-   side_panel.lives_display.reset()
-   side_panel.score_display.reset()
 end
 ```
 
