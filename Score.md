@@ -4,7 +4,9 @@ In this part, score counter is implemented.
 <img src="https://github.com/noooway/love2d_arkanoid_tutorial/blob/master/doc/img/3-13.png" width="500"/>
 </p>
 
-1) Score display
+Score is increased on each successful action of the player. 
+This adds another element of interactivity into the game and contributes a bit to player's involvement. 
+From implementation standpoint, score display is similar to lives display, which can be used as a starting point for this object.
 ```lua
 local vector = require "vector"
 
@@ -22,7 +24,8 @@ function score_display.draw()
 end
 ```
 
-2) Reaction on collision
+Score is updated each time a brick breaks.
+I add 10 score for simple brick and 30 for armored.
 ```lua
 function score_display.add_score_for_simple_brick()
    score_display.score = score_display.score + 10
@@ -31,7 +34,10 @@ end
 function score_display.add_score_for_cracked_brick()
    score_display.score = score_display.score + 30
 end
+```
 
+These functions have to be called from `bricks.brick_hit_by_ball`.
+```lua
 function bricks.brick_hit_by_ball( i, brick, shift_ball, bonuses, score_display )
    if bricks.is_simple( brick ) then
       bonuses.generate_bonus(
@@ -59,7 +65,9 @@ function bricks.brick_hit_by_ball( i, brick, shift_ball, bonuses, score_display 
       ball_heavyarmored_sound:play()
    end
 end
+```
 
+```lua
 function collisions.resolve_collisions( balls, platform,
                                         walls, bricks,
                                         bonuses, side_panel )
