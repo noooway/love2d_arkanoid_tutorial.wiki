@@ -127,7 +127,10 @@ function game.update( dt )
 end
 ```
 
-
+The milestone should be increased each time the previous value is reached. 
+For this reason, it is necessary to keep it's state somehow. 
+I maintain `lives_display.lives_added_from_score` counter and the next milestone is computed
+as `(lives_display.lives_added_from_score + 1) * 3000`, i.e. life is added each 3000 points. 
 ```lua
 .....
 lives_display.lives_added_from_score = 0
