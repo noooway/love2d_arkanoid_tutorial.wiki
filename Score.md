@@ -6,6 +6,8 @@ In this part, score counter is implemented.
 
 Score is increased on each successful action of the player. 
 This adds another element of interactivity into the game and contributes a bit to player's involvement. 
+To make it more meaningful, lives are added on certain milestones.
+
 From implementation standpoint, score display is similar to lives display, which can be used as a starting point for this object.
 ```lua
 local vector = require "vector"
@@ -36,28 +38,18 @@ function score_display.add_score_for_cracked_brick()
 end
 ```
 
-These functions have to be called from `bricks.brick_hit_by_ball`.
+In the current code structure, `bricks.brick_hit_by_ball` function determines whether or not a brick breaks. 
+So, the score-increasing functions also have to be called from there.
 ```lua
 function bricks.brick_hit_by_ball( i, brick, shift_ball, bonuses, score_display )
    if bricks.is_simple( brick ) then
-      bonuses.generate_bonus(
-         vector( brick.position.x + brick.width / 2,
-                 brick.position.y + brick.height / 2 ),
-         brick.bonustype )
+      .....
       score_display.add_score_for_simple_brick()
       table.remove( bricks.current_level_bricks, i )
       simple_break_sound:play()
-   elseif bricks.is_armored( brick ) then
-      bricks.armored_to_scrathed( brick )
-      armored_hit_sound:play()
-   elseif bricks.is_scratched( brick ) then
-      bricks.scrathed_to_cracked( brick )
-      armored_hit_sound:play()
+   elseif .....
    elseif bricks.is_cracked( brick ) then
-      bonuses.generate_bonus(
-         vector( brick.position.x + brick.width / 2,
-                 brick.position.y + brick.height / 2 ),
-         brick.bonustype )
+      .....
       score_display.add_score_for_cracked_brick()
       table.remove( bricks.current_level_bricks, i )
       armored_break_sound:play()
