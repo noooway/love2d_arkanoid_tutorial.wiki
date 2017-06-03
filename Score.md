@@ -25,7 +25,7 @@ end
 ```
 
 Score is updated each time a brick breaks.
-I add 10 score for simple brick and 30 for armored.
+10 points are added for simple brick and 30 for armored.
 ```lua
 function score_display.add_score_for_simple_brick()
    score_display.score = score_display.score + 10
