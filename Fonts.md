@@ -1,4 +1,4 @@
-In this part, fonts are updated.
+In this part, new fonts are added into the game.
 
 <p align="center">
 <img src="https://github.com/noooway/love2d_arkanoid_tutorial/blob/master/doc/img/3-14.png" width="500"/>
