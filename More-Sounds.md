@@ -1,3 +1,11 @@
+
+<p align="center">
+<img src="https://github.com/noooway/love2d_arkanoid_tutorial/blob/master/doc/img/3-15.png" width="600"/>
+<br>
+<a href=https://www.freesound.org/>Freesound</a> is a collaborative database of Creative Commons Licensed sounds.
+</p>
+
+
 1) More sounds.  
 Bricks:
 ```lua
