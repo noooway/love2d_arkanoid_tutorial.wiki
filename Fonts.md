@@ -64,7 +64,8 @@ function lives_display.draw()
 end
 ```
 
-3) Gamepaused
+In the "game paused" screen, the text is centered. 
+Besides, `cast_shadow` function is added which implements darkening effect. 
 ```lua
 bungee_font = love.graphics.newFont(
    "/fonts/Bungee_Inline/BungeeInline-Regular.ttf", 40 )
@@ -96,7 +97,7 @@ function gamepaused.cast_shadow()
 end
 ```
 
-4) Gamefinished
+Finally, "gamefinished" screen is also updated.
 ```lua
 bungee_font = love.graphics.newFont(
    "/fonts/Bungee_Inline/BungeeInline-Regular.ttf", 30 )
@@ -110,5 +111,4 @@ function gamefinished.draw()
                          100, 240, 600, "center" )
    love.graphics.setFont( oldfont )
 end
-```
 ```
