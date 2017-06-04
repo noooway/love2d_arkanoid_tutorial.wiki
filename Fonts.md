@@ -17,7 +17,7 @@ local score_display = {}
 local position = vector( 650, 32 )
 local width = 120
 local height = 65
-local separation = 35
+local separation = 35                              --(*1)
 
 local bungee_font = love.graphics.newFont(
    "/fonts/Bungee_Inline/BungeeInline-Regular.ttf", 30 )
@@ -27,7 +27,7 @@ function score_display.draw()
    love.graphics.setFont( bungee_font )
    local r, g, b, a = love.graphics.getColor()
    love.graphics.setColor( 255, 255, 255, 230 )
-   love.graphics.printf( "Score:",
+   love.graphics.printf( "Score:",                 --(*2)
                          position.x,
                          position.y,
                          width,
@@ -41,6 +41,8 @@ function score_display.draw()
    love.graphics.setColor( r, g, b, a )
 end
 ```
+(\*1): Vertical separation between the two lines.  
+(\*2): I use [`love.graphics.printf`](https://love2d.org/wiki/love.graphics.printf) instead of [`love.graphics.print`](https://love2d.org/wiki/love.graphics.print) to position the text. 
 
 2) Lives display
 ```lua
