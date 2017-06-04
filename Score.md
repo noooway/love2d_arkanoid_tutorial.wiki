@@ -6,7 +6,7 @@ In this part, score counter is implemented.
 
 Score is increased on each successful action of the player. 
 This adds another element of interactivity into the game and contributes a bit to player's involvement. 
-To make it more meaningful, lives are added on certain milestones.
+To make it more meaningful, lives are added when certain milestones are reached.
 
 From implementation standpoint, score display is similar to lives display, which can be used as a starting point for this object.
 ```lua
