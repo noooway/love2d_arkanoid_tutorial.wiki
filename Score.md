@@ -42,7 +42,7 @@ function score_display.add_score_for_cracked_brick()
 end
 ```
 
-In the current code structure, `bricks.brick_hit_by_ball` function determines whether or not a brick breaks after collision with a ball. So, the score-increasing functions also have to be called from there.
+In the current code structure, `bricks.brick_hit_by_ball` function determines whether or not a brick breaks after collision with a ball. The score-increasing functions also have to be called from there.
 ```lua
 function bricks.brick_hit_by_ball( i, brick, shift_ball, bonuses, score_display )
    if bricks.is_simple( brick ) then
