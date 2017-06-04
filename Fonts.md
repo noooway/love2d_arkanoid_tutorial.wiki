@@ -25,7 +25,7 @@ local bungee_font = love.graphics.newFont(
 function score_display.draw()
    local oldfont = love.graphics.getFont()
    love.graphics.setFont( bungee_font )
-   local r, g, b, a = love.graphics.getColor( )
+   local r, g, b, a = love.graphics.getColor()
    love.graphics.setColor( 255, 255, 255, 230 )
    love.graphics.printf( "Score:",
                          position.x,
