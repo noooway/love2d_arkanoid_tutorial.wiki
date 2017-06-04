@@ -1,3 +1,4 @@
+In this part, more sound effects are added.
 
 <p align="center">
 <a href="https://www.freesound.org/people/EdgardEdition/sounds/114201/">
@@ -7,6 +8,10 @@
 <a href=https://www.freesound.org/>Freesound</a> is a collaborative database of Creative Commons Licensed sounds.
 </p>
 
+Apart from music, sounds have been played only on ball-brick collisions. 
+Besides, there has been only a single sound for each brick type. 
+To add some diversity, I want to add sound effect to other collision types, and I want several effects 
+for each event.
 
 1) More sounds.  
 Bricks:
