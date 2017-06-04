@@ -115,7 +115,7 @@ end
 ```
 
 To add life on score milestone, it is necessary to compare the current score with the next milestone.
-While I place a special function inside `game.update` performing such comparison each update cycle,
+While I place a function inside `game.update` performing such comparison each update cycle,
 it is probably more efficient to do it immediately after each score change.
 ```lua
 function game.update( dt )
