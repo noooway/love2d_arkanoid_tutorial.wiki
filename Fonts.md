@@ -4,15 +4,9 @@ In this part, new fonts are added into the game.
 <img src="https://github.com/noooway/love2d_arkanoid_tutorial/blob/master/doc/img/3-14.png" width="500"/>
 </p>
 
-The current representation for Lives and Score is enough for prototyping but wouldn't hurt to improve it a bit.
+LÖVE's single embedded font is good for prototyping, but may not fit nicely with other art. This can be fixed to some extent by using custom fonts. There are [two ways](https://love2d.org/wiki/Tutorial:Fonts_and_Text) to specify them: by a font *.ttx file, or by an image. 
 
-Fonts, embedded in Love, are good for prototyping, but may not fit nicely with other art. This can fixed to some extent by using custom fonts.
-
-Except for the single embedded font, Love [supports two ways](https://love2d.org/wiki/Tutorial:Fonts_and_Text) to specify custom fonts: by font *.ttx file, or by image. 
-
-A good place to start looking for fonts is [Google fonts](https://fonts.google.com/) Be sure to check license agreement for the font of your choice. In case of Arcanoid, I thought that [Bungee Inline](https://fonts.google.com/specimen/Bungee+Inline) is a good fit.
-
-After downloading, I've placed them in the fonts folder.
+A good place to start looking for fonts is [Google fonts](https://fonts.google.com/). Apart from that, a decent collection of videogames-oriented fonts can be found on [OpenGameArt](https://opengameart.org/art-search?keys=font). Be sure to check license agreement for the font of your choice. In the current case, I've thought that [Bungee Inline](https://fonts.google.com/specimen/Bungee+Inline) is a good fit. After downloading an archive with the *.ttx file, I've placed it into the `fonts/Bungee_Inline` folder.
 
 Now, in ScoreDisplay we need to load the font. Similarly to tileset, it is convinient to make a font a class variable.
 
