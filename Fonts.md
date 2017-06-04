@@ -44,17 +44,10 @@ end
 (\*1): Vertical separation between the two lines.  
 (\*2): I use [`love.graphics.printf`](https://love2d.org/wiki/love.graphics.printf) instead of [`love.graphics.print`](https://love2d.org/wiki/love.graphics.print) to position the text. 
 
-2) Lives display
+For `lives_display` changes are similar.
 ```lua
-local position = vector( 620, 500 )
-local width = 170
-local height = 65
-local separation = 35
 local bungee_font = love.graphics.newFont(
    "/fonts/Bungee_Inline/BungeeInline-Regular.ttf", 30 )
-
-function lives_display.update( dt )
-end
 
 function lives_display.draw()
    local oldfont = love.graphics.getFont()
