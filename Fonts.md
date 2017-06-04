@@ -8,17 +8,10 @@ LÖVE's single embedded font is good for prototyping, but may not fit nicely wit
 
 A good place to start looking for fonts is [Google fonts](https://fonts.google.com/). Apart from that, a decent collection of videogames-oriented fonts can be found on [OpenGameArt](https://opengameart.org/art-search?keys=font). Be sure to check license agreement for the font of your choice. In the current case, I've thought that [Bungee Inline](https://fonts.google.com/specimen/Bungee+Inline) is a good fit. After downloading an archive with the *.ttx file, I've placed it into the `fonts/Bungee_Inline` folder.
 
-Now, in ScoreDisplay we need to load the font. Similarly to tileset, it is convinient to make a font a class variable.
+There are several places where the new font should be used: lives and score displays, "game paused" and "game finished" screens. Let's start from `score_display`. 
 
-```lua
-local bungee_font = love.graphics.newFont(
-   "/fonts/Bungee_Inline/BungeeInline-Regular.ttf", 30 )
-```
-
-In the draw method, we need to save the old font, set the new one, print something with it, and restore the old font. I also want to remove the rectangle around the text.
-
-
-1) Score display:
+To use a font, first it is necessary to load it. 
+After that, in the drawing function it is necessary to save the old font, set the new one, print something, and restore the old font. 
 ```lua
 local score_display = {}
 local position = vector( 650, 32 )
