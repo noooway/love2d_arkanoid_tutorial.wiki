@@ -8,9 +8,9 @@ The current representation for Lives and Score is enough for prototyping but wou
 
 Fonts, embedded in Love, are good for prototyping, but may not fit nicely with other art. This can fixed to some extent by using custom fonts.
 
-Except for the single embedded font, Love supports two ways to specify custom fonts: by font *.ttx file, or by image. https://love2d.org/wiki/Tutorial:Fonts_and_Text
+Except for the single embedded font, Love [supports two ways](https://love2d.org/wiki/Tutorial:Fonts_and_Text) to specify custom fonts: by font *.ttx file, or by image. 
 
-A good place to start looking for fonts is google fonts https://fonts.google.com/ Be sure to check license agreement for the font of your choice. In case of Arcanoid, I thought that Bungee Inline https://fonts.google.com/specimen/Bungee+Inline is a good fit.
+A good place to start looking for fonts is [Google fonts](https://fonts.google.com/) Be sure to check license agreement for the font of your choice. In case of Arcanoid, I thought that [Bungee Inline](https://fonts.google.com/specimen/Bungee+Inline) is a good fit.
 
 After downloading, I've placed them in the fonts folder.
 
