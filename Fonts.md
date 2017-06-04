@@ -4,6 +4,26 @@ In this part, fonts are updated.
 <img src="https://github.com/noooway/love2d_arkanoid_tutorial/blob/master/doc/img/3-14.png" width="500"/>
 </p>
 
+The current representation for Lives and Score is enough for prototyping but wouldn't hurt to improve it a bit.
+
+Fonts, embedded in Love, are good for prototyping, but may not fit nicely with other art. This can fixed to some extent by using custom fonts.
+
+Except for the single embedded font, Love supports two ways to specify custom fonts: by font *.ttx file, or by image. https://love2d.org/wiki/Tutorial:Fonts_and_Text
+
+A good place to start looking for fonts is google fonts https://fonts.google.com/ Be sure to check license agreement for the font of your choice. In case of Arcanoid, I thought that Bungee Inline https://fonts.google.com/specimen/Bungee+Inline is a good fit.
+
+After downloading, I've placed them in the fonts folder.
+
+Now, in ScoreDisplay we need to load the font. Similarly to tileset, it is convinient to make a font a class variable.
+
+```lua
+local bungee_font = love.graphics.newFont(
+   "/fonts/Bungee_Inline/BungeeInline-Regular.ttf", 30 )
+```
+
+In the draw method, we need to save the old font, set the new one, print something with it, and restore the old font. I also want to remove the rectangle around the text.
+
+
 1) Score display:
 ```lua
 local score_display = {}
