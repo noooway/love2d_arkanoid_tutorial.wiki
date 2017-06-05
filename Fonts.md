@@ -14,9 +14,7 @@ To use a font, first it is necessary to load it.
 After that, in the drawing function it is necessary to save the old font, set the new one, print something, and restore the old font. 
 ```lua
 local score_display = {}
-local position = vector( 650, 32 )
-local width = 120
-local height = 65
+.....
 local separation = 35                              --(*1)
 
 local bungee_font = love.graphics.newFont(
@@ -41,7 +39,7 @@ function score_display.draw()
    love.graphics.setColor( r, g, b, a )
 end
 ```
-(\*1): Vertical separation between the two lines.  
+(\*1): Score is displayed in two lines. Vertical separation between them is specified by `separation` variable.  
 (\*2): I use [`love.graphics.printf`](https://love2d.org/wiki/love.graphics.printf) instead of [`love.graphics.print`](https://love2d.org/wiki/love.graphics.print) to position the text. 
 
 For `lives_display` changes are similar.
