@@ -64,7 +64,7 @@ end
 
 In the "game paused" screen, the text is centered. 
 Besides, `cast_shadow` function is added which provides darkening effect 
-by drawing half-transparent rectangle on top of the game objects. 
+by drawing half-transparent black rectangle on top of the game objects. 
 ```lua
 bungee_font = love.graphics.newFont(
    "/fonts/Bungee_Inline/BungeeInline-Regular.ttf", 40 )
