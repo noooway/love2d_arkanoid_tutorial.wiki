@@ -8,10 +8,10 @@ In this part, more sound effects are added.
 <a href=https://www.freesound.org/>Freesound</a> is a collaborative database of Creative Commons Licensed sounds and a good place to look for sound effects.
 </p>
 
-Apart from music, sounds have been played only on ball-brick collisions. 
+So far, apart from music, sounds have been played only on ball-brick collisions. 
 Besides, there has been only a single sound for each brick type. 
-To add some diversity, I want to add sound effect to other collision types, and I want several effects 
-for each event.
+To add some diversity, sound effects for other collision types can be implemented. 
+Several effects for each collision event can be added.
 
 First, more sounds on ball-brick collisions:
 ```lua
