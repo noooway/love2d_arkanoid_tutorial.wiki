@@ -10,7 +10,7 @@ In this part, more sound effects are added.
 
 So far, apart from music, sounds have been played only on ball-brick collisions. 
 Besides, there has been only a single sound for each brick type. 
-To add some diversity, sound effects for other collision types can be implemented and instead of a single sound, several effects for each collision event can provided to choose from.
+To add some diversity, sound effects for other collision types can be implemented and instead of a single sound, several effects for each collision event can be provided to choose from.
 
 First, more sounds on ball-brick collisions:
 ```lua
