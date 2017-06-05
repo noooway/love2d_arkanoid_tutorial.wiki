@@ -12,7 +12,8 @@ So far, apart from music, sounds have been played only on ball-brick collisions.
 Besides, there has been only a single sound for each brick type. 
 To add some diversity, sound effects for other collision types can be implemented and instead of a single sound, several effects for each collision event can be provided to choose from.
 
-First, more sounds on ball-brick collisions:
+First, more sounds on ball-brick collisions. 
+They are grouped in tables according to brick type.
 ```lua
 local simple_break_sound = {
    love.audio.newSource(
@@ -66,8 +67,8 @@ local ball_wall_sound = love.audio.newSource(
    "static")
 ```
 
-After loading the sounds, it is necessary to select and play one of them.
-To select one of the sounds, random number generator is created.
+After sounds are loaded, it is necessary to select and play one of them.
+To select sounds randomly, several random number generators are created specially for this purpose. 
 After that, it is queried on each event. 
 
 Bricks.
