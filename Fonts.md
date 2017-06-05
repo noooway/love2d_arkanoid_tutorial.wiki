@@ -4,7 +4,7 @@ In this part, new fonts are added into the game.
 <img src="https://github.com/noooway/love2d_arkanoid_tutorial/blob/master/doc/img/3-14.png" width="500"/>
 </p>
 
-LÖVE's single embedded font is good for prototyping, but may not fit nicely with other art. This can be fixed to some extent by using custom fonts. There are [two ways](https://love2d.org/wiki/Tutorial:Fonts_and_Text) to specify them: by a font *.ttx file, or by an image. 
+LÖVE's single embedded font is good for prototyping, but may not fit nicely with other art. This can be fixed by using custom fonts. There are [two ways](https://love2d.org/wiki/Tutorial:Fonts_and_Text) to specify them: by a font *.ttx file, or by an image. 
 
 A good place to start looking for fonts is [Google fonts](https://fonts.google.com/). Apart from that, a decent collection of videogames-oriented fonts can be found on [OpenGameArt](https://opengameart.org/art-search?keys=font). Be sure to check license agreement for the font of your choice. In the current case, I've thought that [Bungee Inline](https://fonts.google.com/specimen/Bungee+Inline) is a good fit. After downloading an archive with the *.ttx file, I've placed it into the `fonts/Bungee_Inline` folder.
 
