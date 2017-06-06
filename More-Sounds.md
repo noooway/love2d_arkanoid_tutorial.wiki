@@ -12,7 +12,7 @@ So far, apart from music, sounds have been played only on ball-brick collisions.
 Besides, there has been only a single sound for each brick type. 
 To add some diversity, sound effects for other collision types can be implemented and instead of a single sound, several effects for each collision event can be provided to choose from.
 
-New sounds for ball-brick collisions are grouped in tables according to brick type.
+New sounds for ball-brick collisions are grouped in tables according to brick type:
 ```lua
 local simple_break_sound = {
    love.audio.newSource(
@@ -50,7 +50,7 @@ local ball_heavyarmored_sound = {
       "static") }
 ```
 
-Sounds when bonus is picked.
+Sounds when bonus is picked:
 ```lua
 local bonus_collected_sound = {
    love.audio.newSource("sounds/bonus/bonus1.wav", "static"),
@@ -59,24 +59,24 @@ local bonus_collected_sound = {
 }
 ```
 
-Ball-wall collision sound effect.
+Ball-wall collision sound effect:
 ```lua
 local ball_wall_sound = love.audio.newSource(
    "sounds/ball_wall/pumpkin_break_01_short_norm.ogg",
    "static")
 ```
 
-After sounds are loaded, it is necessary to select and play one of them.
+After the sounds are loaded, it is necessary to select and play one of them.
 Selection is random, and several random number generators are created specially for this purpose. 
-Bricks:
+For ball-brick collisions:
 ```lua
-local snd_rng = love.math.newRandomGenerator( os.time() )
+local snd_rng = love.math.newRandomGenerator( os.time() )                           --(*1)
 
 function bricks.brick_hit_by_ball( i, brick, shift_ball, bonuses, score_display )
    if bricks.is_simple( brick ) then
       .....
       table.remove( bricks.current_level_bricks, i )
-      local snd = simple_break_sound[ snd_rng:random( #simple_break_sound ) ]
+      local snd = simple_break_sound[ snd_rng:random( #simple_break_sound ) ]       --(*2)
       snd:play()
    elseif bricks.is_armored( brick ) then
       bricks.armored_to_scrathed( brick )
@@ -98,6 +98,10 @@ function bricks.brick_hit_by_ball( i, brick, shift_ball, bonuses, score_display 
    end
 end
 ```
+(\*1): New random number generator  
+(\*2): `snd_rng:random( #simple_break_sound )` generates a random number between 1 and 
+the length of the `simple_break_sound`. This number is passed as index into
+`simple_break_sound[ ..... ]`, which effectively selects random element from `simple_break_sound`    
 
 Same for the bonuses:
 ```lua
