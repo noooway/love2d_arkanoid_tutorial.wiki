@@ -59,7 +59,7 @@ local bonus_collected_sound = {
 }
 ```
 
-Ball-wall collision sound effect:
+Ball-wall collision sound:
 ```lua
 local ball_wall_sound = love.audio.newSource(
    "sounds/ball_wall/pumpkin_break_01_short_norm.ogg",
