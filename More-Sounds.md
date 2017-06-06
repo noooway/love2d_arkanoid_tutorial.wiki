@@ -118,7 +118,7 @@ function bonuses.bonus_collected( i, bonus,
 end
 ```
 
-Since there is only a single sound for the ball-wall collision, there is no need for
+Since there is only a single sound for ball-wall collisions, there is no need for
 random number generator.
 ```lua
 function balls.wall_rebound( single_ball, shift_ball )
