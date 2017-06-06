@@ -70,13 +70,13 @@ After the sounds are loaded, it is necessary to select and play one of them.
 Selection is random, and several random number generators are created specially for this purpose. 
 For ball-brick collisions:
 ```lua
-local snd_rng = love.math.newRandomGenerator( os.time() )                        --(*1)
+local snd_rng = love.math.newRandomGenerator( os.time() )                      --(*1)
 
 function bricks.brick_hit_by_ball( i, brick, shift_ball, bonuses, score_display )
    if bricks.is_simple( brick ) then
       .....
       table.remove( bricks.current_level_bricks, i )
-      local snd = simple_break_sound[ snd_rng:random( #simple_break_sound ) ]    --(*2)
+      local snd = simple_break_sound[ snd_rng:random( #simple_break_sound ) ]  --(*2)
       snd:play()
    elseif bricks.is_armored( brick ) then
       bricks.armored_to_scrathed( brick )
