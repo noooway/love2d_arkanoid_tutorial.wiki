@@ -101,8 +101,8 @@ end
 ```
 (\*1): New random number generator  
 (\*2): `snd_rng:random( #simple_break_sound )` generates a random number between 1 and 
-the length of the `simple_break_sound`. This number is passed as index into
-`simple_break_sound[ ..... ]`, which effectively selects random element from `simple_break_sound`    
+the length of the `simple_break_sound`. This number is passed as an index into the
+`simple_break_sound[ ..... ]`, which effectively selects a random element from the `simple_break_sound`    
 
 Same for the bonuses:
 ```lua
