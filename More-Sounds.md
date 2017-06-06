@@ -12,6 +12,9 @@ So far, apart from music, sounds have been played only on ball-brick collisions.
 Besides, there has been only a single sound for each brick type. 
 To add some diversity, sound effects for other collision types can be implemented and instead of a single sound, several effects for each collision event can be provided to choose from.
 
+I'll continue to use [`love.audio.Source`](https://love2d.org/wiki/Source)s directly. 
+However, several modules, such as [SLAM](https://love2d.org/wiki/SLAM) and [TEsound](https://love2d.org/wiki/TEsound) are available to simplify sound management. Check out another possibilities at the [libraries list on the LÖVE wiki](https://love2d.org/wiki/Category:Libraries).
+
 New sounds for ball-brick collisions are grouped in tables according to brick type:
 ```lua
 local simple_break_sound = {
