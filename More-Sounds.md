@@ -68,6 +68,7 @@ local ball_wall_sound = love.audio.newSource(
 
 After the sounds are loaded, it is necessary to select and play one of them.
 Selection is random, and several random number generators are created specially for this purpose. 
+
 For ball-brick collisions:
 ```lua
 local snd_rng = love.math.newRandomGenerator( os.time() )                      --(*1)
