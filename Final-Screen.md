@@ -45,7 +45,7 @@ end
 ```
 
 To open a URL on a mouse click, `love.system.openURL` can be used. 
-The `mousereleased` callback is redefined instead of being redirected to the `buttons`. 
+The `mousereleased` callback is redefined instead of being redirected to the `buttons.mousereleased`. 
 ```lua
 function buttons_with_url.mousereleased( single_button, x, y, button )
    if single_button.selected then
