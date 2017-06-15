@@ -7,6 +7,11 @@ When cursor hovers over a button, the text changes color; URL is opened on mouse
 
 Most of the required functionality has already been implemented for the [buttons class](https://github.com/noooway/love2d_arkanoid_tutorial/wiki/Menu-Buttons). It is possible to reuse certain parts of the code.
 
+There are several different approaches to reusing the code. 
+One of the most widespread is OOP. However, I'll deliberately ignore it and
+will use a simpler approach. 
+
+To construct a button with URL, it is possible to use a constructor from the old buttons class and manually insert the URL.
 ```lua
 .....
 local buttons = require "buttons"
@@ -20,6 +25,11 @@ function buttons_with_url.new_button( o )
 end
 ```
 
+The functionality of the `update`, `draw` and `inside` callbacks 
+of the `buttons_with_url` is identical to the similar callbacks of the `buttons`. 
+In fact, it is possible to simply use an assignment such as 
+`buttons_with_url.update_button = buttons.update_button`.
+Instead I redirect them explicitly.
 ```lua
 function buttons_with_url.update_button( single_button, dt )
    buttons.update_button( single_button, dt )
@@ -34,6 +44,8 @@ function buttons_with_url.inside( single_button, pos )
 end
 ```
 
+To open a URL on a mouse click, `love.system.openURL` can be used. 
+The `mousereleased` callback is redefined instead of being redirected to the `buttons`. 
 ```lua
 function buttons_with_url.mousereleased( single_button, x, y, button )
    if single_button.selected then
