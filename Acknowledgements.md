@@ -4,7 +4,7 @@
 
 [Gamestate library from HUMP](https://github.com/vrld/hump) and [HC collision detection library by vrld](https://github.com/vrld/HC) were used in early versions of the game.
 
-**Visuals:**
+**Graphics:**
 * [Bungee Inline font by David Jonathan Ross](https://fonts.google.com/specimen/Bungee)
 
 **Sound:**  
