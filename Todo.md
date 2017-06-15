@@ -42,3 +42,4 @@ https://love2d.org/forums/viewtopic.php?f=14&t=83240&p=211307#p211254 ;
 7) 3-05+: predefine quads for different sizes of the platform.
 8) Preload platform quads instead of using new.quad each time it's size is changed.  
 9) 3-07+: ipairs in ball.update and ball.draw
+10) 3-10+: print -> printf in buttons.lua
