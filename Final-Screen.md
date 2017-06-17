@@ -24,6 +24,7 @@ local buttons_with_url = {}
 function buttons_with_url.new_button( o )
    btn = buttons.new_button( o )
    btn.url = o.url or nil
+   btn.font = o.font or love.graphics.getFont()
    return( btn )
 end
 ```
