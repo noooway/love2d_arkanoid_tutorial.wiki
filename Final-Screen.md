@@ -1,5 +1,9 @@
 In this part I want to add credits screen at the end of the game.
 
+<p align="center">
+<img src="https://github.com/noooway/love2d_arkanoid_tutorial/blob/master/doc/img/3-16.png" width="500"/>
+</p>
+
 On the credits screen it is customary to mention people who have been involved in the project 
 and resources that have been used. 
 I'm going to use simple buttons with short text descriptions and attach a URL to each one.
