@@ -28,7 +28,7 @@ function buttons_with_url.new_button( o )
 end
 ```
 
-The functionality of the `update`, `draw` and `inside` callbacks 
+The functionality of the `update`, and `inside` callbacks 
 of the `buttons_with_url` is identical to the similar callbacks of the `buttons`. 
 In fact, it is possible to simply use an assignment such as 
 `buttons_with_url.update_button = buttons.update_button`.
@@ -38,14 +38,36 @@ function buttons_with_url.update_button( single_button, dt )
    buttons.update_button( single_button, dt )
 end
 
-function buttons_with_url.draw_button( single_button )
-   buttons.draw_button( single_button )
-end
-
 function buttons_with_url.inside( single_button, pos )
    buttons.inside( single_button, pos )
 end
 ```
+
+The `draw` callback is redefined:
+```lua
+function buttons_with_url.draw_button( single_button )
+   local oldfont = love.graphics.getFont()
+   love.graphics.setFont( single_button.font )
+   if single_button.selected then
+      local r, g, b, a = love.graphics.getColor()
+      love.graphics.setColor( 255, 0, 0, 100 )
+      love.graphics.printf( single_button.text,
+			    single_button.position.x,
+			    single_button.position.y,
+			    single_button.width,
+			    "center" )
+      love.graphics.setColor( r, g, b, a )
+   else
+      love.graphics.printf( single_button.text,
+			    single_button.position.x,
+			    single_button.position.y,
+			    single_button.width,
+			    "center" )	 
+   end
+   love.graphics.setFont( oldfont )
+end
+```
+
 
 To open a URL on a mouse click, `love.system.openURL` can be used. 
 The `mousereleased` callback is redefined instead of being redirected to the `buttons.mousereleased`. 
