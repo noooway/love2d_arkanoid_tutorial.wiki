@@ -6,7 +6,7 @@ In this part I want to add credits screen at the end of the game.
 
 On the credits screen it is customary to mention people who have been involved in the project 
 and resources that have been used. 
-I'm going to use simple buttons with short text descriptions and attach a URL to each one.
+I'm going to use simple text buttons and attach a URL to each one.
 When cursor hovers over a button, the text changes color; URL is opened on mouse click.
 
 Most of the required functionality has already been implemented for the [buttons class](https://github.com/noooway/love2d_arkanoid_tutorial/wiki/Menu-Buttons). It is possible to reuse certain parts of the code.
