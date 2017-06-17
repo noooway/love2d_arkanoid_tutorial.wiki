@@ -91,7 +91,10 @@ function gamefinished.load( prev_state, ... )
    }
    .....
 end
+```
 
+Along with buttons, some additional text is also printed.
+```lua
 function gamefinished.draw()
    local oldfont = love.graphics.getFont()
    love.graphics.setFont( bungee_font )
