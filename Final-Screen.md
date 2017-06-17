@@ -15,7 +15,7 @@ There are several different approaches to reusing the code.
 One of the most widespread is OOP. However, I'll deliberately ignore it and
 will use a simpler approach. 
 
-To construct a button with URL, it is possible to use a constructor from the old buttons class and manually insert the URL.
+To construct a button with URL, it is possible to use a constructor from the old buttons class and insert a URL manually.
 ```lua
 .....
 local buttons = require "buttons"
@@ -27,13 +27,14 @@ function buttons_with_url.new_button( o )
    btn.url = o.url or nil
    return( btn )
 end
+.....
 ```
 
 The functionality of the `update`, `draw` and `inside` callbacks 
 of the `buttons_with_url` is identical to the similar callbacks of the `buttons`. 
 In fact, it is possible to simply use an assignment such as 
 `buttons_with_url.update_button = buttons.update_button`.
-Instead I redirect them explicitly.
+However, I redirect them explicitly.
 ```lua
 function buttons_with_url.update_button( single_button, dt )
    buttons.update_button( single_button, dt )
