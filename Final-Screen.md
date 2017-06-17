@@ -17,7 +17,6 @@ will use a simpler approach.
 
 To construct a button with URL, it is possible to use a constructor from the old buttons class and insert a URL manually.
 ```lua
-.....
 local buttons = require "buttons"
 
 local buttons_with_url = {}
@@ -27,7 +26,6 @@ function buttons_with_url.new_button( o )
    btn.url = o.url or nil
    return( btn )
 end
-.....
 ```
 
 The functionality of the `update`, `draw` and `inside` callbacks 
