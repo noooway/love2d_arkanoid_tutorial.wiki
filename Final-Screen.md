@@ -99,7 +99,7 @@ function buttons_with_url.new_layout( o )
 end
 ```
 
-A widget agrees that it's position and size should be determined by layout if 
+A widget agrees that it's position and size should be determined by the layout if 
 it has fields `positioning` and `sizing` set to `"auto"`. Still,
 widgets are allowed to shift from automatically calculated position by `displacement_from_auto` vector.
 ```lua
@@ -113,13 +113,13 @@ function buttons_with_url.new_button( o )
 end
 ```
 
-When element is added into a layout, it's position is updated to the one, computed by the layout. 
+When an element is added into a layout, it's position is updated to the one, computed by the layout. 
 ```lua
 function buttons_with_url.add_to_layout( layout, element )
    if element.positioning and element.positioning == 'auto' then
       local position = layout.position
       for i, el in ipairs( layout.children ) do
-         if layout.orientation == "vertical" then                                --(*1)
+         if layout.orientation == "vertical" then                            --(*1)
             position = position + vector( 0, el.height ) + layout.default_offset 
          else
             print( "unknown layout orientation" )
