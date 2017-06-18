@@ -8,9 +8,7 @@ On the credits screen it is customary to mention people who have been involved i
 and resources that have been used. I'm going to use simple text buttons and attach a URL to each one.
 When cursor hovers over a button, the text changes color; the URL is opened on mouse click.
 
-Most of the required functionality has already been implemented for the [buttons class](https://github.com/noooway/love2d_arkanoid_tutorial/wiki/Menu-Buttons). It is possible to reuse certain parts of the code.
-In order to do this, it is possible to use some advanced Lua facilities or to implement some kind of an OOP system.
-However, I deliberately ignore such approaches and stick to a simpler method.
+Most of the required functionality has already been implemented for the [buttons class](https://github.com/noooway/love2d_arkanoid_tutorial/wiki/Menu-Buttons) and it is possible to reuse certain parts of the code. Instead of implementing some kind of an OOP system or using advanced Lua facilities I deliberately stick to a simpler method.
 
 To construct a button with URL, it is possible to use a constructor from the old buttons class and insert a URL manually. To achieve a better control over the text appearance, it is also convenient to specify font and text alignment on button construction. 
 ```lua
