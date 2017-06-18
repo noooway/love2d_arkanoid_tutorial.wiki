@@ -160,7 +160,7 @@ function buttons_with_url.mousereleased_layout( layout, x, y, button )
 end
 ```
 
-Such layouts are partial solution, because the layout accepts only `button_with_url` as it's elements. 
+Such layouts are a partial solution, because they accepts only `button_with_url` as their elements. 
 An attempt to add an element of another type, e.g. a simple button, would have resulted   
 in problems with choosing which `update` and `draw` methods to call. To handle it, each element should either
 have a reference to each of it's callbacks or it should store a type and dispatch on this type has to be performed.
