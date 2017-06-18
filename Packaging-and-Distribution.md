@@ -2,6 +2,10 @@ Before shipping your game to the public, it is necessary to get rid of the bugs,
 I have settled on total number of 10.
 I won't describe details of this process but it is actually what constitutes significant part of game designer work.
 
+<p align="center">
+<img src="https://github.com/noooway/love2d_arkanoid_tutorial/blob/master/doc/img/3-17.png" width="500"/>
+</p>
+
 After this is done, we need to distribute the game somehow.
 Love provides two possibilities.
 First one is to create a .love package (which is just a zip archive) and run it with love interpreter.
