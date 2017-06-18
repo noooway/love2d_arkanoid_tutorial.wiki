@@ -162,7 +162,7 @@ end
 
 Such layouts are a partial solution, because they accepts only `button_with_url` as their elements. 
 An attempt to add an element of another type, e.g. a simple button, would have resulted   
-in problems with choosing which `update` and `draw` methods to call. To handle it, each element should either
+in problems with choosing which `update` and `draw` methods to call for this element (`buttons_with_url.draw_button` would not fit). To handle it, each element should either
 have a reference to each of it's callbacks or it should store a type and dispatch on this type has to be performed.
 For the former approach, Lua provides and elegant way - metatables. I plan to address it in one of the appendices. 
 
