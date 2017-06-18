@@ -46,7 +46,7 @@ function buttons_with_url.inside( single_button, pos )
 end
 ```
 
-The `draw` callback is redefined to use fonts and alignment specified on construction.
+The `draw` callback is redefined to use fonts and text alignment specified on construction.
 ```lua
 function buttons_with_url.draw_button( single_button )
    local oldfont = love.graphics.getFont()
