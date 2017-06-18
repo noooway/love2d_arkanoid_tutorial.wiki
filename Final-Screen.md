@@ -164,9 +164,10 @@ Such layouts are a partial solution: they accepts only `button_with_url` as thei
 An attempt to add an element of another type, e.g. a simple button, would have resulted   
 in problems with choosing which `update` and `draw` methods to call for this element (`buttons_with_url.draw_button` would not fit). To handle it, each element should either
 have a reference to each of it's callbacks or it should store a type and dispatch on this type has to be performed.
-For the former approach, Lua provides and elegant way - metatables. I plan to address it in one of the appendices. 
+For the former approach, Lua provides and elegant way - metatables. I plan to address this issue in one of the appendices. 
 
-2) Final screen: define and draw buttons.
+With layouts defined, it is possible to create several of them for the final screen.
+Still, a lot of manual positioning is necessary. 
 ```lua
 local buttons_with_url = require "buttons_with_url"
 local vector = require "vector"
