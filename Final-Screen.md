@@ -82,6 +82,8 @@ function buttons_with_url.mousereleased( single_button, x, y, button )
 end
 ```
 
+These definitions are sufficient to create the necessary buttons on the final screen (at least, that is how I've implemented it initially). The problem is, there are 13 of them; together with non-clickable text there are 20 elements, and each one has to be positioned manually. This is cumbersome to maintain: for example, to shift the 'Sound' column 5 pixels right it is necessary to update positions of the 9 elements.
+
 2) Final screen: define and draw buttons.
 ```lua
 local buttons_with_url = require "buttons_with_url"
