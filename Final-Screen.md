@@ -133,45 +133,33 @@ function gamefinished.draw()
    local oldfont = love.graphics.getFont()
    love.graphics.setFont( bungee_font )
    love.graphics.printf( "Congratulations!",
-                         235, 70, 350, "center" )
+                         0, 55, love.graphics.getWidth(), "center" )
    love.graphics.printf( "You have finished the game!",
-                         100, 110, 600, "center" )
+                         0, 95, love.graphics.getWidth(), "center" )
    love.graphics.printf( "---Credits---",
-                         276, 220, 250, "center" )
+                         5, 188, love.graphics.getWidth(), "center" )
+
+   local section_names_y = 235
+   local section_width = 260
    love.graphics.printf( "Code",
-                         10, 265, 260, "center" )
-   love.graphics.setFont( bungee_font_links )
-   buttons_with_url.draw_button( gamecode_button )
-   buttons_with_url.draw_button( love_button )
-   buttons_with_url.draw_button( vector_button )
-
-   love.graphics.setFont( bungee_font )
-   love.graphics.printf( "Visuals",
-                         270, 265, 260, "center" )
-   love.graphics.setFont( bungee_font_links )
-   buttons_with_url.draw_button( tileset_button )
-   buttons_with_url.draw_button( bungeefont_button )
-
-   love.graphics.setFont( bungee_font )
+                         5, section_names_y, section_width, "center" )
+   love.graphics.printf( "Graphics",
+                         275, section_names_y, section_width, "center" )
    love.graphics.printf( "Sound",
-                         530, 265, 260, "center" )
+                         530, section_names_y, section_width, "center" )
+
    love.graphics.setFont( bungee_font_links )
    love.graphics.printf( "Samples derived from works by",
-                         570, 315, 200, "center" )
-
-   love.graphics.setFont( bungee_font_soundeffects )
-   buttons_with_url.draw_button( cmusounddesign_button )
-   buttons_with_url.draw_button( ngruber_button )
-   buttons_with_url.draw_button( bart_button )
-   buttons_with_url.draw_button( qubodup_button )
-   buttons_with_url.draw_button( tinyworlds_button )
-   buttons_with_url.draw_button( edgardedition_button )
-
-   love.graphics.setFont( bungee_font_links )
-   buttons_with_url.draw_button( music_button )
-   
+                         570, section_start_y, 200, "center" )
    love.graphics.setFont( oldfont )
+   
+   buttons_with_url.draw_layout( code_section )
+   buttons_with_url.draw_layout( graphics_section )
+   buttons_with_url.draw_layout( sound_effects_section )
+   buttons_with_url.draw_button( music_button )
+   buttons_with_url.draw_button( thanks_button )
 end
+
 ```
 
 3) Make buttons react on mouse
