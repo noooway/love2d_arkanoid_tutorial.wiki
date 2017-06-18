@@ -113,7 +113,8 @@ function buttons_with_url.new_button( o )
 end
 ```
 
-When an element is added into a layout, it's position is updated to the one, computed by the layout. 
+When an element with `positioning = "auto"` and `sizing = "auto"` is added into a layout, 
+it's position and size are determined by the layout. 
 ```lua
 function buttons_with_url.add_to_layout( layout, element )
    if element.positioning and element.positioning == 'auto' then
