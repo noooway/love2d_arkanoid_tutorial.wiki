@@ -15,7 +15,7 @@ There are several different approaches to reusing the code.
 One of the most widespread is OOP. However, I'll deliberately ignore it and
 will use a simpler approach. 
 
-To construct a button with URL, it is possible to use a constructor from the old buttons class and insert a URL manually. For the draw method, it is also convenient to specify fonts and text align on button construction. 
+To construct a button with URL, it is possible to use a constructor from the old buttons class and insert a URL manually. For better control over text appearance, it is also convenient to specify fonts and text align on button construction. 
 ```lua
 local buttons = require "buttons"
 
