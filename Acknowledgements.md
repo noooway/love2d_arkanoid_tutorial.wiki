@@ -20,7 +20,7 @@ Music by:
 * [Section 31 -Tech](http://opengameart.org/content/night-prowler)
 
 **Discussion:**  
-[Ivan, zorg, pgimeno, airstruck, Positive07, Germanunkol from LÖVE forums](https://love2d.org/forums/viewtopic.php?f=14&t=83240) for early critique and discussion.  
+Thanks to [Ivan, zorg, pgimeno, airstruck, Positive07, Germanunkol from LÖVE forums](https://love2d.org/forums/viewtopic.php?f=14&t=83240) for early critique and discussion.  
 Special thanks to Ivan, whose advice and suggestions have significantly influenced the content of the tutorial.
 
 Appendix A: Storing Levels as Strings [suggested and largely implemented](https://love2d.org/forums/viewtopic.php?f=14&t=83240&start=50#p211310) by airstruck. 
