@@ -249,38 +249,25 @@ end
 
 ```
 
-3) Make buttons react on mouse
+The `update` and `mousereleased` callbacks are handled as expected.
 ```lua
 function gamefinished.update( dt )
-   buttons_with_url.update_button( gamecode_button, dt )
-   buttons_with_url.update_button( love_button, dt )
-   buttons_with_url.update_button( vector_button, dt )
-   buttons_with_url.update_button( tileset_button, dt )
-   buttons_with_url.update_button( bungeefont_button, dt )
-   buttons_with_url.update_button( cmusounddesign_button, dt )
-   buttons_with_url.update_button( ngruber_button, dt )
-   buttons_with_url.update_button( bart_button, dt )
-   buttons_with_url.update_button( qubodup_button, dt )
-   buttons_with_url.update_button( tinyworlds_button, dt )
-   buttons_with_url.update_button( edgardedition_button, dt )
+   buttons_with_url.update_layout( code_section, dt )
+   buttons_with_url.update_layout( graphics_section, dt )
+   buttons_with_url.update_layout( sound_effects_section, dt )
    buttons_with_url.update_button( music_button, dt )
+   buttons_with_url.update_button( thanks_button, dt )
 end
 
 function gamefinished.mousereleased( x, y, button, istouch )
    if button == 'r' or button == 2 then
       love.event.quit()
    end
-   buttons_with_url.mousereleased( gamecode_button, x, y, button )
-   buttons_with_url.mousereleased( love_button, x, y, button )
-   buttons_with_url.mousereleased( vector_button, x, y, button )
-   buttons_with_url.mousereleased( tileset_button, x, y, button )
-   buttons_with_url.mousereleased( bungeefont_button, x, y, button )
-   buttons_with_url.mousereleased( cmusounddesign_button, x, y, button )
-   buttons_with_url.mousereleased( ngruber_button, x, y, button )
-   buttons_with_url.mousereleased( bart_button, x, y, button )
-   buttons_with_url.mousereleased( qubodup_button, x, y, button )
-   buttons_with_url.mousereleased( tinyworlds_button, x, y, button )
-   buttons_with_url.mousereleased( edgardedition_button, x, y, button )
-   buttons_with_url.mousereleased( music_button, x, y, button )
+   buttons_with_url.mousereleased_layout( code_section )
+   buttons_with_url.mousereleased_layout( graphics_section )
+   buttons_with_url.mousereleased_layout( sound_effects_section )
+   buttons_with_url.mousereleased_button( music_button )
+   buttons_with_url.mousereleased_button( thanks_button )
 end
+
 ```
