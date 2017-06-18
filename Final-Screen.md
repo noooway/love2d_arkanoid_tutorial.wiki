@@ -96,9 +96,9 @@ function buttons_with_url.new_layout( o )
 end
 ```
 
-A widget agrees that it's position and size should be determined by the layout if 
+An element agrees that it's position and size should be determined by the layout if 
 it has fields `positioning` and `sizing` set to `"auto"`. Still,
-widgets are allowed to shift from automatically calculated position by `displacement_from_auto` vector.
+it is allowed to shift from automatically calculated position by `displacement_from_auto` vector.
 ```lua
 function buttons_with_url.new_button( o )
    btn = buttons.new_button( o )
