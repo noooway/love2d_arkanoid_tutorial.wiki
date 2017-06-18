@@ -3,7 +3,7 @@ I have settled on total number of 10.
 I won't describe details of this process but it is actually what constitutes significant part of game designer work.
 
 <p align="center">
-<img src="https://github.com/noooway/love2d_arkanoid_tutorial/blob/master/doc/img/3-17.png" width="450"/>
+<img src="https://github.com/noooway/love2d_arkanoid_tutorial/blob/master/doc/img/3-17.png" width="500"/>
 </p>
 
 After this is done, we need to distribute the game somehow.
