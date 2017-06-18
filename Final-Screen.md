@@ -209,7 +209,7 @@ function gamefinished.load( prev_state, ... )
 end
 ```
 
-Along with buttons, some additional text is also printed.
+Along with the buttons, some additional text is also printed.
 ```lua
 function gamefinished.draw()
    local oldfont = love.graphics.getFont()
