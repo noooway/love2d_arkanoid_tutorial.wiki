@@ -28,7 +28,7 @@ function buttons_with_url.new_button( o )
 end
 ```
 
-The functionality of the `update`, and `inside` callbacks 
+The functionality of the `update` and `inside` callbacks 
 of the `buttons_with_url` is identical to the similar callbacks of the `buttons`. 
 In fact, it is possible to simply use an assignment such as 
 `buttons_with_url.update_button = buttons.update_button`.
