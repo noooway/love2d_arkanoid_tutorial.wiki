@@ -84,6 +84,87 @@ end
 
 These definitions are sufficient to create the necessary buttons on the final screen (at least, that is how I've implemented it initially). The problem is, there are 13 of them; together with non-clickable text labels there are 20 elements, and each one has to be positioned manually. This is cumbersome to maintain: for example, to shift the 'Sound' column 5 pixels right it is necessary to update positions of the 9 elements.
 
+This problem can be alleviated to some extent by grouping buttons into layouts.
+A layout has a position, a default width and a height for it's elements and 
+an offset between them. This information allows to calculate a position of each
+element in the layout automatically. 
+```lua
+function buttons_with_url.new_layout( o )
+   return( { position = o.position or vector( 300, 300 ),
+             default_width = o.default_width or 100,
+             default_height = o.default_height or 50,
+             default_offset = o.default_offset or vector( 10, 10 ),
+             orientation = o.orientation or "vertical",
+             children = o.children or {} } )
+end
+```
+
+A widget agrees that it's position and size should be determined by layout if 
+it has fields `positioning` and `sizing` set to `"auto"`. Still,
+widgets are allowed to shift from automatically calculated position by `displacement_from_auto` vector.
+```lua
+function buttons_with_url.new_button( o )
+   btn = buttons.new_button( o )
+   .....
+   btn.sizing = o.sizing or nil
+   btn.positioning = o.positioning or nil
+   btn.displacement_from_auto = o.displacement_from_auto or vector(0, 0)
+   return( btn )
+end
+```
+
+When element is added into a layout, it's position is updated to the one, computed by the layout. 
+```lua
+function buttons_with_url.add_to_layout( layout, element )
+   if element.positioning and element.positioning == 'auto' then
+      local position = layout.position
+      for i, el in ipairs( layout.children ) do
+         if layout.orientation == "vertical" then                                --(*1)
+            position = position + vector( 0, el.height ) + layout.default_offset 
+         else
+            print( "unknown layout orientation" )
+         end
+      end
+      element.position = position + element.displacement_from_auto
+   end
+   if element.sizing and element.sizing == 'auto' then
+      element.width = layout.default_width
+      element.height = layout.default_height
+   end
+   table.insert( layout.children, element )
+end
+```
+(\*1): In GUI toolkits it is typical to have both vertical and horizontal layouts.
+For the final screen, I only use vertical layouts, so I do not define horizontal.
+
+In the `draw`, `update` and `mousereleased` callbacks, a layout iterates over it's elements
+and calls an appropriate callback for each one. 
+```lua
+function buttons_with_url.update_layout( layout, dt )
+   for _, btn in pairs( layout.children ) do
+      buttons_with_url.update_button( btn, dt )
+   end
+end
+
+function buttons_with_url.draw_layout( layout )
+   for _, btn in pairs( layout.children ) do
+      buttons_with_url.draw_button( btn )
+   end
+end
+
+function buttons_with_url.mousereleased_layout( layout, x, y, button )
+   for _, btn in pairs( layout.children ) do
+      buttons_with_url.mousereleased_button( btn, x, y, button )
+   end
+end
+```
+
+Such layouts are partial solution, because the layout accepts only `button_with_url` as it's elements. 
+An attempt to add an element of another type, e.g. a simple button, would have resulted   
+in problems with choosing which `update` and `draw` methods to call. To handle it, each element should either
+have a reference to each of it's callbacks or it should store a type and dispatch on this type has to be performed.
+For the former approach, Lua provides and elegant way - metatables. I plan to address it in one of the appendices. 
+
 2) Final screen: define and draw buttons.
 ```lua
 local buttons_with_url = require "buttons_with_url"
