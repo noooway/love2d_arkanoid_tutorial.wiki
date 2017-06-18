@@ -174,6 +174,10 @@ local vector = require "vector"
 
 local gamefinished = {}
 
+bungee_font = love.graphics.newFont(
+   "/fonts/Bungee_Inline/BungeeInline-Regular.ttf", 30 )
+bungee_font_links = love.graphics.newFont(
+   "/fonts/Bungee_Inline/BungeeInline-Regular.ttf", 18 )
 .....
 
 local section_start_y = 280
