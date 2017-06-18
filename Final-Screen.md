@@ -11,11 +11,11 @@ When cursor hovers over a button, the text changes color; the URL is opened on m
 
 Most of the required functionality has already been implemented for the [buttons class](https://github.com/noooway/love2d_arkanoid_tutorial/wiki/Menu-Buttons). It is possible to reuse certain parts of the code.
 
-There are several different approaches to reusing the code. 
-One of the most widespread is OOP. However, I'll deliberately ignore it and
-will use a simpler approach. 
+There are different approaches to reusing the code. 
+Lua provides metatables; it is also possible to implement some kind of an OOP system. 
+However, I'll deliberately ignore them and stick to a simpler approach. 
 
-To construct a button with URL, it is possible to use a constructor from the old buttons class and insert a URL manually. For a better control over the text appearance, it is also convenient to specify fonts and text alignment on button construction. 
+To construct a button with URL, it is possible to use a constructor from the old buttons class and insert a URL manually. To achieve a better control over the text appearance, it is also convenient to specify font and text alignment on button construction. 
 ```lua
 local buttons = require "buttons"
 
