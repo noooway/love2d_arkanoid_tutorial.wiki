@@ -9,7 +9,7 @@ and resources that have been used. I'm going to use simple text buttons and atta
 When cursor hovers over a button, the text changes color; the URL is opened on mouse click.
 
 Most of the required functionality has already been implemented for the [buttons class](https://github.com/noooway/love2d_arkanoid_tutorial/wiki/Menu-Buttons). It is possible to reuse certain parts of the code.
-In order to do it, it is possible to use some advanced Lua facilities or to implement some kind of an OOP system.
+In order to do this, it is possible to use some advanced Lua facilities or to implement some kind of an OOP system.
 However, I deliberately ignore such approaches and stick to a simpler method.
 
 To construct a button with URL, it is possible to use a constructor from the old buttons class and insert a URL manually. To achieve a better control over the text appearance, it is also convenient to specify font and text alignment on button construction. 
