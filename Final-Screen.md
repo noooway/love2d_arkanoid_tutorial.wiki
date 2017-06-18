@@ -109,7 +109,7 @@ end
 ```
 
 When an element with `positioning = "auto"` and `sizing = "auto"` is added into a layout, 
-it's position and size are computed by the layout taking into account other layout elements. 
+it's position and size are computed by the layout, taking into account already present elements. 
 ```lua
 function buttons_with_url.add_to_layout( layout, element )
    if element.positioning and element.positioning == 'auto' then
