@@ -109,7 +109,7 @@ Contents:
 14. [Fonts](https://github.com/noooway/love2d_arkanoid_tutorial/wiki/Fonts)
 15. [More Sounds](https://github.com/noooway/love2d_arkanoid_tutorial/wiki/More-Sounds)
 16. [Final Screen](https://github.com/noooway/love2d_arkanoid_tutorial/wiki/Final-Screen)
-17. Packaging and Distribution ([draft](https://github.com/noooway/love2d_arkanoid_tutorial/wiki/Packaging-and-Distribution))
+17. Packaging ([draft](https://github.com/noooway/love2d_arkanoid_tutorial/wiki/Packaging))
 
 <!-- -->
 **Additional Topics:**
