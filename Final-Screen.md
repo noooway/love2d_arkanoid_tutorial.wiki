@@ -119,7 +119,7 @@ function buttons_with_url.add_to_layout( layout, element )
    if element.positioning and element.positioning == 'auto' then
       local position = layout.position
       for i, el in ipairs( layout.children ) do
-         if layout.orientation == "vertical" then                            --(*1)
+         if layout.orientation == "vertical" then                             --(*1)
             position = position + vector( 0, el.height ) + layout.default_offset 
          else
             print( "unknown layout orientation" )
@@ -135,7 +135,7 @@ function buttons_with_url.add_to_layout( layout, element )
 end
 ```
 (\*1): In GUI toolkits it is typical to have both vertical and horizontal layouts.
-For the final screen, I only use vertical layouts, so I do not define horizontal.
+For the final screen I use only vertical layouts, so I do not define horizontal.
 
 In the `draw`, `update` and `mousereleased` callbacks, a layout iterates over it's elements
 and calls an appropriate callback for each one. 
