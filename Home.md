@@ -114,7 +114,7 @@ Contents:
 <!-- -->
 **Additional Topics:**
 
-1. Spreading the Word ([draft](https://github.com/noooway/love2d_arkanoid_tutorial/wiki/Spreading-the-Word))  
+1. Minimal Marketing ([draft](https://github.com/noooway/love2d_arkanoid_tutorial/wiki/Minimal-Marketing))  
 2. Finding a Team 
 
 [Acknowledgements](https://github.com/noooway/love2d_arkanoid_tutorial/wiki/Acknowledgements)  
