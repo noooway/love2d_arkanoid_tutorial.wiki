@@ -15,7 +15,7 @@ There are several different approaches to reusing the code.
 One of the most widespread is OOP. However, I'll deliberately ignore it and
 will use a simpler approach. 
 
-To construct a button with URL, it is possible to use a constructor from the old buttons class and insert a URL manually.
+To construct a button with URL, it is possible to use a constructor from the old buttons class and insert a URL manually. For the draw method, it is also convenient to specify fonts and text align on button construction. 
 ```lua
 local buttons = require "buttons"
 
@@ -25,6 +25,8 @@ function buttons_with_url.new_button( o )
    btn = buttons.new_button( o )
    btn.url = o.url or nil
    btn.font = o.font or love.graphics.getFont()
+   btn.text_align = o.text_align or "center"
+   .....
    return( btn )
 end
 ```
@@ -44,7 +46,7 @@ function buttons_with_url.inside( single_button, pos )
 end
 ```
 
-The `draw` callback is redefined:
+The `draw` callback is redefined to use fonts and alignment specified on construction.
 ```lua
 function buttons_with_url.draw_button( single_button )
    local oldfont = love.graphics.getFont()
@@ -53,22 +55,21 @@ function buttons_with_url.draw_button( single_button )
       local r, g, b, a = love.graphics.getColor()
       love.graphics.setColor( 255, 0, 0, 100 )
       love.graphics.printf( single_button.text,
-			    single_button.position.x,
-			    single_button.position.y,
-			    single_button.width,
-			    "center" )
+                            single_button.position.x,
+                            single_button.position.y,
+                            single_button.width,
+                            single_button.text_align )
       love.graphics.setColor( r, g, b, a )
    else
       love.graphics.printf( single_button.text,
-			    single_button.position.x,
-			    single_button.position.y,
-			    single_button.width,
-			    "center" )	 
+                            single_button.position.x,
+                            single_button.position.y,
+                            single_button.width,
+                            single_button.text_align )   
    end
    love.graphics.setFont( oldfont )
 end
 ```
-
 
 To open a URL on a mouse click, `love.system.openURL` can be used. 
 The `mousereleased` callback is redefined instead of being redirected to the `buttons.mousereleased`. 
