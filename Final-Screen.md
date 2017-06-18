@@ -93,28 +93,36 @@ local gamefinished = {}
 
 .....
 
+local section_start_y = 280
+local section_width = 250
+local section_line_height = 25
+
 function gamefinished.load( prev_state, ... )
-   gamecode_button = buttons_with_url.new_button{
-      text = "Game code by noway",
-      url = "https://github.com/noooway/love2d_arkanoid_tutorial",
-      position = vector( 10, 310 ),
-      width = 260,
-      height = 30      
+   code_section = buttons_with_url.new_layout{
+      position = vector( 5, section_start_y ),
+      default_width = section_width,
+      default_height = section_line_height,
+      default_offset = vector( 0, 8 )    
    }
-   love_button = buttons_with_url.new_button{
-      text = "Love2d framework by the Love Team",
-      url = "http://love2d.org/",
-      position = vector( 10, 350 ),
-      width = 260,
-      height = 50      
-   }
-   vector_button = buttons_with_url.new_button{
-      text = "Vector library from HUMP by vrld",
-      url = "https://github.com/vrld/hump",
-      position = vector( 10, 410 ),
-      width = 260,
-      height = 80
-   }
+   buttons_with_url.add_to_layout(
+      code_section,
+      buttons_with_url.new_button{
+         text = "Game code by noway",
+         url = "https://github.com/noooway/love2d_arkanoid_tutorial",
+         font = bungee_font_links,
+         positioning = "auto",
+         sizing = "auto"
+   })
+   buttons_with_url.add_to_layout(
+      code_section,
+      buttons_with_url.new_button{
+         text = "Love2d framework by Love Team",
+         url = "http://love2d.org/",
+         positioning = "auto",
+         width = code_section.default_width,
+         height = 2 * code_section.default_height,
+         font = bungee_font_links
+   })
    .....
 end
 ```
