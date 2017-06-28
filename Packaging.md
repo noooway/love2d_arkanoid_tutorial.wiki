@@ -34,7 +34,7 @@ target: dependency1 dependency2 .....
 Typing `make target` will execute a sequence of commands `command1`, `command2` etc. 
 However, if the dependency list of the rule is not empty, make looks for rules with names `dependency1`, `dependency2` and execute commands for them first. 
 
-For the current project I use the following `Makefile`:
+For the current project the following `Makefile` is used:
 ```make
 NAME=love2d_arkanoid_tutorial
 
