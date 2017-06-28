@@ -10,7 +10,7 @@ The first method is to create a `.love` file (which is in fact just a zip archiv
 executed by the LÖVE interpreter. The second method is to bind the LÖVE interpreter together with the 
 game and to distribute a self-contained executable file.
 
-Advantage of the first approach is simplicity for the developer: `.love` file creation can be done easily.
+Advantage of the first approach is simplicity for the developer: `.love` file creation can be easily accomplished.
 Advantage of the second is simplicity for the user: there is no need to install any additional software to run your game.
 
 For this project, I'll use a simple method. 
