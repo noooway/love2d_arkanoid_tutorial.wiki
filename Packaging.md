@@ -39,6 +39,19 @@ clean:
 		rm -f *.love
 ```
 
-I don't want to go into the details of Makefile syntax. 
+There are [lots of](https://gist.github.com/isaacs/62a2d1825d04437c6f08) [tutorials](https://www.cs.swarthmore.edu/~newhall/unixhelp/howto_makefiles.html) [describing](http://mrbook.org/blog/tutorials/make/) Makefile syntax.
+In short, 
+```make
+# comment
+# (note: the <tab> in the command line is necessary for make to work) 
+target: dependency1 dependency2 .....
+      <tab> command
+
+dependency1: .....
+      <tab> .....
+```
+Typing `make target` will look for targets with names `dependency1`, `dependency2` 
+and execute commands for them. 
+
 In short, typing `make`, `make all` or `make love` will create a zip archive with all 
 the necessary files to run the game. Typing `make clean` will delete this archive. 
