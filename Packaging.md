@@ -31,10 +31,9 @@ target: dependency1 dependency2 .....
 	command2
 	.....
 ```
+To make a rule 
 Typing `make target` will execute a sequence of commands `command1`, `command2` etc. 
-look for targets with names `dependency1`, `dependency2` 
-and execute commands for them. 
-
+Make looks for targets with names `dependency1`, `dependency2` and execute commands for them. 
 
 For the current project it can be something like this:
 ```make
