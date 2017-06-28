@@ -1,18 +1,17 @@
-Before shipping your game to the public, it is necessary to get rid of the bugs, test, polish and add several game levels.
-I have settled on total number of 10.
-I won't describe details of this process but it is actually what constitutes significant part of game designer work.
+Before shipping your game to the public, it is necessary to add several game levels, get rid of the bugs, test, and polish everything. I won't describe details of this process but it is actually what constitutes significant part of game development work.
 
 <p align="center">
 <img src="https://github.com/noooway/love2d_arkanoid_tutorial/blob/master/doc/img/3-17.png" width="500"/>
 </p>
 
-After this is done, we need to distribute the game somehow.
-Love provides two possibilities.
-First one is to create a .love package (which is just a zip archive) and run it with love interpreter.
-Second one is to bind love interpreter together with your game and distibute a self-contained executable file.
+After your game reaches release quality, it is necessary to distribute it somehow.
+LÖVE provides two possibilities to package a game into a distributable form.
+The first method is to create a `.love` file (which is in fact just a zip archive), that can be
+executed by the LÖVE interpreter. The second method is to bind the LÖVE interpreter together with the 
+game and to distribute a self-contained executable file.
 
-Advantage of the first approach is simplicity for the developer.
-You don't need to worry about compilation, crosscompilation and so on. Advantage of the second is simplicity for the user. There is no need to install any additional software to run your game.
+Advantage of the first approach is simplicity for the developer: `.love` file creating can be done easily.
+Advantage of the second is simplicity for the user: there is no need to install any additional software to run your game.
  
 For commercial games you'll most certainly want the second apprach. For this project, however, I'll stick to the first one. 
 
