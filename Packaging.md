@@ -22,23 +22,6 @@ With external tools such as [love.js](https://github.com/TannerRogalsky/love.js)
 create a web-version of your game. Give it a try.
 
 If you are using GNU/Linux, a `*.love` archive creation can be done by `make` utility.
-I suggest this approach, just for sole joy of typing `make love` command. 
-
-```make
-NAME=love2d_arkanoid_tutorial
-
-all: love
-
-love:
-		zip -r ${NAME}.love *.lua \
-				fonts img levels sounds \
-				credits.txt Makefile \
-				../LICENSE ../README.md
-
-clean:
-		rm -f *.love
-```
-
 There are [lots of](https://gist.github.com/isaacs/62a2d1825d04437c6f08) [tutorials](https://www.cs.swarthmore.edu/~newhall/unixhelp/howto_makefiles.html) [describing](http://mrbook.org/blog/tutorials/make/) Makefile syntax.
 In short, 
 ```make
@@ -53,5 +36,21 @@ dependency1: .....
 Typing `make target` will look for targets with names `dependency1`, `dependency2` 
 and execute commands for them. 
 
-In short, typing `make`, `make all` or `make love` will create a zip archive with all 
-the necessary files to run the game. Typing `make clean` will delete this archive. 
+
+For the current project it can be something like this:
+```make
+NAME=love2d_arkanoid_tutorial
+
+all: love
+
+love:
+		zip -r ${NAME}.love *.lua \
+				fonts img levels sounds \
+				credits.txt Makefile \
+				../LICENSE ../README.md
+
+clean:
+		rm -f *.love
+```
+Commands `make`, `make all` or `make love` will create a zip archive with all 
+the necessary files to run the game; `make clean` will delete this archive. 
