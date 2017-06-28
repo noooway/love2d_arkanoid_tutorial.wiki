@@ -27,9 +27,9 @@ There are [lots of](https://gist.github.com/isaacs/62a2d1825d04437c6f08) [tutori
 In short, a typical entry - called rule - has the following form:
 ```make
 target: dependency1 dependency2 .....
-		command1
-		command2
-		.....
+	command1
+	command2
+	.....
 ```
 Typing `make target` will execute a sequence of commands `command1`, `command2` etc. 
 look for targets with names `dependency1`, `dependency2` 
@@ -43,13 +43,13 @@ NAME=love2d_arkanoid_tutorial
 all: love
 
 love:
-		zip -r ${NAME}.love *.lua \
-				fonts img levels sounds \
-				credits.txt Makefile \
-				../LICENSE ../README.md
+	zip -r ${NAME}.love *.lua \
+			fonts img levels sounds \
+			credits.txt Makefile \
+			../LICENSE ../README.md
 
 clean:
-		rm -f *.love
+	rm -f *.love
 ```
 Commands `make`, `make all` or `make love` will create a zip archive with all 
 the necessary files to run the game; `make clean` will delete this archive. 
