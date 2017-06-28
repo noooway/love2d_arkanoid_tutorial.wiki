@@ -13,7 +13,7 @@ game and to distribute a self-contained executable file.
 Advantage of the first approach is simplicity for the developer: `.love` file creation can be easily accomplished.
 Advantage of the second is simplicity for the user: there is no need to install any additional software to run your game.
 
-For this project, I'll use a simple method. 
+For this project, I'll use the first - simple - method. 
 For commercial games the second approach is preferable.  
 I plan to address it in one of the appendices.
 A helpful tool is [love-release](https://github.com/MisterDA/love-release), which automates distribution.
