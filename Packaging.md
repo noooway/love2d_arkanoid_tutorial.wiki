@@ -21,7 +21,7 @@ Besides, it is capable to create stand-alone executables for various platforms.
 With external tools such as [love.js](https://github.com/TannerRogalsky/love.js) it is relatively easy to 
 create a web-version of your game. Give it a try.
 
-On GNU/Linux, a `*.love` archive creation can be done by `make` utility.
+On GNU/Linux, a convenient way to create a `*.love` archive is by `make` utility.
 
 There are [lots of](https://gist.github.com/isaacs/62a2d1825d04437c6f08) [tutorials](https://www.gnu.org/software/make/manual/html_node/index.html#Top) [describing](http://mrbook.org/blog/tutorials/make/) Makefile syntax.
 In short, a typical entry - called rule - has the following form:
@@ -31,9 +31,8 @@ target: dependency1 dependency2 .....
 	command2
 	.....
 ```
-To make a rule 
 Typing `make target` will execute a sequence of commands `command1`, `command2` etc. 
-Make looks for targets with names `dependency1`, `dependency2` and execute commands for them. 
+However, if the dependency list of the rule is not empty, make looks for rules with names `dependency1`, `dependency2` and execute commands for them first. 
 
 For the current project it can be something like this:
 ```make
