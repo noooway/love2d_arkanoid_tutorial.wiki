@@ -13,7 +13,7 @@ game and to distribute a self-contained executable file.
 Advantage of the first approach is simplicity for the developer: `.love` file creation can be easily accomplished.
 Advantage of the second is simplicity for the user: there is no need to install any additional software to run your game.
 
-For this project, I'll use the first method, but for commercial games the second approach is preferable. I plan to address it in one of the appendices. A helpful tool is [love-release](https://github.com/MisterDA/love-release), which automates distribution. Besides, it is capable to create stand-alone executables for various platforms. With external tools such as [love.js](https://github.com/TannerRogalsky/love.js) it is relatively easy to 
+For this project, I'll use the first method, but for commercial games the second approach is preferable. I plan to address it in one of the appendices. A helpful tool to automate creation of `.love` packages and stand-alone executables for various platforms is [love-release](https://github.com/MisterDA/love-release). Besides, with external tools such as [love.js](https://github.com/TannerRogalsky/love.js) it is relatively easy to 
 create a web-version of your game. Give it a try.
 
 On GNU/Linux, a convenient way to create a `*.love` archive is by `make` utility.
