@@ -50,6 +50,7 @@
 17. [Packaging](https://github.com/noooway/love2d_arkanoid_tutorial/wiki/Packaging)
 
 &nbsp;&nbsp;&nbsp; Appendix D: GUI Layouts  
+&nbsp;&nbsp;&nbsp; Appendix E: Love-release and Love.js  
 
 <!-- -->
 **Additional Topics:**
