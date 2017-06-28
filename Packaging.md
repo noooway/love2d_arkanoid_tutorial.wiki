@@ -39,6 +39,6 @@ clean:
 		rm -f *.love
 ```
 
-I don't want to go into details of Makefile syntax. 
-In short, typing 'make', 'make all' or 'make love' will create a zip archive with all necessary files to run the game.
-Typing 'make clean' will delete this archive. 
+I don't want to go into the details of Makefile syntax. 
+In short, typing `make`, `make all` or `make love` will create a zip archive with all 
+the necessary files to run the game. Typing `make clean` will delete this archive. 
