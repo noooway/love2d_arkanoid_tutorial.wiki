@@ -32,7 +32,8 @@ target: dependency1 dependency2 .....
 	.....
 ```
 Typing `make target` will execute a sequence of commands `command1`, `command2` etc. 
-However, if the dependency list of the rule is not empty, make looks for rules with names `dependency1`, `dependency2` and execute commands for them first. 
+However, since the dependency list of the rule is not empty, Make will first look for rules 
+with names `dependency1`, `dependency2` and execute them.
 
 For the current project the following `Makefile` is used:
 ```make
