@@ -21,7 +21,8 @@ Besides, it is capable to create stand-alone executables for various platforms.
 With external tools such as [love.js](https://github.com/TannerRogalsky/love.js) it is relatively easy to 
 create a web-version of your game. Give it a try.
 
-If you are using GNU/Linux, a `*.love` archive creation can be done by `make` utility.
+On GNU/Linux, a `*.love` archive creation can be done by `make` utility.
+
 There are [lots of](https://gist.github.com/isaacs/62a2d1825d04437c6f08) [tutorials](https://www.cs.swarthmore.edu/~newhall/unixhelp/howto_makefiles.html) [describing](http://mrbook.org/blog/tutorials/make/) Makefile syntax.
 In short, 
 ```make
