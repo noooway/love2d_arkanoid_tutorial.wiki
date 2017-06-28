@@ -23,7 +23,7 @@ create a web-version of your game. Give it a try.
 
 On GNU/Linux, a `*.love` archive creation can be done by `make` utility.
 
-There are [lots of](https://gist.github.com/isaacs/62a2d1825d04437c6f08) [tutorials](https://www.cs.swarthmore.edu/~newhall/unixhelp/howto_makefiles.html) [describing](http://mrbook.org/blog/tutorials/make/) Makefile syntax.
+There are [lots of](https://gist.github.com/isaacs/62a2d1825d04437c6f08) [tutorials](https://www.gnu.org/software/make/manual/html_node/index.html#Top) [describing](http://mrbook.org/blog/tutorials/make/) Makefile syntax.
 In short, a typical entry - called rule - has the following form:
 ```make
 target: dependency1 dependency2 .....
