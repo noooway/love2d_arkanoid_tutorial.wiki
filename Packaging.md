@@ -10,18 +10,19 @@ The first method is to create a `.love` file (which is in fact just a zip archiv
 executed by the LÖVE interpreter. The second method is to bind the LÖVE interpreter together with the 
 game and to distribute a self-contained executable file.
 
-Advantage of the first approach is simplicity for the developer: `.love` file creating can be done easily.
+Advantage of the first approach is simplicity for the developer: `.love` file creation can be done easily.
 Advantage of the second is simplicity for the user: there is no need to install any additional software to run your game.
- 
-For commercial games you'll most certainly want the second apprach. For this project, however, I'll stick to the first one. 
 
+For this project, I'll use a simple method. 
+For commercial games the second approach is preferable.  
+I plan to address it in one of the appendices.
 A helpful tool is [love-release](https://github.com/MisterDA/love-release), which automates distribution.
 Besides, it is capable to create stand-alone executables for various platforms.
 With external tools such as [love.js](https://github.com/TannerRogalsky/love.js) it is relatively easy to 
 create a web-version of your game. Give it a try.
 
-If you are using Linux, creating an *.love archive can be done by Makefile.
-I suggest this approach, just for sole joy of typing 'make love' command. 
+If you are using GNU/Linux, a `*.love` archive creation can be done by `make` utility.
+I suggest this approach, just for sole joy of typing `make love` command. 
 
 ```make
 NAME=love2d_arkanoid_tutorial
@@ -41,6 +42,3 @@ clean:
 I don't want to go into details of Makefile syntax. 
 In short, typing 'make', 'make all' or 'make love' will create a zip archive with all necessary files to run the game.
 Typing 'make clean' will delete this archive. 
-
-
-
