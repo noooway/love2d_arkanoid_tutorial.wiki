@@ -24,3 +24,7 @@ Thanks to [Ivan, zorg, pgimeno, airstruck, Positive07, Germanunkol from LÖVE fo
 Special thanks to Ivan, whose advice and suggestions have significantly influenced the content of the tutorial.
 
 Appendix A: Storing Levels as Strings [suggested and largely implemented](https://love2d.org/forums/viewtopic.php?f=14&t=83240&start=50#p211310) by airstruck. 
+
+Thanks to github [watchers](https://github.com/noooway/love2d_arkanoid_tutorial/watchers) and 
+[stargazers](https://github.com/noooway/love2d_arkanoid_tutorial/stargazers) for interest and support.
+Thats is really important. 
