@@ -8,7 +8,7 @@ Here are several screenshots from various stages of the development process:
 <a href="https://github.com/noooway/love2d_arkanoid_tutorial/wiki/Add-New-Ball-Bonus"><img src="https://github.com/noooway/love2d_arkanoid_tutorial/blob/master/doc/img/3-07.png" width="300"/></a>
 <a href="https://github.com/noooway/love2d_arkanoid_tutorial/wiki/Wall-Tiles"><img src="https://github.com/noooway/love2d_arkanoid_tutorial/blob/master/doc/img/3-11.png" width="300"/></a>
 <br>
-<a href="https://github.com/noooway/love2d_arkanoid_tutorial/wiki/Packaging-and-Distribution"><img src="https://github.com/noooway/love2d_arkanoid_tutorial/blob/master/doc/img/3-17.png" width="300"/></a>
+<a href="https://github.com/noooway/love2d_arkanoid_tutorial/wiki/Packaging"><img src="https://github.com/noooway/love2d_arkanoid_tutorial/blob/master/doc/img/3-17.png" width="300"/></a>
 </p>
 
 The intended audience are people, who have basic programming experience, but have
