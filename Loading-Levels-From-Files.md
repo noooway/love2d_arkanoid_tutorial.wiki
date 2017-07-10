@@ -98,19 +98,19 @@ function bricks.draw_brick( single_brick )
                             single_brick.width,
                             single_brick.height )
    local r, g, b, a = love.graphics.getColor( )
-   if single_brick.bricktype == 1 then
+   if single_brick.bricktype == 1 then                 --(*1)
       love.graphics.setColor( 255, 0, 0, 100 )
    elseif single_brick.bricktype == 2 then
       love.graphics.setColor( 0, 255, 0, 100 )
    elseif single_brick.bricktype == 3 then
       love.graphics.setColor( 0, 0, 255, 100 )
    end
-   love.graphics.rectangle( 'fill',
+   love.graphics.rectangle( 'fill',                    --(*2)
                             single_brick.position.x,
                             single_brick.position.y,
                             single_brick.width,
                             single_brick.height )
-   love.graphics.setColor( r, g, b, a )
+   love.graphics.setColor( r, g, b, a )                --(*3)
 end
 ```
 (\*1): choose drawing color for the brick.  
