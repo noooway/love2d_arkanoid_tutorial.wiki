@@ -1,10 +1,10 @@
-Before shipping your game to the public, it is necessary to add several game levels, get rid of the bugs, test and polish everything. I won't describe details of this process but it is actually what constitutes significant part of game development work.
+Before shipping the game to the public, it is necessary to add several game levels, get rid of the bugs, test and polish everything. I won't describe details of this process but it is actually what constitutes significant part of game development work.
 
 <p align="center">
 <img src="https://github.com/noooway/love2d_arkanoid_tutorial/blob/master/doc/img/3-17.png" width="500"/>
 </p>
 
-After your game reaches release quality, it is necessary to package it into distributable form.
+When the game reaches release quality, it is necessary to package it into distributable form.
 LÖVE provides two possibilities for this.
 The first method is to create a `.love` file (which is in fact just a zip archive), that can be
 executed by the LÖVE interpreter. The second method is to bind the LÖVE interpreter together with the 
