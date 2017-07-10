@@ -1,5 +1,5 @@
 **Current Goals**  
-1. Make a small but well-polished game;
+1. Make a small but well-polished game;  
 1.1. Update graphics and sound: team up with/commission artist and sound designer.    
 2. Restructure the 3rd chapter of the tutorial into a series of "Additional topics".
 3. Move current contents of the Chapter3 into Appendix: Step-by-Step Making of Arkanoid.
