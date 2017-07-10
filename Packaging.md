@@ -4,7 +4,7 @@ Before shipping the game to the public, it is necessary to add several game leve
 <img src="https://github.com/noooway/love2d_arkanoid_tutorial/blob/master/doc/img/3-17.png" width="500"/>
 </p>
 
-When the game reaches release quality, it is necessary to package it into distributable form.
+When the game is ready for release, it is necessary to package it into distributable form.
 LÖVE provides two possibilities for this.
 The first method is to create a `.love` file (which is in fact just a zip archive), that can be
 executed by the LÖVE interpreter. The second method is to bind the LÖVE interpreter together with the 
