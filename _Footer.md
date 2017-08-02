@@ -1,2 +1,2 @@
 Feedback is crucial to improve this tutorial!  
-If you have any questions, critique, suggestions or just other random ideas, please [let me know](https://github.com/noooway/love2d_arkanoid_tutorial/issues).
+If you have any questions, critique, suggestions or just any other random ideas, please [let me know](https://github.com/noooway/love2d_arkanoid_tutorial/issues).
