@@ -28,7 +28,6 @@ is to fill it with the details.
 **Chapter 3** proceeds to add functionality to achieve a full-featured game. 
 While the first two chapters are rather general, material in this chapter is mostly 
 specific for Arkanoid-type games.
-*Warning: the code for this chapter is in a working state, but requires some minor corrections.*
 
 **Appendices** - which are not written yet :) - demonstrate some additional topics, such as how to use environments to 
 define Lua modules, classes, and so on.
