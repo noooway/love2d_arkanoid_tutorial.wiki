@@ -5,7 +5,7 @@ This task includes promoting, selling, distributing and providing support.
 *Github Traffic screenshot*
 
 Of course, good marketing requires time and skill, just as good sound effects, good graphics and code do.
-Publishers are doing this kind of work professionally.
+Publishers do this kind of work professionally.
 On the other hand, there are a number of things that can be done by a single person for a hobby project. 
 Such things do not require much effort and they are enough to understand the basic ideas of marketing process.
 
