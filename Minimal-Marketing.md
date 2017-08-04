@@ -1,5 +1,6 @@
 In game development, making a game is only quarter of the work.
-You also have to promote, sell, distribute and provide support. 
+At least, you also have to find players for it. 
+This task includes promoting, selling, distributing and providing support. 
 
 *Github Traffic screenshot*
 
