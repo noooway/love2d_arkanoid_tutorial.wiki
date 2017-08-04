@@ -1,6 +1,6 @@
 In game development, making a game is only a quarter of work.
-At least, you also have to find players for it. 
-This task includes promoting, selling, distributing and providing support. 
+At the very least, you also have to find players for it.
+This is what traditionally called marketing. 
 
 *Github Traffic screenshot*
 
@@ -209,6 +209,8 @@ The way your web-site looks, the way you handle your fans and haters
 Obviously, if the experience is positive, they are more likely to 
 continue to interact with you and recommend you to others. 
 Which brings you more customers in the long term run.
+
+This task includes promoting, selling, distributing and providing support. 
 
 ---
 
