@@ -27,41 +27,41 @@ For practical means it seems more convenient to reformulate these questions in t
 2. How can I contact the maximum number of people in each community?
 3. How to persuade members of the community to give my project a try?
 
-First of all, there is Love2D community.
+First of all, there is *Love2D* community.
 It seems that Love2D forum + reddit + twitter allow to achieve a decent coverage.
-Love2D is a part of a larger GameDev community. 
-GameDev is very broad and it is convenient to subdivide it into a number of smaller subcommunities.
+Love2D is a part of a larger *GameDev* community. 
+*GameDev* is very broad and it is convenient to subdivide it into a number of smaller subcommunities.
 
-First of all, there is Lua GameDev, represented mostly by Lua-based engines. 
+First of all, there is *Lua GameDev*, represented mostly by Lua-based engines. 
 
-Then, there is indie-gamedev community.
+Then, there is *indie-gamedev* community.
 Apart from gamejolt and itch, http://forums.indiegamer.com/ is probably another related resource.
 
-Since Love runs on mobile and web, it is also possible to consider mobile- and web-gamedev communities.
+Since Love runs on mobile and web, it is also possible to consider *mobile-* and *web-gamedev* communities.
 Unfortunately, both are terra incognita for me.
 
-Another small subset is the open source gamedev (opengameart, freegamedev).
+Another small subset is the *open source gamedev* (opengameart, freegamedev).
 
-After that, there is General GameDev community, represented by such resources as gamedev.net, TIGSource (thanks, Santos).
+After that, there is *General GameDev* community, represented by such resources as gamedev.net, TIGSource (thanks, Santos).
 
-Then, there is General developers community.
+Then, there is *General developers* community.
 Again, it is very large and should be subdivided.
-The most obvious criterion is programming language, so Lua community should be targeted in the first place.
-Much to my surprise, it seems that among the people, who have starred the repository on the github, there are more JavaScript coders, than Lua coders. This might indicate, that JavaScript community also might be considered.
+The most obvious criterion is programming language, so *Lua* community should be targeted in the first place.
+Much to my surprise, it seems that among the people, who have starred the repository on the github, there are more JavaScript coders, than Lua coders. This might indicate, that *JavaScript* community also might be considered.
 
-After that, there is Players community (gamespot & co ).
+After that, there is *Players* community (gamespot & co ).
 It can be subdivided by a number of criteria (mobile/desktop, girls/boys, teenagers/adults, etc.).
-The problem is, players are mostly interested in finished games, so they should not be top priority for the tutorial.
+The problem is, players are mostly interested in finished games.
 
-Next, there is general IT community (slashdot, etc ).
-Inside it, general open-source community (opensouce.com ?) might be considered separately.
+Next, there is *general IT* community (slashdot, etc ).
+Inside it, *general open-source* community (opensouce.com ?) might be considered separately.
 The chances, of course, are not very bright.
 
-Finally, there are other people.
+Finally, there are *other people*.
 What remains for them, are project website and various social networks.
 ( Of course, website and social networks are useful on their own, in case somebody decides to contact you ).
 
-Below is a bunch of cites and forums, where you can announce your newly-created game.
+Keeping that in mind, below is a bunch of cites and forums, where you can announce your newly-created game.
 Look for amount of Views/Comments/Likes to see, which of them have most active community.
 
 A general advice:
@@ -70,7 +70,7 @@ If possible, provide a link to the source code.
 If you post an announcement on a forum, the topic will become obsolete very soon, unless you bump
 it regularly -- be prepared to write (or prepare in advance) a sequence of updates to post roughly once a week.
 
-####Love2d-devoted resources:
+### Love2d-devoted resources:
 That's where most active audience can be found:
 
 1) [Love forums](https://love2d.org/forums/)  
@@ -94,7 +94,7 @@ Also, don't forget local LÖVE-devoted resources:
 5) Vk ( popular russian social network )  
 [Разработка игр в LÖVE (LOVE2D, LOVE)](https://vk.com/club61441078)
 
-####Forums of other Lua-based game engines:
+### Forums of other Lua-based game engines:
 Show these lost souls the power of LÖVE.  
 Most frequently, the following surface up: [Corona](https://forums.coronalabs.com/),
 [Gideros](http://giderosmobile.com/forum/), [MOAI](http://getmoai.com/forums/),
@@ -102,7 +102,7 @@ Most frequently, the following surface up: [Corona](https://forums.coronalabs.co
 Here is a more [comprehensive list](http://stackoverflow.com/questions/5053134/what-is-a-good-game-engine-that-uses-lua).
 
 
-####General social networks:
+### General social networks:
 Make sure to post announces of your game at least on your personal pages.
 Also, it is nice to get your game to some game-devoted publics, such as: [list-of-groups]
 
@@ -110,11 +110,11 @@ Also, it is nice to get your game to some game-devoted publics, such as: [list-o
 In Facebook, announce it on your personal page and also create a personal
 page for the project.
 
-####Video blogs:
+### Video blogs:
 Make sure to create a short video for youtube. 
 Also consider popular streaming platforms: twitch. 
 
-####If your game is opensource:
+### If your game is opensource:
 The world of opensource gaming is a barren desert ( with a couple of rare oases ). Any drop of liquid counts.
 The most active community used to be found at OGA and FreeGameDev. 
 
@@ -122,7 +122,7 @@ The most active community used to be found at OGA and FreeGameDev.
 
 2) [FreeGameDev](http://forum.freegamedev.net/)
 
-####Game Development Forums (international and local):  
+### Game Development Forums (international and local):  
 Usually they have project showcase for indie or beginner's.
 
 1) [Reddit gamedev](https://www.reddit.com/r/gamedev/)
@@ -147,12 +147,12 @@ Local (in russian):
 3) [make-games](http://make-games.ru/forum/)
 Not very active, but you won't lose much posting an announcement...
 
-####GameJams
+### GameJams
 It won't hurt if you participate. Some of them have forums, where you can announce your game.
 
 1) [Ludum Dare](http://ludumdare.com/compo/)
 
-####Digital game distribution platforms:
+### Digital game distribution platforms:
 
 1) Steam.
 It seems, that forums lack any special topics for developers. 
@@ -169,7 +169,7 @@ This is probably more suitable for finished projects.
 
 4) Desura.
 
-####General IT- and Gaming-Devoted Communities.
+### General IT- and Gaming-Devoted Communities.
 
 International: Gamespot, Slashdot, IGN, etc.  
 Hundreds of them. Sometimes they have a forum, where you can announce your creation.
@@ -177,7 +177,7 @@ Hundreds of them. Sometimes they have a forum, where you can announce your creat
 Local: linux.org.ru, habr
 The first one is devoted to open-source and GNU/Linux software, another is a blog platfrom for IT specialists:
 
-####If your game runs on mobile devices:
+### If your game runs on mobile devices:
 Mobile gaming is wast and another topic in it's own.
 Also, a couple of mobile-games devoted forums:
 
