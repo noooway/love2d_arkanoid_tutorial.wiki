@@ -1,4 +1,4 @@
-In game development, making a game is only quarter of the work.
+In game development, making a game is only a quarter of work.
 At least, you also have to find players for it. 
 This task includes promoting, selling, distributing and providing support. 
 
