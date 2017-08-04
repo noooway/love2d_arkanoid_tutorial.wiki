@@ -138,3 +138,59 @@ Make sure to get to markets.
 
 Запостить сюда скриншоты с гитхаб-трафика. До и после. 
 И количество посещений на каждом форуме за 3 недели. 
+
+### Copypaste from discussion on Love2d forum.
+https://love2d.org/forums/viewtopic.php?t=83426
+
+
+I believe, targeting well-defined audience is one of the rules of the marketing. After all, marketing is all about 3 questions:
+1) Who might be interested in my project?
+2) How can I reach them?
+3) How should I talk to them?
+I can speculate that the target audience for my project are beginner programmers interested in game dev.
+The problem is, where to find them?
+
+For practical means it seems more convenient to reformulate these questions in terms of "communities".
+1) Which communities might be interested in my project?
+2) How can I contact the maximum number of people in each community?
+3) How to persuade members of the community to give my project a try?
+The idea of communities was implicit in my initial list, but, i think, it deserves to be made explicit and emphasized.
+
+First of all, there is Love2D community.
+It seems that this forum + reddit + links given by Peterrust (thanks) allow to achieve a decent coverage.
+(I'm a bit surprised, that Love2d is almost absent on social networks).
+
+Love2D is a part of a larger GameDev community.
+GameDev is very broad and it is convenient to subdivide it into a number of smaller subcommunities.
+
+First of all, there is Lua GameDev, represented mostly by Lua-based engines.
+Peterrust has given a good advice on how to approach them:
+
+    Before posting on Corona & other non-LOVE game engine forums, it'd probably be good to verify that their API is similar to LOVE's (at least in terms of low-level vs high-level) -- otherwise (if it's a real high-level game engine API) then much of the lua code may not be useful. It would be especially useful if you mentioned the parts of the code/tutorial that would be most relevant to people using that engine, and the parts that would likely need to be changed/modified to work with their engine. The more specific & helpful you make the announcement to that community, the better-received it will be and the less it will be (and be perceived as) spam.
+
+Then, there is indie-gamedev community.
+Apart from gamejolt and itch, http://forums.indiegamer.com/ is probably another related resource.
+
+Since Love runs on mobile and web, it is also possible to consider mobile- and web-gamedev communities.
+Unfortunately, both are terra incognita for me.
+
+Another small subset is the open source gamedev (opengameart, freegamedev).
+
+After that, there is General GameDev community, represented by such resources as gamedev.net, TIGSource (thanks, Santos).
+
+Then, there is General developers community.
+Again, it is very large and should be subdivided.
+The most obvious criterion is programming language, so Lua community should be targeted in the first place.
+Much to my surprise, it seems that among the people, who have starred the repository on the github, there are more JavaScript coders, than Lua coders. This might indicate, that JavaScript community also might be considered.
+
+After that, there is Players community (gamespot & co ).
+It can be subdivided by a number of criteria (mobile/desktop, girls/boys, teenagers/adults, etc.).
+The problem is, players are mostly interested in finished games, so they should not be top priority for the tutorial.
+
+Next, there is general IT community (slashdot, etc ).
+Inside it, general open-source community (opensouce.com ?) might be considered separately.
+The chances, of course, are not very bright.
+
+Finally, there are other people.
+What remains for them, are project website and various social networks.
+( Of course, website and social networks are useful on their own, in case somebody decides to contact you ).
