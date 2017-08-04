@@ -1,26 +1,42 @@
-### Announcing your game:
-To some extend, this work should be done by your publisher.
-However, for a hobby project some things have to be done manually.
-Publisher are doing this kind of work professionally.
-However, some basic things can be done manually.
+In game development, making a game is only quarter of the work.
+You also have to promote, sell, distribute and provide support. 
+
+*Github Traffic screenshot*
+
+Of course, good marketing requires time and skill, just as good sound effects, good graphics and code do.
+Publishers are doing this kind of work professionally.
+On the other hand, there are a number of things that can be done by a single person for a hobby project. 
+Such things do not require much effort and they are enough to understand the basic ideas of marketing process.
+
+Targeting well-defined audience is one of the rules of the marketing.
+After all, a game for a 6-years old girl should be quite different in all 
+it's aspects from a game for a 16-years old teenager. 
+Ideally, you should decide on your target audience during initial game design process and 
+constantly keep it mind, adjusting as necessary, during the development. 
+
+At the very least, you should be able to clearly answer the following questions:
+
+1. Who might be interested in my project?
+2. How can I reach them?
+3. How should I talk to them?
+
+For practical means it seems more convenient to reformulate these questions in terms of "communities".
+
+1. Which communities might be interested in my project?
+2. How can I contact the maximum number of people in each community?
+3. How to persuade members of the community to give my project a try?
+
+First of all, there is Love2D community.
+It seems that Love2D forum + reddit + twitter allow to achieve a decent coverage.
+
 Below is a bunch of cites and forums, where you can announce your newly-created game.
 Look for amount of Views/Comments/Likes to see, which of them have most active community.
 
-Making a product is only quarter of the work.
-You also have to distribute it and provide support. 
-
-It is twofold.
-First, it can provide a feedback for your game, which would allow you to improve it.
-Second, it allows to increase Love community. More interesting projects and more buzz in forums
-will attract greater number of people to Love. Which means bigger community.
-Which, in turn, results in better support, more libraries, more interesting projects. 
-
 A general advice:
 Post a couple of screenshots and a gameplay video.
-If possible, provide link to source code. 
+If possible, provide a link to the source code. 
 If you post an announcement on a forum, the topic will become obsolete very soon, unless you bump
 it regularly -- be prepared to write (or prepare in advance) a sequence of updates to post roughly once a week.
-
 
 ####Love2d-devoted resources:
 That's where most active audience can be found:
@@ -143,22 +159,9 @@ Make sure to get to markets.
 https://love2d.org/forums/viewtopic.php?t=83426
 
 
-I believe, targeting well-defined audience is one of the rules of the marketing. After all, marketing is all about 3 questions:
-1) Who might be interested in my project?
-2) How can I reach them?
-3) How should I talk to them?
-I can speculate that the target audience for my project are beginner programmers interested in game dev.
-The problem is, where to find them?
 
-For practical means it seems more convenient to reformulate these questions in terms of "communities".
-1) Which communities might be interested in my project?
-2) How can I contact the maximum number of people in each community?
-3) How to persuade members of the community to give my project a try?
-The idea of communities was implicit in my initial list, but, i think, it deserves to be made explicit and emphasized.
 
-First of all, there is Love2D community.
-It seems that this forum + reddit + links given by Peterrust (thanks) allow to achieve a decent coverage.
-(I'm a bit surprised, that Love2d is almost absent on social networks).
+
 
 Love2D is a part of a larger GameDev community.
 GameDev is very broad and it is convenient to subdivide it into a number of smaller subcommunities.
@@ -194,3 +197,22 @@ The chances, of course, are not very bright.
 Finally, there are other people.
 What remains for them, are project website and various social networks.
 ( Of course, website and social networks are useful on their own, in case somebody decides to contact you ).
+
+
+### Broader perspective on marketing
+
+Modern marketing is not limited to finding a audience for your project.
+It is more about building a positive user experience. 
+The way your web-site looks, the way you handle your fans and haters
+ - all of this contributes to the experience people get from interaction with you. 
+Obviously, if the experience is positive, they are more likely to 
+continue to interact with you and recommend you to others. 
+Which brings you more customers in the long term run.
+
+---
+
+It is twofold.
+First, it can provide a feedback for your game, which would allow you to improve it.
+Second, it allows to increase Love community. More interesting projects and more buzz in forums
+will attract greater number of people to Love. Which means bigger community.
+Which, in turn, results in better support, more libraries, more interesting projects. 
