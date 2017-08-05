@@ -49,8 +49,15 @@ So, apart from deciding on your target audience it is also important to decide
 who is certainly not your audience and stop wasting time and energy on them.
 It is not possible to be nice for everyone. 
 
+A general advice:
+Post a couple of screenshots and a gameplay video.
+If possible, provide a working build of your game. 
+If you post an announcement on a forum, the topic will become obsolete very soon, unless you bump
+it regularly -- be prepared to write (or prepare in advance) a sequence of updates to post roughly once a week.
 
-
+### List of cites and forums, where you can announce your newly-created game
+Keeping that in mind, below is a bunch of cites and forums, where you can announce your newly-created game.
+Look for amount of Views/Comments/Likes to see, which of them have most active community.
 
 So, going back to our example, first of all, there is **Love2D** community.
 It seems that Love2D forum + reddit + twitter allow to achieve a decent coverage.
@@ -85,15 +92,6 @@ The chances, of course, are not very bright.
 Finally, there are **other people**.
 What remains for them, are project website and various social networks.
 ( Of course, website and social networks are useful on their own, in case somebody decides to contact you ).
-
-Keeping that in mind, below is a bunch of cites and forums, where you can announce your newly-created game.
-Look for amount of Views/Comments/Likes to see, which of them have most active community.
-
-A general advice:
-Post a couple of screenshots and a gameplay video.
-If possible, provide a working build of your game. 
-If you post an announcement on a forum, the topic will become obsolete very soon, unless you bump
-it regularly -- be prepared to write (or prepare in advance) a sequence of updates to post roughly once a week.
 
 #### Love2d-devoted resources:
 That's where most active audience can be found:
