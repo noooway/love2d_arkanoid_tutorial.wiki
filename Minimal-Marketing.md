@@ -18,8 +18,8 @@ constantly keep it mind, adjusting as necessary either design or the audience, d
 At the very least, you should be able to clearly answer the following questions:
 
 1. Who might be interested in my project?
-2. How can I reach them?
-3. How should I talk to them?
+2. How to reach them?
+3. How to talk to them?
 
 People with common interests tend to group in communities. 
 So, for practical means it seems more convenient to reformulate the above questions in the following way:
