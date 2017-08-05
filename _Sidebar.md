@@ -11,6 +11,7 @@
 5. [Levels](https://github.com/noooway/love2d_arkanoid_tutorial/wiki/Levels)  
 
 &nbsp;&nbsp;&nbsp; Appendix A: [Storing Levels as Strings](https://github.com/noooway/love2d_arkanoid_tutorial/wiki/Storing-Levels-as-Strings)  
+&nbsp;&nbsp;&nbsp; Appendix B: Optimized Collision Detection ([draft](https://github.com/noooway/love2d_arkanoid_tutorial/wiki/Optimized-Collision-Detection))  
 <!-- -->
 
 **Chapter 2: General Code Structure**  
