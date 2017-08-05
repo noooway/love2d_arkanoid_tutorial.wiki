@@ -22,6 +22,11 @@ At the very least, you should be able to clearly answer the following questions:
 3. How should I talk to them?
 
 People with common interests tend to group in communities. 
+So, for practical means it seems more convenient to reformulate the above questions in the following way:
+
+1. Which communities might be interested in my project?
+2. How can I contact the maximum number of people in each community?
+3. How to persuade members of the community to give my project a try?
 
 Typically, a community has several places where it gathers - a web sites it's members frequently visit, 
 a forum, pages in several social networks, an email list. Besides, real-life meetings are sometimes organized. 
@@ -36,14 +41,6 @@ Typically that happens when you do not align with their interests.
 So, apart from deciding on your target audience it is also important to decide 
 who is certainly not your audience. And stop wasting time and energy on them.
 It is not possible to be nice for everyone. 
-
-So, for practical means it seems more convenient to reformulate the above questions in the following way:
-
-1. Which communities might be interested in my project?
-2. How can I contact the maximum number of people in each community?
-3. How to persuade members of the community to give my project a try?
-
-
 
 
 
