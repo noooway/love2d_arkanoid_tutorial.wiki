@@ -15,3 +15,27 @@ function collisions.check_rectangles_overlap( a, b )
    return overlap, shift_b_x, shift_b_y
 end
 ```
+
+This allows to avoid creating intermediate tables:
+```lua
+function collisions.ball_platform_collision( ball, platform )
+   local overlap, shift_ball_x, shift_ball_y
+   overlap, shift_ball_x, shift_ball_y =
+      collisions.check_rectangles_overlap( platform, ball )   
+   if overlap then
+      ball.rebound( shift_ball_x, shift_ball_y )
+   end      
+end
+
+function collisions.ball_walls_collision( ball, walls )
+   local overlap, shift_ball_x, shift_ball_y
+   for _, wall in pairs( walls.current_level_walls ) do
+      overlap, shift_ball_x, shift_ball_y =
+      	 collisions.check_rectangles_overlap( wall, ball )
+      if overlap then
+	 ball.rebound( shift_ball_x, shift_ball_y )
+      end
+   end
+end
+```
+and so on.
