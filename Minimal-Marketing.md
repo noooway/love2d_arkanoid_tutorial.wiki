@@ -27,6 +27,9 @@ For practical means it seems more convenient to reformulate these questions in t
 2. How can I contact the maximum number of people in each community?
 3. How to persuade members of the community to give my project a try?
 
+Typically, a community has several places where it gathers - most commonly a forum, 
+pages in several social networks, an email list. Besides, real-life meetings are sometimes organized. 
+
 First of all, there is **Love2D** community.
 It seems that Love2D forum + reddit + twitter allow to achieve a decent coverage.
 Love2D is a part of a larger **GameDev** community. 
