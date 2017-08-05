@@ -39,7 +39,6 @@ Besides, there is [`strict.lua`](http://metalua.luaforge.net/src/lib/strict.lua.
 local print = print              --(*1)
 
 local stricter_greetings = {}
-
 _ENV = nil                       --(*2)
 
 local hello_message = "Hello from Greetings module."
