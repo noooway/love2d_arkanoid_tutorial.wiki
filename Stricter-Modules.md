@@ -31,8 +31,6 @@ end
 return greetings --(*2)
 ``` 
 
-This only one possible way to handle this problem. Other approaches are available.
-Besides, there is [`strict.lua`](http://metalua.luaforge.net/src/lib/strict.lua.html) module serving similar purposes.
 
 
 ```lua
@@ -71,3 +69,7 @@ Any attempt to read from the global environment also will result in error.
 In Lua 5.1 `setfenv` function is used instead of manipulations with `_ENV` variable.   
 (\*3): `mess` is not declared `local`, so in Lua 5.3 it will result in error. In older Lua it will be defined
 in a separate table. 
+
+
+This is one possible approach to create modules in Lua.
+Besides, there is [`strict.lua`](http://metalua.luaforge.net/src/lib/strict.lua.html) module serving similar purposes.
