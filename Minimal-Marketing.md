@@ -29,13 +29,12 @@ So, for practical means it seems more convenient to reformulate the above questi
 3. How to persuade members of the community to give my project a try?
 
 Typically, a community has several places where it gathers - web sites it's members frequently visit, 
-dedicated forums, pages in various social networks, an email list. 
-Besides, real-life meetings are sometimes organized. 
-You task, of course, is to establish a presence on every such place (without being perceived as spammer). 
+dedicated forums, pages in various social networks, an email list; real-life meetings may be organized. 
+You task, of course, is to establish a presence on every such place (without being perceived as a spammer). 
 
 A community typically has several prominent members or leaders, that can influence opinion of other members.
 A good strategy is to identify such members and win their trust and support.
-A retwit or repost from someone with several thousand followers can bring a lot of new members to you.
+A recommendation, retwit or repost from someone with several thousand followers can bring a lot of new members to you.
 
 Each community responds to different triggers. 
 While a fellow programmer might be interested what libraries you have used in your code, 
