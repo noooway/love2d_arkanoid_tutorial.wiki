@@ -21,7 +21,7 @@ At the very least, you should be able to clearly answer the following questions:
 2. How can I reach them?
 3. How should I talk to them?
 
-For practical means it seems more convenient to reformulate these questions in terms of "communities".
+So, practical means it seems more convenient to reformulate these questions in terms of "communities".
 
 1. Which communities might be interested in my project?
 2. How can I contact the maximum number of people in each community?
@@ -29,6 +29,14 @@ For practical means it seems more convenient to reformulate these questions in t
 
 Typically, a community has several places where it gathers - most commonly a forum, 
 pages in several social networks, an email list. Besides, real-life meetings are sometimes organized. 
+
+Each community responds to different triggers. 
+While a fellow programmer might be interested what libraries you have used in your code, 
+there is certainly no use to preach this to end player. 
+
+Apart from deciding on your target audience it is also important to decide 
+who is certainly not your audience. And stop wasting time and energy on them.
+It is not possible to be nice for everyone. 
 
 First of all, there is **Love2D** community.
 It seems that Love2D forum + reddit + twitter allow to achieve a decent coverage.
