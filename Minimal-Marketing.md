@@ -66,7 +66,7 @@ Look for amount of Views/Comments/Likes to see, which of them have most active c
 
 A general advice:
 Post a couple of screenshots and a gameplay video.
-If possible, provide a link to the source code. 
+If possible, provide a working build of your game. 
 If you post an announcement on a forum, the topic will become obsolete very soon, unless you bump
 it regularly -- be prepared to write (or prepare in advance) a sequence of updates to post roughly once a week.
 
