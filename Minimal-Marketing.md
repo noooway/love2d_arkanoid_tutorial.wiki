@@ -55,7 +55,7 @@ If possible, provide a working build of your game.
 If you post an announcement on a forum, the topic will become obsolete very soon, unless you bump
 it regularly -- be prepared to write (or prepare in advance) a sequence of updates to post roughly once a week.
 
-### List of cites and forums, where you can announce your newly-created game
+### List of cites and forums, where to announce newly-created game
 Keeping that in mind, below is a bunch of cites and forums, where you can announce your newly-created game.
 Look for amount of Views/Comments/Likes to see, which of them have most active community.
 
