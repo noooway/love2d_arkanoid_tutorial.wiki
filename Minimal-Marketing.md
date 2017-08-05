@@ -9,7 +9,7 @@ Publishers do this kind of work professionally.
 On the other hand, there are a number of things that can be done by a single person for a hobby project. 
 Such things do not require much effort and they are enough to understand the basic ideas of marketing process.
 
-Targeting well-defined audience is one of the rules of the marketing.
+Targeting well-defined audience is one of the key rules of the marketing.
 After all, a game for a 6-years old girl should be quite different in all 
 it's aspects - visual, story, etc - from a game for a 16-years old teenager. 
 Ideally, you should decide on your target audience during initial game design process and 
@@ -194,17 +194,14 @@ Peterrust has given a good advice on how to approach them:
 
     Before posting on Corona & other non-LOVE game engine forums, it'd probably be good to verify that their API is similar to LOVE's (at least in terms of low-level vs high-level) -- otherwise (if it's a real high-level game engine API) then much of the lua code may not be useful. It would be especially useful if you mentioned the parts of the code/tutorial that would be most relevant to people using that engine, and the parts that would likely need to be changed/modified to work with their engine. The more specific & helpful you make the announcement to that community, the better-received it will be and the less it will be (and be perceived as) spam.
 
-### Broader perspective on marketing
-
-Modern marketing is not limited to finding a audience for your project.
-It is more about building a positive user experience. 
-The way your web-site looks, the way you handle your fans and haters
- - all of this contributes to the experience people get from interaction with you. 
-Obviously, if the experience is positive, they are more likely to 
-continue to interact with you and recommend you to others. 
+Modern marketing is not limited to finding audience for your project.
+It is more about building a relationship with people by providing positive user experience. 
+The way your web-site looks (even, whether you have one or not), 
+the way you respond to comments on Facebook, your photos from Instagram account - 
+all of this contributes to the experience people get from interaction with you. 
+Obviously, if the experience is positive, they are more likely to continue to interact with you and recommend you to others. 
 Which brings you more customers in the long term run.
-
-This task includes promoting, selling, distributing and providing support. 
+This problem - of building relationship - incorporates a full customer interaction cycle: promotion, sales, distribution, support. 
 
 ---
 
