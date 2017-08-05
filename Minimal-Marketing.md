@@ -32,22 +32,24 @@ Typically, a community has several places where it gathers - web sites it's memb
 dedicated forums, pages in various social networks, an email list. 
 Besides, real-life meetings are sometimes organized. 
 
+A community typically has several prominent members or leaders, that can influence opinion of other members.
+A good strategy is to identify them and win their trust and support.
+
 Each community responds to different triggers. 
 While a fellow programmer might be interested what libraries you have used in your code, 
 there is certainly no use to preach this to end player. 
 
 Some communities may not values what you have to offer or be outward aggressive to you.
-Typically that happens when you do not align with their interests.
-(For example, this is commonly the case when proprietary Windows-only software is promoted on open-source sites).
+Typically that happens when you do not align with their interests
+(for example, this is commonly the case when proprietary Windows-only software is promoted on open-source sites).
 So, apart from deciding on your target audience it is also important to decide 
-who is certainly not your audience. And stop wasting time and energy on them.
+who is certainly not your audience and stop wasting time and energy on them.
 It is not possible to be nice for everyone. 
 
 
 
 
-
-First of all, there is **Love2D** community.
+So, going back to our example, first of all, there is **Love2D** community.
 It seems that Love2D forum + reddit + twitter allow to achieve a decent coverage.
 Love2D is a part of a larger **GameDev** community. 
 **GameDev** is very broad and it is convenient to subdivide it into a number of smaller subcommunities.
