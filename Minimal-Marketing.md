@@ -31,13 +31,16 @@ So, for practical means it seems more convenient to reformulate the above questi
 Typically, a community has several places where it gathers - web sites it's members frequently visit, 
 dedicated forums, pages in various social networks, an email list. 
 Besides, real-life meetings are sometimes organized. 
+You task, of course, is to establish a presence on every such place (without being perceived as spammer). 
 
 A community typically has several prominent members or leaders, that can influence opinion of other members.
-A good strategy is to identify them and win their trust and support.
+A good strategy is to identify such members and win their trust and support.
+A retwit or repost from someone with several thousand followers can bring a lot of new members to you.
 
 Each community responds to different triggers. 
 While a fellow programmer might be interested what libraries you have used in your code, 
 there is certainly no use to preach this to end player. 
+So, in communicating with communities, you have to keep in mind which things to emphasize.
 
 Some communities may not values what you have to offer or be outward aggressive to you.
 Typically that happens when you do not align with their interests
