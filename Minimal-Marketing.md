@@ -30,7 +30,7 @@ So, for practical means it seems more convenient to reformulate the above questi
 
 Typically, a community has several places where it gathers - web sites it's members frequently visit, 
 dedicated forums, pages in various social networks, an email list; real-life meetings may be organized. 
-You task, of course, is to establish a presence on every such place (without being perceived as a spammer). 
+The task, of course, is to establish a presence on every such place (without being perceived as a spammer). 
 
 A community typically has several prominent members or leaders, that can influence opinion of other members.
 A good strategy is to identify such members and win their trust and support.
