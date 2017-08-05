@@ -24,7 +24,7 @@
 7. [Basic Sound](https://github.com/noooway/love2d_arkanoid_tutorial/wiki/Basic-Sound)  
 8. [Game Over](https://github.com/noooway/love2d_arkanoid_tutorial/wiki/Game-Over)
 
-&nbsp;&nbsp;&nbsp; Appendix B: Stricter Modules([draft](https://github.com/noooway/love2d_arkanoid_tutorial/wiki/Stricter-Modules))  
+&nbsp;&nbsp;&nbsp; Appendix B: Stricter Modules ([draft](https://github.com/noooway/love2d_arkanoid_tutorial/wiki/Stricter-Modules))  
 &nbsp;&nbsp;&nbsp; Appendix C-1: Intro to Classes 
 &nbsp;&nbsp;&nbsp; Appendix C-2: Chapter 2 Using Classes.  
 
