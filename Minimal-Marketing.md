@@ -13,7 +13,7 @@ Targeting well-defined audience is one of the key rules of the marketing.
 After all, a game for a 6-years old girl should be quite different in all 
 it's aspects - visual, story, etc - from a game for a 16-years old boy. 
 Ideally, you should decide on your target audience during initial game design process and 
-constantly keep it mind, adjusting as necessary either design or the audience, during the development. 
+constantly keep it in mind, adjusting as necessary either design or the audience, during the development. 
 
 At the very least, you should be able to clearly answer the following questions:
 
