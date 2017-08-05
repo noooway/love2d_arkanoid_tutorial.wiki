@@ -36,29 +36,33 @@ Besides, there is [`strict.lua`](http://metalua.luaforge.net/src/lib/strict.lua.
 
 
 ```lua
-local print = print
+local print = print              --(*1)
 
-_ENV = nil 
+local stricter_greetings = {}
+
+_ENV = nil                       --(*2)
 
 local hello_message = "Hello from Greetings module."
 
-local function say_hello()
+function stricter_greetings.say_hello()
   print( hello_message )
 end
 
 local secret = "IDDQD"
 
-local function reveal_secret() 
+function stricter_greetings.reveal_secret() 
   print( secret )
 end
 
-local function make_mess()
-   mess = "terrible"
+function stricter_greetings.make_mess()
+   mess = "terrible"               --(*3)
+   -- local mess = "terrible"      
 end
 
-return {
-  say_hello = say_hello,
-  reveal_secret = reveal_secret,
-  make_mess = make_mess
-}
+return stricter_greetings
 ```  
+(\*1): import necessary global functions and variables  
+(\*2): `_ENV = nil` after this line the global environment is no longer accessible from the code. 
+So, any attempt to add any variable to this environment will result in error. 
+Any attempt to read from the global environment also will result in error.   
+(\*3): `mess` is not declared `local`, so it will result in error.
