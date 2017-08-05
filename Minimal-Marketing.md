@@ -1,6 +1,6 @@
-In game development, making a game is only a quarter of work.
+In game development, making a game is only a part of the job.
 At the very least, you also have to find players for it.
-This is what traditionally called marketing. 
+Solution to this problem is what traditional marketing is about.
 
 *Github Traffic screenshot*
 
