@@ -32,4 +32,33 @@ return greetings --(*2)
 ``` 
 
 This only one possible way to handle this problem. Other approaches are available.
-Besides, there is [`strict.lua`](http://metalua.luaforge.net/src/lib/strict.lua.html) module serving similar purposes. 
+Besides, there is [`strict.lua`](http://metalua.luaforge.net/src/lib/strict.lua.html) module serving similar purposes.
+
+
+```lua
+local print = print
+
+_ENV = nil 
+
+local hello_message = "Hello from Greetings module."
+
+local function say_hello()
+  print( hello_message )
+end
+
+local secret = "IDDQD"
+
+local function reveal_secret() 
+  print( secret )
+end
+
+local function make_mess()
+   mess = "terrible"
+end
+
+return {
+  say_hello = say_hello,
+  reveal_secret = reveal_secret,
+  make_mess = make_mess
+}
+```  
