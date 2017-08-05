@@ -183,17 +183,6 @@ Also, a couple of mobile-games devoted forums:
 
 Make sure to get to markets.
 
-
-Запостить сюда скриншоты с гитхаб-трафика. До и после. 
-И количество посещений на каждом форуме за 3 недели. 
-
-#### Copypaste from discussion on Love2d forum.
-https://love2d.org/forums/viewtopic.php?t=83426
-
-Peterrust has given a good advice on how to approach them:
-
-    Before posting on Corona & other non-LOVE game engine forums, it'd probably be good to verify that their API is similar to LOVE's (at least in terms of low-level vs high-level) -- otherwise (if it's a real high-level game engine API) then much of the lua code may not be useful. It would be especially useful if you mentioned the parts of the code/tutorial that would be most relevant to people using that engine, and the parts that would likely need to be changed/modified to work with their engine. The more specific & helpful you make the announcement to that community, the better-received it will be and the less it will be (and be perceived as) spam.
-
 Modern marketing is not limited to finding audience for your project.
 It is more about building a relationship with people by providing positive user experience. 
 The way your web-site looks (even, whether you have one or not), 
@@ -210,3 +199,9 @@ First, it can provide a feedback for your game, which would allow you to improve
 Second, it allows to increase Love community. More interesting projects and more buzz in forums
 will attract greater number of people to Love. Which means bigger community.
 Which, in turn, results in better support, more libraries, more interesting projects. 
+
+Our discussion on Love2d forum:
+https://love2d.org/forums/viewtopic.php?t=83426
+
+Запостить сюда скриншоты с гитхаб-трафика. До и после. 
+И количество посещений на каждом форуме за 3 недели. 
