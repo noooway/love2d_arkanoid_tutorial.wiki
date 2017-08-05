@@ -34,7 +34,8 @@ The task, of course, is to establish a presence on every such place (without bei
 
 A community typically has several prominent members or leaders, that can influence opinion of other members.
 A good strategy is to identify such members and win their trust and support.
-A recommendation, retwit or repost from someone with several thousand followers can bring a lot of new members to you.
+A recommendation, repost or retwit from someone with several thousand followers can bring a lot of new members to you.
+Typically more than an unskilled paid advertising campaign. 
 
 Each community responds to different triggers. 
 While a fellow programmer might be interested what libraries you have used in your code, 
