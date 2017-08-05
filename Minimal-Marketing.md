@@ -28,8 +28,9 @@ So, for practical means it seems more convenient to reformulate the above questi
 2. How can I contact the maximum number of people in each community?
 3. How to persuade members of the community to give my project a try?
 
-Typically, a community has several places where it gathers - a web sites it's members frequently visit, 
-a forum, pages in several social networks, an email list. Besides, real-life meetings are sometimes organized. 
+Typically, a community has several places where it gathers - web sites it's members frequently visit, 
+dedicated forums, pages in various social networks, an email list. 
+Besides, real-life meetings are sometimes organized. 
 
 Each community responds to different triggers. 
 While a fellow programmer might be interested what libraries you have used in your code, 
