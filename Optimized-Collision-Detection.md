@@ -1,4 +1,4 @@
-TODO: halfwidth -> width / 2
+
 
 ```lua
 function collisions.check_rectangles_overlap( a, b )
