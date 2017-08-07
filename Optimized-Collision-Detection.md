@@ -1,6 +1,6 @@
 
 <p align="center">
-<img src="https://github.com/noooway/love2d_arkanoid_tutorial/blob/master/doc/img/collision_detection.png" width="700"/>
+<img src="https://github.com/noooway/love2d_arkanoid_tutorial/blob/master/doc/img/collision_detection.png" width="500"/>
 </p>
 
 ```lua
