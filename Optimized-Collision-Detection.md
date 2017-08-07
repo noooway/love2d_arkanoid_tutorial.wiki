@@ -2,19 +2,21 @@ TODO: halfwidth -> width / 2
 
 ```lua
 function collisions.check_rectangles_overlap( a, b )
-   local overlap = false
-   local shift_b_x, shift_b_y = 0, 0
-   local dist_x = b.position_x - a.position_x
-   local dist_y = b.position_y - a.position_y
-   if math.abs( dist_x ) <= a.halfwidth + b.halfwidth and
-      math.abs( dist_y ) <= a.halfheight + b.halfheight then
-	 overlap = true
-	 shift_b_x = dist_x / math.abs(dist_x) * (
-	    ( a.halfwidth + b.halfwidth ) - math.abs(dist_x) )
-	 shift_b_y = dist_y / math.abs(dist_y) * (
-	    ( a.halfheight + b.halfheight ) - math.abs(dist_y) )
-   end
-   return overlap, shift_b_x, shift_b_y
+   local x_overlap, x_shift = overlap_along_axis( a.position_x, b.position_x,
+						  a.width, b.width )
+   local y_overlap, y_shift = overlap_along_axis( a.position_y, b.position_y,
+						  a.height, b.height )
+   local overlap = x_overlap > 0 and y_overlap > 0
+   return overlap, x_shift, y_shift
+end
+```
+
+```lua
+local function overlap_along_axis( a_pos, b_pos, a_size, b_size )
+   local diff = b_pos - a_pos
+   local dist = math.abs( diff )
+   local overlap = ( a_size + b_size ) / 2 - dist
+   return overlap, diff / dist * overlap
 end
 ```
 
