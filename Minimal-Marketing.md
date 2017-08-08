@@ -1,6 +1,6 @@
 In game development, making a game is only a part of the job.
 At the very least, you also have to find players for it.
-Solution to this problem is what traditional marketing is about.
+This is what traditional marketing is about.
 
 *Github Traffic screenshot*
 
