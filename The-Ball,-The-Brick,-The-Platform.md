@@ -1,4 +1,5 @@
-A typical videogame consists of a number of interacting game objects. Each object has certain 
+A typical videogame consists of a number of interacting game objects: for example, a main character, 
+enemies, obstacles and so on. Each object has certain 
 properties, that control how it is displayed, responds to player actions and
 interacts with other game elements. 
 
