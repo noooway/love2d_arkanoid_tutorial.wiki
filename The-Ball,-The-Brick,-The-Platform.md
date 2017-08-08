@@ -64,10 +64,10 @@ function love.update( dt )
    ball.position_y = ball.position_y + ball.speed_y * dt
    
    if love.keyboard.isDown("right") then  --(*2)
-	  platform.position_x = platform.position_x + (platform.speed_x * dt)
+      platform.position_x = platform.position_x + (platform.speed_x * dt)
    end
    if love.keyboard.isDown("left") then
-	  platform.position_x = platform.position_x - (platform.speed_x * dt)
+      platform.position_x = platform.position_x - (platform.speed_x * dt)
    end
 end
 ```
