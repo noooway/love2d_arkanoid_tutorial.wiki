@@ -6,7 +6,7 @@ They have been represented as Lua tables in the code, but some improvements are 
 </p>
 
 In complicated games a number of interacting game objects can be wast and it is sometimes convenient to use object-oriented approach in the code to organize and structure them. 
-In such a case, each game object is represented as an instance of a class.
+In such case, each game object is represented as an instance of a class.
 For simple games, such as this one, it is not necessary, and it is suffice to use 
 basic Lua functionality and represent each game object as a simple Lua table.
 An example of object-oriented approach is provided in one of the appendices. 
