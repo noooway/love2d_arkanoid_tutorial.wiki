@@ -1,8 +1,15 @@
-A way to handle several objects of the same type is discussed. 
+In the first part, several game objects have been introduced.
+They have been represented as Lua tables in the code, but some improvements are possible. 
 
 <p align="center">
 <img src="https://github.com/noooway/love2d_arkanoid_tutorial/blob/master/doc/img/1-02.png" width="500"/>
 </p>
+
+In complicated games a number of game elements can be wast and it is sometimes convenient to use object-oriented approach in the code to organize and structure them. 
+In such a case, each game object is represented as an instance of a class.
+For simple games, such as this one, it is not necessary, and it is suffice to use 
+basic Lua functionality and represent each game object as a simple Lua table.
+An example of object-oriented approach is provided in one of the appendices. 
 
 Regarding the initial code, a first thing to notice is that `love.update` and `love.draw` 
 can be split into several functions, corresponding to update and draw of independent game objects:
