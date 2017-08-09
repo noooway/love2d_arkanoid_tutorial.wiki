@@ -42,7 +42,7 @@ ball.speed_x = 300
 ball.speed_y = 300
 ```
 
-Same for the platform, but it doesn't need to have `speed_y` ( since it moves only horizontally ):
+Same for the platform, but it doesn't need to have `speed_y` (since it moves only horizontally):
 ```lua
 local platform = {}
 platform.position_x = 500
