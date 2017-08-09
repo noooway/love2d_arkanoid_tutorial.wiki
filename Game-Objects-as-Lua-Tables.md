@@ -2,7 +2,7 @@ In the first part, several game objects have been introduced.
 They have been represented as Lua tables in the code, but some improvements are possible. 
 
 <p align="center">
-<img src="https://github.com/noooway/love2d_arkanoid_tutorial/blob/master/doc/img/1-02.png" width="500"/>
+<img src="https://github.com/noooway/love2d_arkanoid_tutorial/blob/102split/doc/img/1-02_split.png" width="500"/>
 </p>
 
 In complicated games a number of game elements can be wast and it is sometimes convenient to use object-oriented approach in the code to organize and structure them. 
