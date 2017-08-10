@@ -1,4 +1,4 @@
-In Arkanoid the bricks are arranged in a 2d-pattern.
+In Arkanoid bricks are arranged in a 2d-pattern.
 In this part I'm going to add an array of the bricks on the screen and the walls on the borders.
 
 <p align="center">
