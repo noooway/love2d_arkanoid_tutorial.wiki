@@ -128,11 +128,11 @@ Here is a more [comprehensive list](http://stackoverflow.com/questions/5053134/w
 The world of opensource gaming is a barren desert (except a couple of rare oases). Any drop of liquid counts.
 The most active community used to be found at OGA and FreeGameDev. 
 
-1) [OpenGameArt](http://opengameart.org/)  
-[Announcement](https://opengameart.org/forumtopic/tutorial-series-on-making-arkanoid-type-game-with-lua-and-love2d)
+1) [OpenGameArt](http://opengameart.org/)
+([Example](https://opengameart.org/forumtopic/tutorial-series-on-making-arkanoid-type-game-with-lua-and-love2d))
 
-2) [FreeGameDev](http://forum.freegamedev.net/)  
-[Announcement](https://forum.freegamedev.net/viewtopic.php?f=22&t=7439&sid=c8b9af6c697ad89a3794ce97d7c968d5)
+2) [FreeGameDev](http://forum.freegamedev.net/)
+([Example](https://forum.freegamedev.net/viewtopic.php?f=22&t=7439&sid=c8b9af6c697ad89a3794ce97d7c968d5))
 
 #### Game Development Forums (international and local):  
 Usually they have project showcase for indie or beginner's.
