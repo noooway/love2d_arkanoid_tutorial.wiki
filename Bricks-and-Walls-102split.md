@@ -5,7 +5,7 @@ In this part I'm going to add an array of bricks on the screen and walls to the 
 <img src="https://github.com/noooway/love2d_arkanoid_tutorial/blob/master/doc/img/1-02.png" width="500"/>
 </p>
 
-The simplest way to create a 2d-pattern is to define several rows and columns with bricks. 
+The simplest way to create a 2d-pattern is to define several rows and columns of bricks:
 ```lua
 bricks.rows = 8
 bricks.columns = 11
