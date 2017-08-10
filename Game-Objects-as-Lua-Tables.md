@@ -84,6 +84,26 @@ function bricks.update_brick( single_brick )
 end
 ```
 
+To add a newly constructed brick to `bricks.current_level_bricks` table, the following function is used:
+```lua
+function bricks.add_to_current_level_bricks( brick )
+   table.insert( bricks.current_level_bricks, brick )
+end
+```
+
+For demonstration purposes, I explicitly construct several bricks in `love.load`:
+```lua
+function love.load()   
+   bricks.add_to_current_level_bricks(
+      bricks.new_brick( 100, 100,
+                        bricks.brick_width, bricks.brick_height ))
+   bricks.add_to_current_level_bricks(
+      bricks.new_brick( 160, 100,
+                        bricks.brick_width, bricks.brick_height ))
+   .....
+end
+```
+
 It is possible to update and draw each brick by iterating over `bricks.current_level_bricks` and 
 calling the corresponding function for each single brick:
 ```lua
@@ -117,30 +137,3 @@ function love.draw()
 end
 ```
 
-To add a newly constructed brick to `bricks.current_level_bricks` table, the following function is used:
-```lua
-function bricks.add_to_current_level_bricks( brick )
-   table.insert( bricks.current_level_bricks, brick )
-end
-```
-
-For demonstration purposes, I explicitly construct several bricks in `love.load`:
-```lua
-function love.load()   
-   bricks.add_to_current_level_bricks(
-      bricks.new_brick( 100, 100,
-                        bricks.brick_width, bricks.brick_height ))
-   bricks.add_to_current_level_bricks(
-      bricks.new_brick( 160, 100,
-                        bricks.brick_width, bricks.brick_height ))
-   bricks.add_to_current_level_bricks(
-      bricks.new_brick( 220, 100,
-                        bricks.brick_width, bricks.brick_height ))   
-   bricks.add_to_current_level_bricks(
-      bricks.new_brick( 280, 145,
-                        bricks.brick_width, bricks.brick_height ))   
-   bricks.add_to_current_level_bricks(
-      bricks.new_brick( 340, 145,
-                        bricks.brick_width, bricks.brick_height ))   
-end
-```
