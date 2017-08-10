@@ -48,7 +48,7 @@ The functions for the platform are similar.
 
 With bricks, however, the situation is more complicated. 
 First of all, there are going to be several of them, each one with it's own characteristics.
-I rename the `brick` table from the previous part with into `bricks`, where I'm going to store all the relevant information. Individual bricks themselves are going to be stored in the `bricks.current_level_bricks` table, which will be populated on level construction.
+I rename the `brick` table from the previous part into `bricks`, where I'm going to store all the relevant information. Individual bricks themselves are going to be stored in the `bricks.current_level_bricks` table, which will be populated on level construction.
 ```lua
 local bricks = {}
 bricks.current_level_bricks = {}
