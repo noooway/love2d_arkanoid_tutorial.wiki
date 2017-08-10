@@ -117,12 +117,21 @@ Also, don't forget local LÖVE-devoted resources:
 5) Vk ( popular russian social network )  
 [Разработка игр в LÖVE (LOVE2D, LOVE)](https://vk.com/club61441078)
 
-#### Forums of other Lua-based game engines:
+#### Other Lua-based game engines:
 Show these lost souls the power of LÖVE.  
-Most frequently, the following surface up: [Corona](https://forums.coronalabs.com/),
-[Gideros](http://giderosmobile.com/forum/), [MOAI](http://getmoai.com/forums/),
-[Defold](https://forum.defold.com/c/Show-your-Defold-work), [Amulet](https://groups.google.com/forum/#!forum/amulet-forum).
-Here is a more [comprehensive list](http://stackoverflow.com/questions/5053134/what-is-a-good-game-engine-that-uses-lua).
+Most frequently, the following surface up: 
+
+* [Corona](https://forums.coronalabs.com/)  
+* [Gideros](http://giderosmobile.com/forum/)   
+* [MOAI](http://getmoai.com/forums/)  
+* [Defold](https://forum.defold.com/c/Show-your-Defold-work)  
+* [Amulet](https://groups.google.com/forum/#!forum/amulet-forum)  
+
+Here is a more [comprehensive list](http://stackoverflow.com/questions/5053134/what-is-a-good-game-engine-that-uses-lua). 
+The problem is they do not welcome competitors.
+In my case it is not clear, whether or not it is useful to spend time on them.
+Of course, if they prove to respond good to your announcements, they apart from forums, they 
+also have other community gathering places, such as social network pages.  
 
 #### Opensource community:
 The world of opensource gaming is a barren desert (except a couple of rare oases). Any drop of liquid counts.
