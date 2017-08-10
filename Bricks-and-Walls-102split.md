@@ -1,5 +1,5 @@
 In Arkanoid bricks are arranged in a 2d-pattern.
-In this part I'm going to add an array of the bricks on the screen and the walls on the borders.
+In this part I'm going to add an array of bricks on the screen and walls on the borders.
 
 <p align="center">
 <img src="https://github.com/noooway/love2d_arkanoid_tutorial/blob/master/doc/img/1-02.png" width="500"/>
