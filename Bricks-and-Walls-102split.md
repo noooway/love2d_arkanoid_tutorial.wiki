@@ -23,7 +23,7 @@ local new_brick_position_y = bricks.top_left_position_y +
    ( row - 1 ) *                                           --(*1)
    ( bricks.brick_height + bricks.vertical_distance )     
 ```
-(\*1): indexing in Lua usually starts from `1` not `0`.  
+(\*1): indexing in Lua starts from `1` not `0`.  
 
 When actual values for the parameters are provided, it is possible to populate 
 `bricks.current_level_bricks` by looping over possible values of the row and column indices: 
