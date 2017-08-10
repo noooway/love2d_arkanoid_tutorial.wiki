@@ -33,7 +33,7 @@ end
 
 It's possible to represent objects as simple Lua tables with fields holding necessary properties.
 
-The ball has a position and a speed:
+The ball has position and speed:
 ```lua
 local ball = {}
 ball.position_x = 300
