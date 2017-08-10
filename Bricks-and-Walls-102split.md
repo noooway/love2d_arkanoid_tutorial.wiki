@@ -40,7 +40,7 @@ function bricks.construct_level()
             ( bricks.brick_height + bricks.vertical_distance )     
          local new_brick = bricks.new_brick( new_brick_position_x,   --(*3)
                                              new_brick_position_y )
-         table.insert( bricks.current_level_bricks, new_brick )      --(*4)
+         bricks.add_to_current_level_bricks( new_brick )             --(*4)
       end      
    end   
 end
