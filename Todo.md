@@ -4,7 +4,7 @@
 2. Restructure the 3rd chapter of the tutorial into a series of "Additional topics".
 3. Move current contents of the Chapter3 into Appendix: Step-by-Step Making of Arkanoid.
 4. Update contents of the Ch1 and 2. 
-5. Fix language: find native speaker to help with proofreading. 
+5. Fix language: find a native speaker for proofreading. 
 
 **Ideas**  
 1) Appendices:  
