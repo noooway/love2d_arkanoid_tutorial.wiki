@@ -1,4 +1,4 @@
-In the first part, several game objects have been introduced.
+In the [first part](https://github.com/noooway/love2d_arkanoid_tutorial/wiki/The-Ball,-The-Brick,-The-Platform), several game objects have been introduced.
 They have been represented as Lua tables in the code, but some improvements are possible. 
 
 <p align="center">
