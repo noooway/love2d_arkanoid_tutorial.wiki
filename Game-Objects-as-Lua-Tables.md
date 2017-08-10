@@ -5,7 +5,8 @@ They have been represented as Lua tables in the code, but some improvements are 
 <img src="https://github.com/noooway/love2d_arkanoid_tutorial/blob/102split/doc/img/1-02_split.png" width="500"/>
 </p>
 
-In complex games a number of interacting game objects can be wast and it is sometimes convenient to use object-oriented approach in the code to organize and structure them. 
+In complex games a number of interacting game objects can be wast and it is common 
+to use object-oriented approach in the code to organize and structure them. 
 In such case, each game object is represented as an instance of a class.
 For simple games, such as this one, it is not necessary, and it is suffice to use 
 basic Lua functionality and represent each game object as a simple Lua table.
