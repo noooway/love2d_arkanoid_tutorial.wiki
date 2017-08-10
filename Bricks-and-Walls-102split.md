@@ -11,10 +11,21 @@ bricks.rows = 8
 bricks.columns = 11
 ```
 
-For each brick we have to provide it's top left corner position. 
-To calculate it, we need to know a number of rows and number of columns, 
-position of the top left corner of the top left brick, width and height of individual bricks, and, finally, horizontal and vertical distances between them. With such information, it is possible to populate 
-`bricks.current_level_bricks`:
+For each brick we have to provide it's top-left corner position.
+It can be calculated using it's row and column indices, individual brick's width and height,
+vertical and horizontal displacement between the bricks, and displacement of the top-left brick
+from the top-left corner of the screen:
+```lua
+local new_brick_position_x = bricks.top_left_position_x + 
+   ( col - 1 ) *
+   ( bricks.brick_width + bricks.horizontal_distance )
+local new_brick_position_y = bricks.top_left_position_y + 
+   ( row - 1 ) *
+   ( bricks.brick_height + bricks.vertical_distance )     
+```
+
+When actual values for the parameters are provided, it is possible to populate 
+`bricks.current_level_bricks` by looping over possible values of the row and column indices: 
 ```lua
 local bricks = {}
 bricks.rows = 8                    --(*1a)
