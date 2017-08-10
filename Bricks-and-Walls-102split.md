@@ -11,7 +11,6 @@ bricks.rows = 8
 bricks.columns = 11
 ```
 
-Actual bricks construction happens during level creation.
 For each brick we have to provide it's top left corner position. 
 To calculate it, we need to know a number of rows and number of columns, 
 position of the top left corner of the top left brick, width and height of individual bricks, and, finally, horizontal and vertical distances between them. With such information, it is possible to populate 
