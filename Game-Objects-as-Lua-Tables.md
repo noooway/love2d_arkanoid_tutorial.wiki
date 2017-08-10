@@ -2,7 +2,7 @@ In the [first part](https://github.com/noooway/love2d_arkanoid_tutorial/wiki/The
 They have been represented as Lua tables in the code, but some improvements are possible. 
 
 <p align="center">
-<img src="https://github.com/noooway/love2d_arkanoid_tutorial/blob/102split/doc/img/1-02_split.png" width="500"/>
+<img src="https://github.com/noooway/love2d_arkanoid_tutorial/blob/102split/doc/img/1-02.png" width="500"/>
 </p>
 
 In complex games a number of interacting game objects can be wast and it is common 
