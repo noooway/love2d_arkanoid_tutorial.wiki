@@ -96,15 +96,15 @@ What remains for them, are project website and various social networks.
 #### LÖVE-devoted resources:
 That's where most active audience can be found:
 
-1) [LÖVE forums](https://love2d.org/forums/)  
-This place you already should know and love.
+1) [LÖVE forums](https://love2d.org/forums/) (a [thread](https://love2d.org/forums/viewtopic.php?f=14&t=83240) about this tutorial)  
+This place you should already know and love.
 This is absolutely must. 
 Even if your game is in a prototype state.
-Also do try to get your game to LÖVE projects wiki section. 
-A tread about this tutorial on the forum can be at [link](https://love2d.org/forums/viewtopic.php?f=14&t=83240).
+Also do try to get your game to LÖVE projects wiki section.
 
-2) [Reddit LÖVE](https://www.reddit.com/r/love2d/)  
-[Example](https://www.reddit.com/r/love2d/comments/5gkc56/tutorial_on_making_arkanoidtype_game_with_love2d/)
+2) [Reddit LÖVE](https://www.reddit.com/r/love2d/)
+([example](https://www.reddit.com/r/love2d/comments/5gkc56/tutorial_on_making_arkanoidtype_game_with_love2d/))  
+Second most popular LÖVE gathering place.
 
 3) Github:   
 [A curated list of amazingly awesome LÖVE libraries, resources and shiny things.](https://github.com/love2d-community/awesome-love2d).
