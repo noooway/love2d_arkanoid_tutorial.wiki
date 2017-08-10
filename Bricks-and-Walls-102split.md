@@ -1,12 +1,11 @@
+In Arkanoid the bricks are arranged in a 2d-pattern.
 In this part I'm going to add an array of the bricks on the screen and the walls on the borders.
 
 <p align="center">
 <img src="https://github.com/noooway/love2d_arkanoid_tutorial/blob/master/doc/img/1-02.png" width="500"/>
 </p>
 
-
-In Arkanoid the bricks are arranged in a 2d-pattern.
-The simplest way to create such a pattern is to define several rows and columns with bricks. 
+The simplest way to create a 2d-pattern is to define several rows and columns with bricks. 
 ```lua
 bricks.rows = 8
 bricks.columns = 11
