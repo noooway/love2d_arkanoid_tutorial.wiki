@@ -10,7 +10,7 @@ to use object-oriented approach in the code to organize and structure them.
 In such case, each game object is represented as an instance of a class.
 For simple games, such as this one, it is not necessary, and it is suffice to use 
 basic Lua functionality and represent each game object as a simple Lua table.
-An example of object-oriented approach is provided in one of the appendices. 
+However, I plan to demonstrate how to use an object-oriented approach in the appendices. 
 
 Regarding the initial code, a first thing to notice is that `love.update` and `love.draw` 
 can be split into several functions, corresponding to update and draw of independent game objects:
