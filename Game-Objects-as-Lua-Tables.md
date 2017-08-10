@@ -83,3 +83,21 @@ As before, there is nothing to `update` in brick:
 function bricks.update_brick( single_brick )   
 end
 ```
+
+It is possible to update and draw each brick by iterating over `bricks.current_level_bricks` and 
+calling the corresponding function for each single brick:
+```lua
+function bricks.draw()
+   for _, brick in pairs( bricks.current_level_bricks ) do   --(*1)
+      bricks.draw_brick( brick )
+   end
+end
+
+function bricks.update( dt )
+   for _, brick in pairs( bricks.current_level_bricks ) do
+      bricks.update_brick( brick )
+   end
+end
+```
+(\*1): an underscore `_` is a valid Lua name, that is commonly used for dumb variables, 
+that are not necessary in the further code. 
