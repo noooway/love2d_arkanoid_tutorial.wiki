@@ -13,8 +13,8 @@ bricks.columns = 11
 
 For each brick we have to provide it's top-left corner position.
 It can be calculated using it's row and column indices, individual brick's width and height,
-vertical and horizontal displacement between the bricks, and displacement of the top-left brick
-from the top-left corner of the screen:
+vertical and horizontal displacement between the bricks, and position of the top-left brick
+relative to the top-left corner of the screen:
 ```lua
 local new_brick_position_x = bricks.top_left_position_x + 
    ( col - 1 ) *
