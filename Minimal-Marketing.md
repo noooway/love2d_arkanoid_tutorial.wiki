@@ -93,17 +93,17 @@ Finally, there are **other people**.
 What remains for them, are project website and various social networks.
 ( Of course, website and social networks are useful on their own, in case somebody decides to contact you ).
 
-#### Love2d-devoted resources:
+#### LÖVE-devoted resources:
 That's where most active audience can be found:
 
-1) [Love forums](https://love2d.org/forums/)  
+1) [LÖVE forums](https://love2d.org/forums/)  
 This place you already should know and love.
 This is absolutely must. 
 Even if your game is in a prototype state.
-Also do try to get your game to Love projects wiki section. 
-Here is an example of early announcement [link].
+Also do try to get your game to LÖVE projects wiki section. 
+A tread about this tutorial on the forum can be at [link](https://love2d.org/forums/viewtopic.php?f=14&t=83240).
 
-2) [Reddit Love2d](https://www.reddit.com/r/love2d/)  
+2) [Reddit LÖVE](https://www.reddit.com/r/love2d/)  
 [Example](https://www.reddit.com/r/love2d/comments/5gkc56/tutorial_on_making_arkanoidtype_game_with_love2d/)
 
 3) Github:   
@@ -124,26 +124,15 @@ Most frequently, the following surface up: [Corona](https://forums.coronalabs.co
 [Defold](https://forum.defold.com/c/Show-your-Defold-work), [Amulet](https://groups.google.com/forum/#!forum/amulet-forum).
 Here is a more [comprehensive list](http://stackoverflow.com/questions/5053134/what-is-a-good-game-engine-that-uses-lua).
 
-
-#### General social networks:
-Make sure to post announces of your game at least on your personal pages.
-Also, it is nice to get your game to some game-devoted publics, such as: [list-of-groups]
-
-  Facebook, twitter, instagramm.
-In Facebook, announce it on your personal page and also create a personal
-page for the project.
-
-#### Video blogs:
-Make sure to create a short video for youtube. 
-Also consider popular streaming platforms: twitch. 
-
-#### If your game is opensource:
-The world of opensource gaming is a barren desert ( with a couple of rare oases ). Any drop of liquid counts.
+#### Opensource community:
+The world of opensource gaming is a barren desert (except a couple of rare oases). Any drop of liquid counts.
 The most active community used to be found at OGA and FreeGameDev. 
 
-1) [OpenGameArt](http://opengameart.org/)
+1) [OpenGameArt](http://opengameart.org/)  
+[Announcement](https://opengameart.org/forumtopic/tutorial-series-on-making-arkanoid-type-game-with-lua-and-love2d)
 
-2) [FreeGameDev](http://forum.freegamedev.net/)
+2) [FreeGameDev](http://forum.freegamedev.net/)  
+[Announcement](https://forum.freegamedev.net/viewtopic.php?f=22&t=7439&sid=c8b9af6c697ad89a3794ce97d7c968d5)
 
 #### Game Development Forums (international and local):  
 Usually they have project showcase for indie or beginner's.
@@ -205,6 +194,18 @@ Mobile gaming is wast and another topic in it's own.
 Also, a couple of mobile-games devoted forums:
 
 Make sure to get to markets.
+
+#### Video blogs:
+Make sure to create a short video for youtube. 
+Also consider popular streaming platforms: twitch.
+
+#### General social networks:
+Make sure to post announces of your game at least on your personal pages.
+Also, it is nice to get your game to some game-devoted publics, such as: [list-of-groups]
+
+Facebook, twitter, instagramm.
+In Facebook, announce it on your personal page and also create a personal
+page for the project.
 
 Modern marketing is not limited to finding audience for your project.
 It is more about building a relationship with people by providing positive user experience. 
