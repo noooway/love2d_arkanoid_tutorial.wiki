@@ -31,7 +31,7 @@ end
 ```
 (\*1): beginning of the file is a good place to define properties of several game objects
 
-For now, it is suffice to represent each object as a simple Lua table with some fields holding different properties.
+It's possible to represent objects as simple Lua tables with fields holding necessary properties.
 
 The ball has a position and a speed:
 ```lua
