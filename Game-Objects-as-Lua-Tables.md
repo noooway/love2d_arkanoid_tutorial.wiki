@@ -67,7 +67,14 @@ end
 ```
 (\*1): `x = a or b` is a common idiom in Lua. If `a` is not `nil` and not `false`, than the result of `a or b` expression is `a` and `x = a`, otherwise the result of `a or b` is `b` and `x = b`. It is commonly used in function definitions to provide default values to variables where it has a form `local_to_function_variable = function_argument or default_value`. If the user does not provide `function_argument` in the function call, it's value will be `nil` and `default_value` will be used. In this case, if `width` is supplied as an argument to the `bricks.new_brick` call, than that value is used; otherwise the default one `bricks.brick_width` is used.
 
-Each single brick can be drawn with the following function:
+To add a newly constructed brick to `bricks.current_level_bricks` table, the following function is used:
+```lua
+function bricks.add_to_current_level_bricks( brick )
+   table.insert( bricks.current_level_bricks, brick )
+end
+```
+
+To draw an individual brick, the following function is used:
 ```lua
 function bricks.draw_brick( single_brick )
    love.graphics.rectangle( 'line',
@@ -101,3 +108,39 @@ end
 ```
 (\*1): an underscore `_` is a valid Lua name, that is commonly used for dumb variables, 
 that are not necessary in the further code. 
+
+Calls to these functions have to be placed in the `love.update` and `love.draw`. 
+```lua
+function love.update( dt )
+   ball.update( dt )
+   platform.update( dt )
+   bricks.update( dt )
+end
+ 
+function love.draw()
+   ball.draw()
+   platform.draw()
+   bricks.draw()
+end
+```
+
+For demonstration purposes, I explicitly construct several bricks in `love.load`:
+```lua
+function love.load()   
+   bricks.add_to_current_level_bricks(
+      bricks.new_brick( 100, 100,
+                        bricks.brick_width, bricks.brick_height ))
+   bricks.add_to_current_level_bricks(
+      bricks.new_brick( 160, 100,
+                        bricks.brick_width, bricks.brick_height ))
+   bricks.add_to_current_level_bricks(
+      bricks.new_brick( 220, 100,
+                        bricks.brick_width, bricks.brick_height ))   
+   bricks.add_to_current_level_bricks(
+      bricks.new_brick( 280, 145,
+                        bricks.brick_width, bricks.brick_height ))   
+   bricks.add_to_current_level_bricks(
+      bricks.new_brick( 340, 145,
+                        bricks.brick_width, bricks.brick_height ))   
+end
+```
