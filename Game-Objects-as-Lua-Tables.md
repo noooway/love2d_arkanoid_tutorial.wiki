@@ -67,13 +67,6 @@ end
 ```
 (\*1): `x = a or b` is a common idiom in Lua. If `a` is not `nil` and not `false`, than the result of `a or b` expression is `a` and `x = a`, otherwise the result of `a or b` is `b` and `x = b`. It is commonly used in function definitions to provide default values to variables where it has a form `local_to_function_variable = function_argument or default_value`. If the user does not provide `function_argument` in the function call, it's value will be `nil` and `default_value` will be used. In this case, if `width` is supplied as an argument to the `bricks.new_brick` call, than that value is used; otherwise the default one `bricks.brick_width` is used.
 
-To add a newly constructed brick to `bricks.current_level_bricks` table, the following function is used:
-```lua
-function bricks.add_to_current_level_bricks( brick )
-   table.insert( bricks.current_level_bricks, brick )
-end
-```
-
 To draw an individual brick, the following function is used:
 ```lua
 function bricks.draw_brick( single_brick )
@@ -121,6 +114,13 @@ function love.draw()
    ball.draw()
    platform.draw()
    bricks.draw()
+end
+```
+
+To add a newly constructed brick to `bricks.current_level_bricks` table, the following function is used:
+```lua
+function bricks.add_to_current_level_bricks( brick )
+   table.insert( bricks.current_level_bricks, brick )
 end
 ```
 
