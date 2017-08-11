@@ -1,5 +1,5 @@
 In the [first part](https://github.com/noooway/love2d_arkanoid_tutorial/wiki/The-Ball,-The-Brick,-The-Platform), several game objects have been introduced. Before moving further, it is useful to establish 
-the way the objects are represented in the code. 
+a way the game objects are represented in the code. 
 
 <p align="center">
 <img src="https://github.com/noooway/love2d_arkanoid_tutorial/blob/102split/doc/img/1-02.png" width="500"/>
