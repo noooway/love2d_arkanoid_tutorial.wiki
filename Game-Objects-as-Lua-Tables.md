@@ -84,7 +84,7 @@ function bricks.update_brick( single_brick )
 end
 ```
 
-To add a newly constructed brick to `bricks.current_level_bricks` table, the following function is used:
+To add a newly constructed brick to `bricks.current_level_bricks` table, special function is defined:
 ```lua
 function bricks.add_to_current_level_bricks( brick )
    table.insert( bricks.current_level_bricks, brick )
