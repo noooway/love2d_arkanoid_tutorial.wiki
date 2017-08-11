@@ -130,7 +130,7 @@ Most frequently, the following surface up:
 Here is a more [comprehensive list](http://stackoverflow.com/questions/5053134/what-is-a-good-game-engine-that-uses-lua). 
 The problem is they do not welcome competitors.
 In my case it is not clear, whether or not it is useful to spend time on them.
-Of course, if they are proven to respond positively to your announcements, than apart from forums
+Of course, if they respond positively to your announcements, than apart from forums
 it is useful to test other community gathering places, such as social network pages.  
 
 #### Opensource community:
