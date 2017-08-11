@@ -101,7 +101,7 @@ end
 ```
 
 It is possible to update and draw each brick by iterating over `bricks.current_level_bricks` and 
-calling the corresponding function for each single brick:
+calling the corresponding function for each individual brick:
 ```lua
 function bricks.draw()
    for _, brick in pairs( bricks.current_level_bricks ) do   --(*1)
