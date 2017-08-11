@@ -152,6 +152,13 @@ Apart from forums, they also have [devlogs](http://gamejolt.com/devlogs) ([examp
 ([example](https://itch.io/t/69993/tutorial-series-on-making-arkanoid-type-game-with-lua-and-love2d))  
 This is also a marketplace. 
 
+3) [IndieGamer.com](http://forums.indiegamer.com/) 
+([example](http://forums.indiegamer.com/threads/tutorial-on-making-arkanoid-type-game-with-lua-and-love2d.60117/))  
+
+4) Social  
+https://www.reddit.com/r/IndieDev/  
+https://www.reddit.com/r/IndieGaming/
+
 #### Game Development (international and local):  
 Usually they have project showcase for indie or beginner's.
 
