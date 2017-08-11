@@ -138,12 +138,12 @@ The world of opensource gaming is a barren desert (except a couple of rare oases
 The most active community used to be found at OGA and FreeGameDev. 
 
 1) [OpenGameArt](http://opengameart.org/)
-([Example](https://opengameart.org/forumtopic/tutorial-series-on-making-arkanoid-type-game-with-lua-and-love2d))
+([example](https://opengameart.org/forumtopic/tutorial-series-on-making-arkanoid-type-game-with-lua-and-love2d))
 
 2) [FreeGameDev](http://forum.freegamedev.net/)
-([Example](https://forum.freegamedev.net/viewtopic.php?f=22&t=7439&sid=c8b9af6c697ad89a3794ce97d7c968d5))
+([example](https://forum.freegamedev.net/viewtopic.php?f=22&t=7439&sid=c8b9af6c697ad89a3794ce97d7c968d5))
 
-#### Indie Game Development Forums (international and local):  
+#### Indie Game Development (international and local):  
 
 1) [Gamejolt](http://gamejolt.com/forums)  
 Apart from forums, they also have [devlogs](http://gamejolt.com/devlogs) ([example](http://gamejolt.com/games/love2d_arkanoid_tutorial/259142)).
