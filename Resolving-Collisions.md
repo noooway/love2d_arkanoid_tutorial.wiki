@@ -1,7 +1,7 @@
 Ok, we can detect collisions. Now it's time to deal with how our objects react on them, i.e. with the collision resolution.
 
 <p align="center">
-<img src="https://github.com/noooway/love2d_arkanoid_tutorial/blob/master/doc/img/1-04.png" width="500"/>
+<img src="https://github.com/noooway/love2d_arkanoid_tutorial/blob/master/doc/img/1-05.png" width="500"/>
 </p>
 
 When two objects overlap, it turns out convenient to return from the `collisions.check_rectangles_overlap` not only the fact of the overlap but also a displacement necessary to resolve the overlap.
