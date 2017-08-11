@@ -76,7 +76,7 @@ end
 ```
 
 In `walls.construct_walls`, the left, right, top and bottom walls are constructed and then manually 
-placed into the `walls.current_level_walls` table:
+inserted into the `walls.current_level_walls` table:
 ```lua
 function walls.construct_walls()
    local left_wall = walls.new_wall(
