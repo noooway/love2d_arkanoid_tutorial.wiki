@@ -1,7 +1,7 @@
 Next thing is to implement different levels.
 
 <p align="center">
-<img src="https://github.com/noooway/love2d_arkanoid_tutorial/blob/master/doc/img/1-05.png" width="500"/>
+<img src="https://github.com/noooway/love2d_arkanoid_tutorial/blob/master/doc/img/1-06.png" width="500"/>
 </p>
 
 All levels-related information will be held at the `levels` table. 
