@@ -211,6 +211,10 @@ This is for end players mostly.
 4) [Desura](http://www.desura.com/)  
 They are in the process of rebranding. 
 
+5) [Playism](http://playism-games.com/creators#playism)  
+In their own words, "PLAYISM is a PC gaming platform used to distribute original and creative works from all over the world to Japan."
+It would be nice to find something like this for China.
+
 #### General IT- and Gaming-Devoted Communities.
 
 International: Gamespot, Slashdot, IGN, etc.  
