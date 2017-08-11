@@ -143,18 +143,30 @@ The most active community used to be found at OGA and FreeGameDev.
 2) [FreeGameDev](http://forum.freegamedev.net/)
 ([Example](https://forum.freegamedev.net/viewtopic.php?f=22&t=7439&sid=c8b9af6c697ad89a3794ce97d7c968d5))
 
-#### Game Development Forums (international and local):  
+#### Indie Game Development Forums (international and local):  
+
+1) [Gamejolt](http://gamejolt.com/forums)  
+Apart from forums, they also have [devlogs](http://gamejolt.com/devlogs) ([example](http://gamejolt.com/games/love2d_arkanoid_tutorial/259142)).
+
+2) [Itch](https://itch.io/community)
+([example](https://itch.io/t/69993/tutorial-series-on-making-arkanoid-type-game-with-lua-and-love2d))  
+This is also a marketplace. 
+
+#### Game Development (international and local):  
 Usually they have project showcase for indie or beginner's.
 
 1) [Reddit gamedev](https://www.reddit.com/r/gamedev/)
 
-2) [Gamejolt](http://gamejolt.com/forums)  
-There is also a devlog format, which looks promising (haven't tested). http://gamejolt.com/devlogs
+2) [TIGForums](https://forums.tigsource.com/index.php)
+([example](https://forums.tigsource.com/index.php?topic=60587.0))  
+This forum is a very active place. 
 
-3) [Itch](https://itch.io/community)  
-This is also a marketplace. 
+3) [Gamedev.net](https://www.gamedev.net/)  
+This is also a very active place.
+They have [announcements section](https://www.gamedev.net/forums/forum/28-your-announcements/) ([example](https://www.gamedev.net/forums/topic/688817-tutorial-series-on-making-arkanoid-type-game-with-lua-and-love2d/)) in their forum.  
+Apart from that, there are [blogs](https://www.gamedev.net/blogs/) ([example](https://www.gamedev.net/blogs/blog/2397-terrible-mess-games/)), that seem more suitable for devlogs. 
 
-4) [Fig](https://www.fig.co/)  
+2) [Fig](https://www.fig.co/)  
 Newly announced crowdfunding platform, specially for gamedev.
 This can be useful, if you are planning to raise money for development.
 Currently, this is for professionals mostly, but worth keeping an eye on.
