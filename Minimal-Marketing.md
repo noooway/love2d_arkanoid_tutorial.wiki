@@ -118,7 +118,6 @@ Also, don't forget local LÖVE-devoted resources:
 [Разработка игр в LÖVE (LOVE2D, LOVE)](https://vk.com/club61441078)
 
 #### Other Lua-based game engines:
-Show these lost souls the power of LÖVE.  
 Most frequently, the following surface up: 
 
 * [Corona](https://forums.coronalabs.com/)  
@@ -127,13 +126,14 @@ Most frequently, the following surface up:
 * [Defold](https://forum.defold.com/c/Show-your-Defold-work)  
 * [Amulet](https://groups.google.com/forum/#!forum/amulet-forum)  
 
-Here is a more [comprehensive list](http://stackoverflow.com/questions/5053134/what-is-a-good-game-engine-that-uses-lua). 
+Here is a more [comprehensive list](http://stackoverflow.com/questions/5053134/what-is-a-good-game-engine-that-uses-lua).   
 The problem is they do not welcome competitors.
 In my case it is not clear, whether or not it is useful to spend time on them.
 Of course, if they respond positively to your announcements, than apart from forums
 it is useful to test other community gathering places, such as social network pages.  
+Show these lost souls the power of LÖVE.  
 
-#### Opensource community:
+#### Opensource GameDev community:
 The world of opensource gaming is a barren desert (except a couple of rare oases). Any drop of liquid counts.
 The most active community used to be found at OGA and FreeGameDev. 
 
