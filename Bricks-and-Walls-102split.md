@@ -61,7 +61,7 @@ end
 (\*4): the new brick is inserted into the bricks table.  
 
 In this part, I also want to add the walls on the borders of the screen.
-A wall is a rectangle, just as a brick is, so I use a `walls` table which is quite 
+A wall is a rectangle, just like a brick is, so I use a `walls` table which is 
 similar to `bricks` in it's structure.  
 
 There is a minor difference in `walls.new_wall` constructor: I do not provide a 
