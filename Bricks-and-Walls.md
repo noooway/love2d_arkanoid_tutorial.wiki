@@ -2,7 +2,7 @@ In Arkanoid bricks are arranged in a 2d-pattern.
 The next step is to add an array of bricks on the screen and walls to the borders.
 
 <p align="center">
-<img src="https://github.com/noooway/love2d_arkanoid_tutorial/blob/master/doc/img/1-02.png" width="500"/>
+<img src="https://github.com/noooway/love2d_arkanoid_tutorial/blob/master/doc/img/1-03.png" width="500"/>
 </p>
 
 The simplest way to create a 2d-pattern is to define several rows and columns of bricks:
