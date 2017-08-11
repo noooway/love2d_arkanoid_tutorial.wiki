@@ -4,7 +4,7 @@
 2. Restructure the 3rd chapter of the tutorial into a series of "Additional topics".
 3. Move current contents of the Chapter3 into Appendix: Step-by-Step Making of Arkanoid.
 4. Update contents of the Ch1 and 2. 
-5. Fix language: find a native speaker for proofreading. 
+5. Find a native speaker for proofreading. 
 
 **Ideas**  
 1) Appendices:  
@@ -24,11 +24,7 @@ Alternatively:
 Replace the current raw Lua approach with an external class library.  
 Take a look at different libraries, choose one.   
 
-3) Split 1-02 in two parts; for one of the first parts, it's too long right now.
-new 1-02: define tables for game objects, function for draw and update, and display small array of bricks
-new 1-03: bricks in rectangular pattern, walls. 
-
-4) GUI containers
+3) GUI containers
 https://love2d.org/forums/viewtopic.php?f=14&t=83240&p=212799#p212778
 
 **Propagating changes:**  
