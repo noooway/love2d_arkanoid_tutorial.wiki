@@ -2,7 +2,7 @@ In the [first part](https://github.com/noooway/love2d_arkanoid_tutorial/wiki/The
 a way the game objects are represented in the code. 
 
 <p align="center">
-<img src="https://github.com/noooway/love2d_arkanoid_tutorial/blob/102split/doc/img/1-02.png" width="500"/>
+<img src="https://github.com/noooway/love2d_arkanoid_tutorial/blob/master/doc/img/1-02.png" width="500"/>
 </p>
 
 In complex games a number of interacting game objects can be wast and it is common 
