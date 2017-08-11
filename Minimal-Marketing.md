@@ -187,20 +187,22 @@ It won't hurt if you participate. Some of them have forums, where you can announ
 
 #### Digital game distribution platforms:
 
-1) Steam.
-It seems, that forums lack any special topics for developers. 
-On the other hand,  there is 'Concepts in Steam Greenlight'.
-Probably, you can publish your game there to get some feedback
-http://steamcommunity.com/workshop/browse/?appid=765&browsesort=trend&section=concepts
+1) [Steam](http://store.steampowered.com/)  
+Surprisingly, it seems, that forums lack any special topics for developers. 
+On the other hand, there is [Concepts in Steam Greenlight](http://steamcommunity.com/workshop/browse/?appid=765&browsesort=trend&section=concepts).
+Probably, you can announce your game there to get some feedback
 
-2) [Humble Indie Bundle](https://www.humblebundle.com/)  
-It doesn't have forums, but it's possible  to create a 'Humble Gamepage'.
-https://www.humblebundle.com/developer
+
+2) [Humble Indie Bundle](https://www.humblebundle.com/)   
+It doesn't have forums, but it's possible  to create a 
+[Humble Gamepage](https://www.humblebundle.com/developer).
 This is probably more suitable for finished projects. 
 
-3) GOG
+3) [GOG](https://www.gog.com/)  
+This is for end players mostly.
 
-4) Desura.
+4) [Desura](http://www.desura.com/)  
+They are in the process of rebranding. 
 
 #### General IT- and Gaming-Devoted Communities.
 
