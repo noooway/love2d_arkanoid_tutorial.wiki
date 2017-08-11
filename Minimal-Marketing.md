@@ -128,9 +128,9 @@ Most frequently, the following surface up:
 
 Here is a more [comprehensive list](http://stackoverflow.com/questions/5053134/what-is-a-good-game-engine-that-uses-lua).   
 The problem is they do not welcome competitors.
-In my case it is not clear, whether or not it is useful to spend time on them.
+In my case it is not clear, whether or not it is worth to spend time on them.
 Of course, if they respond positively to your announcements, than apart from forums
-it is useful to test other community gathering places, such as social network pages.  
+it is useful to test other community gathering places, such as social network pages.
 Show these lost souls the power of LÖVE.  
 
 #### Opensource GameDev community:
