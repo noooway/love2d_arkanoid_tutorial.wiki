@@ -16,8 +16,7 @@ Keep that in mind.
 
 3) Artists are not game designers.  
 When speaking to artist it's necessary to clearly state what game elements should present on the screen.
-What is important and what is not.
-
+What is important and what is not.  
 E.g. for the arkanoid, there is a ball, a platform, a bricks area, left, right, top walls,
 a bottom part of the screen where the ball is lost. Those are must.
 Besides, you need some way to display remaining lives, and possible score. Those are secondary.
