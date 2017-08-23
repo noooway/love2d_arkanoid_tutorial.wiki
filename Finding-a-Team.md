@@ -24,3 +24,9 @@ It's possible to create a side panel to hold score and lives, but it will end up
 Is it really necessary then? If the artist can come up with a good idea, you can use it.
 The important idea is: before speaking to artist you need to understand in advance as 
 clearly as possible what game elements you'll need. 
+
+4) Stages of interaction with artist.
+Typically it's something like  
+  1. Several rough drafts and concepts
+  2. Further development of a concept
+  3. Finished art
