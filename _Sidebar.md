@@ -55,7 +55,7 @@
 &nbsp;&nbsp;&nbsp; Appendix E: Love-release and Love.js  
 
 <!-- -->
-**Additional Topics:**
+**Beyond Programming:**
 
 1. Minimal Marketing ([draft](https://github.com/noooway/love2d_arkanoid_tutorial/wiki/Minimal-Marketing))  
 2. Finding a Team ([draft](https://github.com/noooway/love2d_arkanoid_tutorial/wiki/Finding-a-Team))
