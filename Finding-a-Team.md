@@ -31,5 +31,5 @@ Typically it's something like
 &nbsp;&nbsp;&nbsp;  2. Further development of a concept  
 &nbsp;&nbsp;&nbsp;  3. Towards final quality  
 Instead of detalization, ask artist to draw concepts. 
-Insist to postpone detalization until you have drafts for majority of your game elements.  
+Insist on postponing detalization until you have drafts for majority of your game elements.  
 
