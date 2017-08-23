@@ -112,10 +112,10 @@ Contents:
 17. [Packaging](https://github.com/noooway/love2d_arkanoid_tutorial/wiki/Packaging)
 
 <!-- -->
-**Additional Topics:**
+**Beyond Programming:**
 
 1. Minimal Marketing ([draft](https://github.com/noooway/love2d_arkanoid_tutorial/wiki/Minimal-Marketing))  
-2. Finding a Team 
+2. Finding a Team ([draft](https://github.com/noooway/love2d_arkanoid_tutorial/wiki/Finding-a-Team))
 
 [Acknowledgements](https://github.com/noooway/love2d_arkanoid_tutorial/wiki/Acknowledgements)  
 [Archive](https://github.com/noooway/love2d_arkanoid_tutorial/wiki/Archive)  
