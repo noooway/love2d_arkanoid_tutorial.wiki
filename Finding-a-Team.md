@@ -25,8 +25,11 @@ Is it really necessary then? If the artist can come up with a good idea, you can
 The important idea is: before speaking to artist you need to understand in advance as 
 clearly as possible what game elements you'll need. 
 
-4) Stages of interaction with artist.
+4) Stages of interaction with artist.  
 Typically it's something like  
-  1. Several rough drafts and concepts
-  2. Further development of a concept
-  3. Finished art
+&nbsp;&nbsp;&nbsp;  1. Several rough drafts and concepts  
+&nbsp;&nbsp;&nbsp;  2. Further development of a concept  
+&nbsp;&nbsp;&nbsp;  3. Towards final quality  
+Instead of detalization, ask artist to draw concepts. 
+Insist to postpone detalization until you have drafts for majority of your game elements.  
+
