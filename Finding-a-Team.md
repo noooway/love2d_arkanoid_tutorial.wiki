@@ -33,3 +33,9 @@ Typically it's something like
 Instead of detalization, ask artist to draw concepts. 
 Insist on postponing detalization until you have drafts for majority of your game elements.  
 
+5) Ask for budget estimate.
+Artists tend to underestimate the amount of work necessary to finish even a simple game.
+Keep a table of game elements you'll need to implement [example] and on each stage 
+of interaction with an artist ask him to give an estimate for a budget necessary to 
+get his concept to finished state. If his estimate severely outgrows the amount of 
+money you are willing to spend on the game, discard the concept and choose a more simple one. 
