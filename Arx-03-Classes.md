@@ -1,10 +1,11 @@
-So far we have only a single brick in our game, but we'll need more of them to construct a level. 
+Currently we have only a single brick in our game, but we'll need more of them to construct a level. 
 Different bricks share most properties, such as `update` and `draw` functions, but differ in position.
 We can create several bricks by making and maintaining an array of copies of the current `brick` table. 
 However, the same problem -- maintaining several objects that share a lot of common properties but still have some differences -- can be accomplished much cleaner using classes.
 For standardization and unification purposes, it is also convenient to define classes for the platform and the ball.
 
-####Intro to Lua Class System.
+### Intro to Lua Class System.
+
 From a technical point, a class in Lua is a table, containing class functions (a.k.a. methods) and class variables. 
 Each instance (a.k.a. object) of the class is also a table, configured such that any missing field is looked at the class-table. This allows objects to have customized properties stored in their own table, while sharing common properties using the class table. In Lua, such arrangement is achieved by configuring so-called `__index` metamethod in each instance of the class. This `__index` metametod is either a function or another table that is used when an inquired field is missing in the quered table. 
 
@@ -102,7 +103,8 @@ To implement inheritance, it is necessary to configure `__index` metamethod of t
 One last thing: in Lua syntax `some_function{}` is identical to `some_function( {} )`.
 Such shorthand is commonly found in calls to class constructors, so don't be surprised. 
 
-####Defining the game object classes.
+### Defining the game object classes.
+
 A common convention is to start class names from the capital letter.
 Let's convert the ball module to the Ball class using class constructor definition idiom:
 
