@@ -13,7 +13,6 @@
 
 &nbsp;&nbsp;&nbsp; Appendix A: [Storing Levels as Strings](https://github.com/noooway/love2d_arkanoid_tutorial/wiki/Storing-Levels-as-Strings)  
 &nbsp;&nbsp;&nbsp; Appendix B: Optimized Collision Detection ([draft](https://github.com/noooway/love2d_arkanoid_tutorial/wiki/Optimized-Collision-Detection))  
-&nbsp;&nbsp;&nbsp; Appendix C: Collisions for Fast-Moving Objects
 <!-- -->
 
 **Chapter 2: General Code Structure**  
@@ -27,9 +26,9 @@
 7. [Basic Sound](https://github.com/noooway/love2d_arkanoid_tutorial/wiki/Basic-Sound)  
 8. [Game Over](https://github.com/noooway/love2d_arkanoid_tutorial/wiki/Game-Over)
 
-&nbsp;&nbsp;&nbsp; Appendix D: Stricter Modules ([draft](https://github.com/noooway/love2d_arkanoid_tutorial/wiki/Stricter-Modules))  
-&nbsp;&nbsp;&nbsp; Appendix E-1: Intro to Classes 
-&nbsp;&nbsp;&nbsp; Appendix E-2: Chapter 2 Using Classes.  
+&nbsp;&nbsp;&nbsp; Appendix C: Stricter Modules ([draft](https://github.com/noooway/love2d_arkanoid_tutorial/wiki/Stricter-Modules))  
+&nbsp;&nbsp;&nbsp; Appendix D-1: Intro to Classes 
+&nbsp;&nbsp;&nbsp; Appendix D-2: Chapter 2 Using Classes.  
 
 <!-- -->
  **Chapter 3 (optional): Details**
