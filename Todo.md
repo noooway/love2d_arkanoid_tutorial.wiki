@@ -11,7 +11,7 @@
 A-1: Modules Using Environment  
 B-1: Intro to Classes  
 B-2: Rewrite 2-08 using classes  
-C-1: Continuous collision detection (Requested in the issue!)    
+C-1: Continuous collision detection (**Requested in the issues!**)    
 D-1: Collision detection library: BUMP  
 E-1: ECS? (Rewrite 2-08 in ECS style)?  
 F-1: [done] ~~Levels as strings (https://love2d.org/forums/viewtopic.php?f=14&t=83240&start=50#p211310)~~  
