@@ -38,7 +38,7 @@ cd /your-path/love2d_arkanoid_tutorial
 love 1-01_TheBallTheBrickThePlatform 
 ```
 
-### Contents:
+### Contents
 
 **Chapter 1** describes how to build a prototype for an Arkanoid-type 
 game in the most straightforward way,
