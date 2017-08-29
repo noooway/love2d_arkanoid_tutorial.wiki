@@ -17,6 +17,29 @@ An Arkanoid, while simple, contains many elements found in more elaborate games.
 My aim is to introduce a typical code structure,
 and to provide a starting point for further modifications.
 
+Lua programming language and [LÖVE](https://love2d.org/) framework are used.
+Basic programming experience is assumed.
+Familiarity with Lua and LÖVE is beneficial but not necessary.
+Some non-obvious Lua idioms are briefly explained.
+
+### Installation 
+
+The code can be downloaded using `git` 
+```
+cd /your-path/
+git clone https://github.com/noooway/love2d_arkanoid_tutorial
+```
+or by Github's ["Clone or download -> Download ZIP"](https://github.com/noooway/love2d_arkanoid_tutorial/archive/master.zip) button.
+
+Each step can be run with the LÖVE interpreter by issuing a `love` 
+command followed by the folder name, for example
+```
+cd /your-path/love2d_arkanoid_tutorial
+love 1-01_TheBallTheBrickThePlatform 
+```
+
+### Contents:
+
 **Chapter 1** describes how to build a prototype for an Arkanoid-type 
 game in the most straightforward way,
 without relying too much on any external libraries or advanced language features. 
@@ -38,29 +61,8 @@ the amount of work necessary to write a game is
 commonly underestimated and this tutorial 
 clearly shows what it actually takes to develop even a simple one.
 
-Lua programming language and [LÖVE](https://love2d.org/) framework are used.
-Basic programming experience is assumed.
-Familiarity with Lua and LÖVE is beneficial but not necessary.
-Some non-obvious Lua idioms are briefly explained.
-
-The code can be downloaded using `git` 
-```
-cd /your-path/
-git clone https://github.com/noooway/love2d_arkanoid_tutorial
-```
-or by Github's ["Clone or download -> Download ZIP"](https://github.com/noooway/love2d_arkanoid_tutorial/archive/master.zip) button.
-
-Each step can be run with the LÖVE interpreter by issuing a `love` 
-command followed by the folder name, for example
-```
-cd /your-path/love2d_arkanoid_tutorial
-love 1-01_TheBallTheBrickThePlatform 
-```
-
 One last thing before we start: feedback is crucial.
 If you have any critique, suggestions, improvements or just any other ideas, please let me know. 
-
-Contents:
 
 **Chapter 1: Prototype**  
 
