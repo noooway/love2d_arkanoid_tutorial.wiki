@@ -94,3 +94,8 @@ To implement inheritance, it is necessary to configure `__index` metamethod of t
 
 One last thing: in Lua syntax `some_function{}` is identical to `some_function( {} )`.
 Such shorthand is commonly found in calls to class constructors, so don't be surprised. 
+
+.....
+
+It is possible to pack all these low-level details into a set of functions that can be used to
+define classes.
