@@ -113,3 +113,11 @@ end
 ```
 (\*1): brick reaction on the collision is stored in the `bricks.brick_hit_by_ball` function.  
 (\*2): brick is removed from the `bricks.current_level_bricks`  
+
+<p align="center">
+<br>
+<br>
+<a href="#top"> To the top of the page </a>
+<br>
+<a href="https://github.com/noooway/love2d_arkanoid_tutorial/wiki/Levels">Next section: 1.6 - Levels</a>
+</p>
