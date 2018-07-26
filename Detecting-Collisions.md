@@ -104,3 +104,11 @@ function love.keyreleased( key, code )
    end    
 end
 ```
+
+<p align="center">
+<br>
+<br>
+<a href="#top"> To the top of the page </a>
+<br>
+<a href="https://github.com/noooway/love2d_arkanoid_tutorial/wiki/Resolving-Collisions">Next section: 1.5 - Resolving Collisions</a>
+</p>
