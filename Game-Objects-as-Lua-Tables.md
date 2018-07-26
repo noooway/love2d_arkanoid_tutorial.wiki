@@ -133,3 +133,10 @@ function love.draw()
 end
 ```
 
+<p align="center">
+<br>
+<br>
+<a href="#top"> To the top of the page </a>
+<br>
+<a href="https://github.com/noooway/love2d_arkanoid_tutorial/wiki/Bricks-and-Walls">Next section: 1.3 - Bricks and Walls</a>
+</p>
