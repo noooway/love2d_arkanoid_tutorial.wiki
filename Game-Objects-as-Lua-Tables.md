@@ -136,7 +136,9 @@ end
 <p align="center">
 <br>
 <br>
-<a href="#top"> To the top of the page </a>
-<br>
-<a href="https://github.com/noooway/love2d_arkanoid_tutorial/wiki/Bricks-and-Walls">Next section: 1.3 - Bricks and Walls</a>
+<a href="https://github.com/noooway/love2d_arkanoid_tutorial/wiki/The-Ball,-The-Brick,-The-Platform">&#8592; 1.1 - The Ball, The Brick, The Platform</a>
+&nbsp; &nbsp; &nbsp; &nbsp; &nbsp;
+<a href="#top">&#8593; To the top</a>
+&nbsp; &nbsp; &nbsp; &nbsp; &nbsp;
+<a href="https://github.com/noooway/love2d_arkanoid_tutorial/wiki/Bricks-and-Walls">1.3 - Bricks and Walls &#8594;</a>
 </p>
