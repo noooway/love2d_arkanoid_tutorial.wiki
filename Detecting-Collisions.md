@@ -108,14 +108,6 @@ end
 <p align="center">
 <br>
 <br>
-<a href="#top"> To the top of the page </a>
-<br>
-</a>
-</p>
-
-<p align="center">
-<br>
-<br>
 <a href="https://github.com/noooway/love2d_arkanoid_tutorial/wiki/Bricks-and-Walls">&#8592; 1.3 - Bricks and Walls</a>
 &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;
 <a href="#top">&#8593; To the top</a>
