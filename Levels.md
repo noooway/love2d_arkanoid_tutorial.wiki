@@ -163,9 +163,9 @@ method to store them as text strings is demonstrated.
 <p align="center">
 <br>
 <br>
-<a href="https://github.com/noooway/love2d_arkanoid_tutorial/wiki/Resolving-Collisions">&#8592; 1.5 - Resolving Collisions</a>
+<a href="https://github.com/noooway/love2d_arkanoid_tutorial/wiki/Resolving-Collisions">&#8592; 1.5-Resolving Collisions</a>
 &nbsp; &nbsp;
 <a href="#top">&#8593; To the top</a>
 &nbsp; &nbsp;
-<a href="https://github.com/noooway/love2d_arkanoid_tutorial/wiki/Splitting-Code-Into-Several-Files">Next section: 2.1 - Splitting Code Into Several Files &#8594;</a>
+<a href="https://github.com/noooway/love2d_arkanoid_tutorial/wiki/Splitting-Code-Into-Several-Files">Next section: 2.1-Splitting Code Into Several Files &#8594;</a>
 </p>
