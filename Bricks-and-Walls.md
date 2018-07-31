@@ -141,5 +141,15 @@ end
 <br>
 <a href="#top"> To the top of the page </a>
 <br>
-<a href="https://github.com/noooway/love2d_arkanoid_tutorial/wiki/Detecting-Collisions">Next section: 1.4 - Detecting Collisions</a>
+
+</p>
+
+<p align="center">
+<br>
+<br>
+<a href="https://github.com/noooway/love2d_arkanoid_tutorial/wiki/Game-Objects-as-Lua-Tables">&#8592; 1.2 - Game Objects as Lua Tables</a>
+&nbsp; &nbsp; &nbsp; &nbsp; &nbsp;
+<a href="#top">&#8593; To the top</a>
+&nbsp; &nbsp; &nbsp; &nbsp; &nbsp;
+<a href="https://github.com/noooway/love2d_arkanoid_tutorial/wiki/Detecting-Collisions">Next section: 1.4 - Detecting Collisions&#8594;</a>
 </p>
