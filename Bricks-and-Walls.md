@@ -136,13 +136,6 @@ function love.draw()
 end
 ```
 
-<p align="center">
-<br>
-<br>
-<a href="#top"> To the top of the page </a>
-<br>
-
-</p>
 
 <p align="center">
 <br>
