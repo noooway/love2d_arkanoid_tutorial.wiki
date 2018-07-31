@@ -110,5 +110,15 @@ end
 <br>
 <a href="#top"> To the top of the page </a>
 <br>
-<a href="https://github.com/noooway/love2d_arkanoid_tutorial/wiki/Resolving-Collisions">Next section: 1.5 - Resolving Collisions</a>
+</a>
+</p>
+
+<p align="center">
+<br>
+<br>
+<a href="https://github.com/noooway/love2d_arkanoid_tutorial/wiki/Bricks-and-Walls">&#8592; 1.3 - Bricks and Walls</a>
+&nbsp; &nbsp; &nbsp; &nbsp; &nbsp;
+<a href="#top">&#8593; To the top</a>
+&nbsp; &nbsp; &nbsp; &nbsp; &nbsp;
+<a href="https://github.com/noooway/love2d_arkanoid_tutorial/wiki/Resolving-Collisions">Next section: 1.5 - Resolving Collisions &#8594;</a>
 </p>
