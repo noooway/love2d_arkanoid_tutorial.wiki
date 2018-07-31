@@ -159,10 +159,13 @@ Through this tutorial I've chosen to represent levels as 2d Lua tables.
 In the [appendix A](https://github.com/noooway/love2d_arkanoid_tutorial/wiki/Storing-Levels-as-Strings) a 
 method to store them as text strings is demonstrated.
 
+
 <p align="center">
 <br>
 <br>
-<a href="#top"> To the top of the page </a>
-<br>
-<a href="https://github.com/noooway/love2d_arkanoid_tutorial/wiki/Splitting-Code-Into-Several-Files">Next section: 2.1 - Splitting Code Into Several Files</a>
+<a href="https://github.com/noooway/love2d_arkanoid_tutorial/wiki/Resolving-Collisions">&#8592; 1.5 - TResolving Collisions</a>
+&nbsp; &nbsp;
+<a href="#top">&#8593; To the top</a>
+&nbsp; &nbsp;
+<a href="https://github.com/noooway/love2d_arkanoid_tutorial/wiki/Splitting-Code-Into-Several-Files">Next section: 2.1 - Splitting Code Into Several Files &#8594;</a>
 </p>
